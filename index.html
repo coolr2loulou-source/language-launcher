@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0f14" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>LinguaVault · Study Hub</title>
+  <style>
+    :root { --bg:#0d0f14; --surface:#151922; --border:#252b3b; --text:#f3f4f6; --muted:#9ca3af; --accent:#38bdf8; --ok:#34d399; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { min-height:100dvh; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; padding:24px 16px; }
+    .wrap { max-width:920px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:24px; }
+    .controls { display:flex; gap:8px; align-items:center; }
+    .pill, button { background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:999px; padding:6px 12px; font-size:0.85rem; cursor:pointer; }
+    .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--ok); margin-right:6px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .card { display:flex; flex-direction:column; justify-content:space-between; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px; text-decoration:none; color:inherit; transition:border-color 0.15s, transform 0.15s; }
+    .card:hover { border-color:var(--c, var(--accent)); transform:translateY(-2px); }
+    .card h2 { font-size:1.25rem; margin-bottom:4px; }
+    .sub { color:var(--c, var(--accent)); font-weight:600; font-size:0.9rem; margin-bottom:10px; }
+    .desc { color:var(--muted); font-size:0.9rem; margin-bottom:16px; }
+    .cta { color:var(--c, var(--accent)); font-weight:600; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>LinguaVault</h1>
+        <p id="sub" style="color:var(--muted);font-size:0.9rem"></p>
+      </div>
+      <div class="controls">
+        <span class="pill"><span class="dot"></span><span id="status"></span></span>
+        <button type="button" id="langBtn">FR / EN</button>
+      </div>
+    </header>
+    <main class="grid" id="grid"></main>
+  </div>
+  <script>
+    const COURSES = [
+      {
+        id: "jp", href: "./japanese.html", color: "#f87171",
+        en: { title: "Japanese", sub: "言の葉 · KotoNoHa", desc: "Kana Dojo, SM-2 flashcards, 28 grammar lessons, reading, and conjugator.", cta: "Open Japanese →" },
+        fr: { title: "Japonais", sub: "言の葉 · KotoNoHa", desc: "Dojo Kana, flashcards SM-2, 28 leçons de grammaire, lecture et conjugueur.", cta: "Ouvrir Japonais →" }
+      },
+      {
+        id: "la", href: "./latin.html", color: "#c9a24b",
+        en: { title: "Latin", sub: "Latin · Révisions", desc: "100-question quiz, declension & conjugation drills, spoiler mode, and floating cards.", cta: "Open Latin →" },
+        fr: { title: "Latin", sub: "Latin · Révisions", desc: "QCM 100 questions, ateliers déclinaisons & conjugaisons, mode spoiler et fiches flottantes.", cta: "Ouvrir Latin →" }
+      }
+    ];
+    const I18N = {
+      en: { sub: "Offline Language Suite", status: "Offline Ready", toggle: "Français" },
+      fr: { sub: "Suite linguistique hors-ligne", status: "Prêt hors-ligne", toggle: "English" }
+    };
+    let lang = localStorage.getItem("lv_lang") || "en";
+    function draw() {
+      const t = I18N[lang];
+      document.getElementById("sub").textContent = t.sub;
+      document.getElementById("status").textContent = t.status;
+      document.getElementById("langBtn").textContent = t.toggle;
+      document.getElementById("grid").innerHTML = COURSES.map(c => {
+        const x = c[lang];
+        return `<a class="card" href="${c.href}" style="--c:${c.color}"><div><h2>${x.title}</h2><div class="sub">${x.sub}</div><p class="desc">${x.desc}</p></div><div class="cta">${x.cta}</div></a>`;
+      }).join("");
+    }
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "fr" : "en";
+      localStorage.setItem("lv_lang", lang);
+      draw();
+    });
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+    draw();
+  </script>
+</body>
+</html>

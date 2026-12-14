@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latin · Révisions</title>
+  <style>
+    :root {
+      --bg: #14110f;
+      --card: #211c18;
+      --card-alt: #1a1613;
+      --tx: #f1e9dc;
+      --mu: #9d9285;
+      --ac: #c9a24b;
+      --ac-dim: rgba(201, 162, 75, 0.16);
+      --bd: #332b24;
+      --ok: #4f9d69;
+      --ko: #c8503f;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 14px 12px;
+      text-align: center;
+      border-bottom: 1px solid var(--bd);
+      background: #181411;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font: 600 22px Georgia, serif;
+      color: var(--ac);
+      letter-spacing: 0.4px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    button, .chip, .opt, .go, .vb, .mb {
+      font: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-appearance: none;
+      border: 1px solid #3a3029;
+      background: var(--card);
+      color: var(--tx);
+      border-radius: 8px;
+      padding: 8px 13px;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    button:hover:not(:disabled), .chip:hover, .vb:hover, .mb:hover {
+      border-color: var(--ac);
+    }
+    nav button.on, .chip.on, .vb.on, .mb.on {
+      background: var(--ac);
+      color: #14110f;
+      border-color: var(--ac);
+      font-weight: 600;
+    }
+    .spoiler-btn {
+      font-size: 14px;
+      border-color: rgba(201, 162, 75, 0.45);
+    }
+    .spoiler-btn.on {
+      background: var(--ac);
+      color: #14110f;
+      border-color: var(--ac);
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 14px 90px;
+    }
+    .page-hint {
+      text-align: center;
+      font-size: 13px;
+      color: var(--mu);
+      margin: 0 0 14px;
+    }
+    .tab-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tab-pane.hide {
+      display: none !important;
+    }
+    .empty-tab-note {
+      text-align: center;
+      padding: 28px 16px;
+      border: 1px dashed var(--bd);
+      border-radius: 12px;
+      color: var(--mu);
+      background: rgba(33, 28, 24, 0.4);
+    }
+
+    /* Emplacements et cartes modulaires détachables */
+    .tear-slot {
+      width: 100%;
+      transition: all 0.2s ease;
+    }
+    .tear-slot.is-detached {
+      display: none;
+    }
+    .tear-card {
+      background: var(--card);
+      border: 1px solid #2b241e;
+      border-radius: 12px;
+      overflow: hidden;
+      width: 100%;
+    }
+    .tear-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      background: #1b1713;
+      border-bottom: 1px solid var(--bd);
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .tear-head:active {
+      cursor: grabbing;
+    }
+    .tear-title {
+      font: 600 17px Georgia, serif;
+      color: var(--ac);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .drag-grip {
+      color: var(--mu);
+      font-size: 15px;
+      letter-spacing: -1px;
+      flex-shrink: 0;
+    }
+    .tear-head:hover .drag-grip {
+      color: var(--ac);
+    }
+    .tear-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .mini-btn {
+      padding: 5px 10px;
+      font-size: 13px;
+      line-height: 1.2;
+      color: var(--mu);
+      border-color: var(--bd);
+      background: var(--card);
+      border-radius: 7px;
+    }
+    .mini-btn:hover {
+      color: var(--tx);
+      border-color: var(--ac);
+    }
+    .tear-body {
+      padding: 16px;
+    }
+
+    /* Fenêtres flottantes détachées */
+    .tear-card.floating {
+      position: fixed;
+      z-index: 120;
+      width: min(500px, 92vw);
+      max-width: 96vw;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      border: 1.5px solid var(--ac);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
+      resize: both;
+      overflow: auto;
+    }
+    .tear-card.floating .tear-head {
+      background: #27211b;
+      position: sticky;
+      top: 0;
+      z-index: 3;
+    }
+    .tear-card.floating .tear-body {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+    .tear-card.floating.minimized {
+      height: auto !important;
+      max-height: none !important;
+      resize: none !important;
+      overflow: hidden !important;
+    }
+    .tear-card.floating.minimized .tear-body {
+      display: none;
+    }
+    .tear-card:not(.floating) .float-only {
+      display: none;
+    }
+    .tear-card.floating .docked-only {
+      display: none;
+    }
+
+    /* Mode Spoiler sur les terminaisons (.end) */
+    body.spoiler-on .end {
+      display: inline-block;
+      min-width: 24px;
+      background: #2f2821;
+      color: transparent !important;
+      border-radius: 4px;
+      padding: 0 6px;
+      margin-left: 1px;
+      user-select: none;
+      cursor: pointer;
+      box-shadow: inset 0 0 0 1px rgba(201, 162, 75, 0.4);
+      position: relative;
+      vertical-align: baseline;
+    }
+    body.spoiler-on .end::after {
+      content: "•••";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ac);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+    body.spoiler-on .end.revealed {
+      background: var(--ac-dim);
+      color: var(--ac) !important;
+      box-shadow: none;
+    }
+    body.spoiler-on .end.revealed::after {
+      content: none;
+    }
+
+    /* Typographie & Composants internes */
+    .hide { display: none !important; }
+    h3 {
+      font: 600 16px Georgia, serif;
+      color: var(--tx);
+      margin: 14px 0 8px;
+    }
+    .meta {
+      color: var(--mu);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .qt {
+      font: 600 19px Georgia, serif;
+      margin: 12px 0 14px;
+      line-height: 1.4;
+    }
+    .opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 7px 0;
+      padding: 11px 14px;
+    }
+    .opt.ok { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 600; }
+    .opt.ko { background: var(--ko); border-color: var(--ko); color: #fff; }
+    .go {
+      background: var(--ac);
+      color: #14110f;
+      font-weight: 600;
+      border-color: var(--ac);
+      padding: 10px 18px;
+    }
+    .go.sec {
+      background: transparent;
+      color: var(--ac);
+    }
+    .bar {
+      height: 6px;
+      background: var(--bd);
+      border-radius: 3px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      background: var(--ac);
+      border-radius: 3px;
+      transition: width 0.25s ease;
+    }
+    .fb {
+      margin-top: 12px;
+      color: var(--mu);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .note {
+      background: var(--card-alt);
+      border-left: 3px solid var(--ac);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 12px;
+      font-size: 14.5px;
+      color: #d6cbbd;
+    }
+    .note strong { color: var(--ac); }
+    .sc {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 15px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--bd);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      color: var(--ac);
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.16);
+    }
+    td b, th b { color: var(--ac); }
+    td.pr { color: var(--mu); font-size: 14px; }
+    tr:hover td { background: rgba(201, 162, 75, 0.04); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0;
+    }
+    .vb, .mb, .chip {
+      padding: 6px 11px;
+      font-size: 14px;
+    }
+    .prim {
+      display: inline-block;
+      background: var(--ac-dim);
+      border: 1px solid rgba(201, 162, 75, 0.35);
+      color: var(--ac);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: Georgia, serif;
+      font-size: 14.5px;
+      margin-bottom: 10px;
+    }
+    .drill-box {
+      background: var(--card-alt);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 12px 0 4px;
+      text-align: center;
+    }
+    .target-form {
+      font: 600 24px Georgia, serif;
+      color: var(--ac);
+      margin: 8px 0;
+    }
+    .prompt-sub {
+      font-size: 15.5px;
+      color: var(--tx);
+      margin-bottom: 12px;
+    }
+    .latin-input {
+      width: 100%;
+      max-width: 330px;
+      padding: 11px 14px;
+      font: 600 18px Georgia, serif;
+      background: var(--bg);
+      color: var(--tx);
+      border: 2px solid #3a3029;
+      border-radius: 8px;
+      text-align: center;
+      outline: none;
+    }
+    .latin-input:focus { border-color: var(--ac); }
+    .latin-input.ok { border-color: var(--ok); background: rgba(79, 157, 105, 0.14); }
+    .latin-input.ko { border-color: var(--ko); background: rgba(200, 80, 63, 0.14); }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--ac-dim);
+      color: var(--ac);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .verb-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .verb-compare-grid.dual {
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 720px) {
+      .verb-compare-grid.dual { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      th, td { padding: 6px 7px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Latin · Révisions</h1>
+  <div class="top-bar">
+    <nav id="main-nav">
+      <button type="button" class="on" data-tab="q">Exercices</button>
+      <button type="button" data-tab="d">Déclinaisons (1re &amp; 2e)</button>
+      <button type="button" data-tab="c">Conjugaisons</button>
+    </nav>
+    <button type="button" id="spoiler-toggle" class="spoiler-btn">🙈 Masquer terminaisons</button>
+  </div>
+</header>
+
+<main>
+  <p class="page-hint">💡 Glisse la barre <b>⋮⋮</b> d'une section ou clique sur <b>⧉</b> pour la détacher en fenêtre flottante persistante.</p>
+
+  <!-- ONGLET 1 : EXERCICES -->
+  <section id="tab-q" class="tab-pane">
+    <div class="tear-slot" id="slot-qcm"></div>
+    <div class="tear-slot" id="slot-dec-drill"></div>
+    <div class="tear-slot" id="slot-verb-drill"></div>
+    <div class="empty-tab-note hide" id="empty-q">Toutes les sections d'exercices sont actuellement détachées en fenêtres flottantes.</div>
+  </section>
+
+  <!-- ONGLET 2 : DÉCLINAISONS -->
+  <section id="tab-d" class="tab-pane hide">
+    <div class="tear-slot" id="slot-memo-cas"></div>
+    <div class="tear-slot" id="slot-decl-1"></div>
+    <div class="tear-slot" id="slot-decl-2m"></div>
+    <div class="tear-slot" id="slot-decl-2n"></div>
+    <div class="empty-tab-note hide" id="empty-d">Toutes les fiches de déclinaisons sont actuellement détachées en fenêtres flottantes.</div>
+  </section>
+
+  <!-- ONGLET 3 : CONJUGAISONS -->
+  <section id="tab-c" class="tab-pane hide">
+    <div class="tear-slot" id="slot-conj-rec"></div>
+    <div class="tear-slot" id="slot-conj-tables"></div>
+    <div class="empty-tab-note hide" id="empty-c">Toutes les fiches de conjugaison sont actuellement détachées en fenêtres flottantes.</div>
+  </section>
+</main>
+
+<div id="float-layer"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const sh = (arr) => arr.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
+  const norm = (str) => String(str || "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ");
+
+  /* ========================================================================
+     1. BANQUE DE 100 QUESTIONS QCM
+     ======================================================================== */
+  const CAT_LABELS = {
+    V: "Vocabulaire",
+    D: "Déclinaisons",
+    C: "Conjugaison",
+    G: "Grammaire",
+    T: "Traduction"
+  };
+
+  const RAW_Q = [
+    // Vocabulaire (18)
+    ["V", "Que signifie « aqua, ae » ?", "L'eau", "Le feu", "La terre", "L'air", "1re déclinaison féminine."],
+    ["V", "Que signifie « terra, ae » ?", "La terre", "La mer", "Le ciel", "La pierre", ""],
+    ["V", "Que signifie « amicus, i » ?", "L'ami", "L'ennemi", "L'esclave", "Le maître", "Ennemi se dit hostis."],
+    ["V", "Que signifie « servus, i » ?", "L'esclave", "Le roi", "Le soldat", "L'enfant", ""],
+    ["V", "Que signifie « rex, regis » ?", "Le roi", "La loi", "La reine", "Le dieu", "La loi se dit lex, legis."],
+    ["V", "Que signifie « bellum, i » (neutre) ?", "La guerre", "La beauté", "La paix", "Le combat", "La paix se dit pax, pacis."],
+    ["V", "Que signifie « villa, ae » ?", "La maison de campagne", "La ville", "Le village", "La rue", "La ville se dit urbs, urbis."],
+    ["V", "Que signifie « ager, agri » ?", "Le champ", "L'ange", "L'âge", "L'agneau", "Nom masculin de la 2e déclinaison qui perd son -e- au génitif."],
+    ["V", "Que signifie « lupus, i » ?", "Le loup", "La lune", "Le lieu", "Le lièvre", ""],
+    ["V", "Que signifie « nox, noctis » ?", "La nuit", "La noix", "Le nombre", "Le nom", ""],
+    ["V", "Que signifie « videre » ?", "Voir", "Vivre", "Vendre", "Venir", "2e conjugaison : video, es, ēre."],
+    ["V", "Que signifie « scribere » ?", "Écrire", "Lire", "Crier", "Sculpter", "3e conjugaison : scribo, is, ere."],
+    ["V", "Que signifie « templum, i » (neutre) ?", "Le temple", "Le temps", "La tempête", "Le toit", "Le temps se dit tempus, temporis."],
+    ["V", "Que signifie « donum, i » (neutre) ?", "Le don / le cadeau", "Le maître", "La dame", "La dent", ""],
+    ["V", "Que signifie « puer, pueri » ?", "L'enfant / le garçon", "Le père", "Le peuple", "Le pauvre", "Garde son -e- à tous les cas."],
+    ["V", "Que signifie « nauta, ae » ?", "Le marin", "La nature", "Le navire", "La nuit", "Nom masculin de la 1re déclinaison."],
+    ["V", "Que signifie « verbum, i » (neutre) ?", "Le mot / la parole", "L'herbe", "Le printemps", "La vérité", ""],
+    ["V", "Que signifie « oppidum, i » (neutre) ?", "La place forte / la ville", "L'œuvre", "L'aide", "Le travail", ""],
+
+    // Déclinaisons 1re, 2e & Neutre (26)
+    ["D", "Quel cas désigne le sujet du verbe ?", "Le nominatif", "L'accusatif", "Le génitif", "Le datif", ""],
+    ["D", "Quel cas désigne le COD ?", "L'accusatif", "Le nominatif", "L'ablatif", "Le vocatif", ""],
+    ["D", "Génitif singulier de « rosa, ae » ?", "rosae", "rosam", "rosā", "rosis", ""],
+    ["D", "Accusatif singulier de « dominus, i » ?", "dominum", "domini", "domino", "domine", ""],
+    ["D", "Vocatif singulier de « dominus, i » ?", "domine", "domini", "dominus", "dominum", "Les noms en -us de la 2e déclinaison font leur vocatif en -e."],
+    ["D", "Ablatif pluriel de « rosa, ae » ?", "rosis", "rosas", "rosarum", "rosae", "Datif et ablatif pluriels sont identiques : -is."],
+    ["D", "Génitif pluriel de « dominus, i » ?", "dominorum", "dominos", "dominis", "domini", ""],
+    ["D", "À quelle déclinaison appartient « rex, regis » ?", "La 3e", "La 1re", "La 2e", "La 4e", "Le génitif singulier en -is est la marque de la 3e déclinaison."],
+    ["D", "Génitif singulier de « rex, regis » ?", "regis", "regi", "regem", "rege", ""],
+    ["D", "Accusatif pluriel de « puella, ae » ?", "puellas", "puellae", "puellarum", "puellis", ""],
+    ["D", "Nominatif et accusatif pluriels de « templum, i » (neutre) ?", "templa", "templi", "templos", "templis", "Règle du neutre : Nominatif = Vocatif = Accusatif = -a au pluriel."],
+    ["D", "Accusatif singulier de « bellum, i » (neutre) ?", "bellum", "bellus", "bella", "bello", "Au neutre, l'accusatif singulier est identique au nominatif (-um)."],
+    ["D", "Génitif singulier de « templum, i » (neutre) ?", "templi", "templum", "templa", "templorum", "Au génitif, datif et ablatif, le neutre a les mêmes terminaisons que le masculin (-i, -o)."],
+    ["D", "Quel est le piège de la forme « dona » (de donum, i n.) ?", "C'est un neutre pluriel (et non un féminin singulier)", "C'est un génitif singulier", "C'est un ablatif pluriel", "C'est un vocatif masculin", "Les neutres en -um font -a au nominatif, vocatif et accusatif pluriels."],
+    ["D", "Génitif singulier de « ager, agri » ?", "agri", "ageri", "agris", "agrorum", "Ager perd son -e- dès le génitif singulier (radical agr-)."],
+    ["D", "Accusatif singulier de « puer, pueri » ?", "puerum", "purum", "pueri", "puero", "Puer conserve son -e- à tous les cas (radical puer-)."],
+    ["D", "Génitif pluriel de « bellum, i » (neutre) ?", "bellorum", "bella", "bellis", "belli", ""],
+    ["D", "Datif singulier de « servus, i » ?", "servo", "servi", "servum", "servis", ""],
+    ["D", "Ablatif singulier de « templum, i » ?", "templo", "templum", "templi", "templa", ""],
+    ["D", "Génitif pluriel de « rosa, ae » ?", "rosarum", "rosis", "rosas", "rosae", ""],
+    ["D", "Vocatif singulier de « templum, i » ?", "templum", "temple", "templi", "templa", "Au neutre : Nominatif = Vocatif = Accusatif."],
+    ["D", "Vocatif singulier de « filius, i » (nom en -ius) ?", "fili", "filie", "filius", "filium", "Les noms propres et filius en -ius font leur vocatif en -i."],
+    ["D", "Datif pluriel de « verbum, i » (neutre) ?", "verbis", "verba", "verborum", "verbo", ""],
+    ["D", "Quel est le genre du mot « nauta, ae » (le marin) ?", "Masculin (bien qu'en -a)", "Féminin", "Neutre", "Indéterminé", "Les noms de métiers masculins en -a (nauta, agricola, poeta) suivent la 1re déclinaison."],
+    ["D", "Nominatif pluriel de « dominus, i » ?", "domini", "dominos", "domina", "dominis", ""],
+    ["D", "Accusatif pluriel de « ager, agri » ?", "agros", "agri", "agra", "ageros", ""],
+
+    // Conjugaisons (30)
+    ["C", "À quelle conjugaison appartient « amāre » ?", "La 1re", "La 2e", "La 3e", "La 4e", "Infinitif en -āre."],
+    ["C", "À quelle conjugaison appartient « monēre » ?", "La 2e", "La 1re", "La 3e", "La 4e", "Infinitif en -ēre long (1re pers. moneo)."],
+    ["C", "À quelle conjugaison appartient « audīre » ?", "La 4e", "La 1re", "La 2e", "La 3e", "Infinitif en -īre."],
+    ["C", "À quelle conjugaison appartient « capere » (capio) ?", "La 3e mixte", "La 1re", "La 2e", "La 4e", "Capio fait capiunt, comme audio, mais son infinitif est en -ere bref."],
+    ["C", "Traduis « amo ».", "J'aime", "Tu aimes", "Il aime", "Nous aimons", ""],
+    ["C", "Traduis « amas ».", "Tu aimes", "J'aime", "Il aime", "Vous aimez", ""],
+    ["C", "Traduis « amamus ».", "Nous aimons", "Vous aimez", "Ils aiment", "J'aime", ""],
+    ["C", "Traduis « monent ».", "Ils avertissent", "Il avertit", "Nous avertissons", "Vous avertissez", ""],
+    ["C", "Imparfait de « amāre », 3e pers. du singulier ?", "amabat", "amavit", "amat", "amabit", "Imparfait : marque -ba- entre le thème et la terminaison."],
+    ["C", "Futur de « amāre », 1re pers. du singulier ?", "amabo", "amavi", "amabam", "amem", "1re et 2e conjugaisons : futur en -bo, -bis, -bit…"],
+    ["C", "Parfait de « amāre », 1re pers. du singulier ?", "amavi", "amabam", "amabo", "amaveram", ""],
+    ["C", "Quel temps est « rexit » ?", "Parfait", "Présent", "Imparfait", "Futur", "rexit = il a dirigé (thème du parfait rex-)."],
+    ["C", "Quel temps est « audiebant » ?", "Imparfait", "Présent", "Futur", "Parfait", ""],
+    ["C", "Futur de « rego », 1re pers. du singulier ?", "regam", "regebo", "regabo", "rego", "3e et 4e conjugaisons : futur en -am, -es, -et…"],
+    ["C", "Traduis « sunt » (verbe sum).", "Ils sont", "Il est", "Nous sommes", "Vous êtes", ""],
+    ["C", "Traduis « eram ».", "J'étais", "Je suis", "Je serai", "J'ai été", ""],
+    ["C", "Plus-que-parfait de « amāre », 3e pers. du singulier ?", "amaverat", "amabat", "amaverit", "amavit", "Thème du parfait amav- + eram, eras, erat…"],
+    ["C", "Futur antérieur de « regere », 1re pers. du singulier ?", "rexero", "rexeram", "regam", "rexi", "Thème du parfait rex- + ero, eris, erit…"],
+    ["C", "Subjonctif présent de « amāre », 1re pers. du singulier ?", "amem", "amam", "amarem", "amabo", "La 1re conjugaison change son -a- en -e- au subjonctif présent."],
+    ["C", "Subjonctif imparfait de « esse », 3e pers. du singulier ?", "esset", "erat", "sit", "fuisset", "Infinitif complet esse + désinence -t."],
+    ["C", "Quel est le parfait de « ferre » (porter) ?", "tuli", "fervi", "fui", "lavi", "Temps primitifs : fero, fers, ferre, tuli, latum."],
+    ["C", "Traduis « possunt ».", "Ils peuvent", "Ils sont", "Nous pouvons", "Ils pouvaient", "pot- + sunt → possunt."],
+    ["C", "Traduis « ibo » (verbe īre).", "J'irai", "J'allais", "Je vais", "Je suis allé", "Le verbe īre forme son futur en -bo (ibo, ibis, ibit)."],
+    ["C", "Traduis « vis » (verbe velle).", "Tu veux", "Je veux", "Il veut", "Vous voulez", "volo, vis, vult, volumus, vultis, volunt."],
+    ["C", "Voix passive : traduis « amatur ».", "Il/elle est aimé(e)", "Il/elle aime", "Il/elle était aimé(e)", "Ils sont aimés", "Désinences passives : -r, -ris, -tur, -mur, -mini, -ntur."],
+    ["C", "Impératif pluriel de « audīre » ?", "audite", "audi", "auditis", "audire", "Impératif sg. audi, pl. audite."],
+    ["C", "Infinitif parfait de « monēre » ?", "monuisse", "monēre", "monitum esse", "monens", "Thème du parfait monu- + -isse."],
+    ["C", "Subjonctif plus-que-parfait de « capere », 3e pers. du pluriel ?", "cepissent", "ceperant", "caperent", "ceperint", "Thème du parfait cep- + -issem, -isses, -isset…"],
+    ["C", "Quel temps est « fuerant » ?", "Plus-que-parfait de esse", "Imparfait de esse", "Parfait de esse", "Futur de esse", "Thème fu- + erant = ils avaient été."],
+    ["C", "Participe présent de « amāre » ?", "amans, amantis", "amatus, a, um", "amaturus, a, um", "amandus, a, um", ""],
+
+    // Grammaire (14)
+    ["G", "Le latin possède-t-il des articles (le, la, un, une) ?", "Non, aucun article", "Oui, défini seulement", "Oui, indéfini seulement", "Oui, au pluriel", "C'est le contexte qui détermine l'article en français."],
+    ["G", "Combien de cas compte la déclinaison latine ?", "6 cas", "5 cas", "7 cas", "4 cas", "Nominatif, vocatif, accusatif, génitif, datif, ablatif."],
+    ["G", "Quel cas exprime le complément du nom ?", "Le génitif", "Le datif", "L'ablatif", "Le vocatif", ""],
+    ["G", "Quel cas exprime le COI (attribution) ?", "Le datif", "Le génitif", "Le nominatif", "Le vocatif", ""],
+    ["G", "« in » + accusatif indique…", "Le mouvement vers un lieu (où l'on va)", "La position (où l'on est)", "L'origine", "La possession", "In + ablatif = lieu où l'on est sans changement de lieu."],
+    ["G", "« cum » (avec) est suivi de…", "L'ablatif", "L'accusatif", "Le génitif", "Le datif", ""],
+    ["G", "« ad » (vers, auprès de) est suivi de…", "L'accusatif", "L'ablatif", "Le génitif", "Le datif", ""],
+    ["G", "Complète l'accord : « puella ___ » (belle).", "pulchra", "pulcher", "pulchrum", "pulchri", "L'adjectif s'accorde en genre, nombre et cas avec le nom."],
+    ["G", "Complète l'accord : « templum ___ » (grand).", "magnum", "magnus", "magna", "magni", "Templum est neutre nominatif/accusatif singulier → magnum."],
+    ["G", "Complète l'accord : « bella ___ » (grandes guerres, nom. pl. neutre).", "magna", "magni", "magnas", "magnum", "Bella est neutre pluriel → l'adjectif prend aussi la terminaison -a."],
+    ["G", "Quel cas utilise-t-on pour interpeller quelqu'un ?", "Le vocatif", "Le datif", "Le génitif", "L'accusatif", ""],
+    ["G", "Où se place le plus souvent le verbe conjugué en latin classique ?", "À la fin de la proposition", "Toujours en premier", "Juste après le sujet", "Entre l'adjectif et le nom", ""],
+    ["G", "« ex » ou « e » (hors de) est suivi de…", "L'ablatif", "L'accusatif", "Le génitif", "Le datif", ""],
+    ["G", "Comment forme-t-on l'adjectif « bonus, a, um » au neutre pluriel (nom./acc.) ?", "bona", "boni", "bonos", "bonum", ""],
+
+    // Traduction (12)
+    ["T", "Traduis : « Puella rosam amat. »", "La jeune fille aime la rose.", "La rose aime la jeune fille.", "Les jeunes filles aiment les roses.", "La jeune fille aimait la rose.", "Puella = sujet (nom.), rosam = COD (acc.)."],
+    ["T", "Traduis : « Dominus servum vocat. »", "Le maître appelle l'esclave.", "L'esclave appelle le maître.", "Les maîtres appellent l'esclave.", "Le maître a appelé l'esclave.", ""],
+    ["T", "Traduis : « Romani bellum gerunt. »", "Les Romains font la guerre.", "Le Romain fait la guerre.", "Les Romains aiment la guerre.", "La guerre fait les Romains.", ""],
+    ["T", "Traduis : « Templa deorum magna sunt. »", "Les temples des dieux sont grands.", "Le temple du dieu est grand.", "Les dieux sont dans le grand temple.", "Les grands dieux ont des temples.", "Templa = neutre pluriel sujet ; deorum = génitif pluriel."],
+    ["T", "Traduis : « Pueri in agro ludunt. »", "Les enfants jouent dans le champ.", "L'enfant joue dans les champs.", "Les enfants entrent dans le champ.", "Les champs appartiennent aux enfants.", "in agro = in + ablatif (lieu où l'on est)."],
+    ["T", "Traduis : « Domine, ubi es ? »", "Maître, où es-tu ?", "Le maître est ici.", "Où est le maître ?", "Maîtres, où êtes-vous ?", "Domine = vocatif singulier."],
+    ["T", "Traduis : « Poetae dona reginae dant. »", "Les poètes donnent des cadeaux à la reine.", "Le poète donne un cadeau à la reine.", "La reine donne des cadeaux aux poètes.", "Les reines donnent des poètes.", "Poetae (nom. pl.), dona (acc. pl. neutre), reginae (dat. sg.)."],
+    ["T", "Traduis : « Servus epistulam scripsit. »", "L'esclave a écrit une lettre.", "L'esclave écrit une lettre.", "L'esclave écrira une lettre.", "Les esclaves ont écrit des lettres.", "scripsit = parfait de scribere."],
+    ["T", "Traduis : « Cum amicis in villā sumus. »", "Nous sommes avec nos amis dans la maison de campagne.", "Nous allons chez nos amis.", "Les amis sont dans la ville.", "Vous étiez avec l'ami à la campagne.", ""],
+    ["T", "Traduis : « Verba volant, scripta manent. »", "Les paroles s'envolent, les écrits restent.", "Les mots volent et les livres tombent.", "La parole reste écrite.", "Les écrits s'envolent vite.", "Verba et scripta sont deux neutres pluriels."],
+    ["T", "Traduis : « Bellum parare non possumus. »", "Nous ne pouvons pas préparer la guerre.", "Nous ne voulons pas faire la guerre.", "Ils ne pouvaient pas préparer la guerre.", "Vous ne pouvez pas voir la guerre.", "possumus = 1re pers. pl. de posse."],
+    ["T", "Traduis : « Magistri pueros monuerant. »", "Les maîtres avaient averti les enfants.", "Le maître avertit l'enfant.", "Les enfants avaient averti les maîtres.", "Les maîtres avertiront les enfants.", "monuerant = plus-que-parfait de monēre."]
+  ].map(row => ({ c: row[0], q: row[1], a: row.slice(2, 6), e: row[6] || "" }));
+
+  let qCat = "all";
+  let qLen = 10;
+  let qPool = [];
+  let qIdx = 0;
+  let qScore = 0;
+  let qBad = [];
+
+  function renderQcmChips() {
+    const chipsEl = $("#chips");
+    if (!chipsEl) return;
+    const keys = ["all", ...Object.keys(CAT_LABELS)];
+    chipsEl.innerHTML = keys.map(k => {
+      const count = RAW_Q.filter(item => k === "all" || item.c === k).length;
+      const label = k === "all" ? "Tout" : CAT_LABELS[k];
+      return `<button type="button" class="chip ${k === qCat ? "on" : ""}" data-cat="${k}">${label} (${count})</button>`;
+    }).join("");
+
+    chipsEl.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        qCat = btn.dataset.cat;
+        renderQcmChips();
+      });
+    });
+  }
+
+  function setQcmLen(len, btn) {
+    qLen = len;
+    const parent = $("#len-chips");
+    if (parent) {
+      parent.querySelectorAll(".chip").forEach(b => b.classList.remove("on"));
+    }
+    if (btn) btn.classList.add("on");
+  }
+
+  function startQcm(customPool = null) {
+    if (customPool && customPool.length) {
+      qPool = sh(customPool);
+    } else {
+      const filtered = sh(RAW_Q.filter(q => qCat === "all" || q.c === qCat));
+      qPool = qLen > 0 ? filtered.slice(0, qLen) : filtered;
+    }
+    qIdx = 0;
+    qScore = 0;
+    qBad = [];
+    const menu = $("#menu");
+    const play = $("#play");
+    if (menu) menu.classList.add("hide");
+    if (play) play.classList.remove("hide");
+    showQcmQuestion();
+  }
+
+  function showQcmQuestion() {
+    const play = $("#play");
+    if (!play) return;
+
+    if (qIdx >= qPool.length) {
+      const pct = Math.round((qScore / qPool.length) * 100);
+      play.innerHTML = `
+        <h3 style="font-size:20px;color:var(--ac);margin-top:0">Score final : ${qScore} / ${qPool.length} (${pct} %)</h3>
+        <p style="color:var(--mu)">${qScore === qPool.length ? "Optime ! Aucune erreur sur cette série !" : "Consulte le détail ci-dessous pour consolider tes acquis."}</p>
+        ${qBad.length ? `<h3>À revoir (${qBad.length}) :</h3>` + qBad.map(q => `<div class="note"><b>${q.q}</b><br>→ Réponse : <b>${q.a[0]}</b>${q.e ? `<br><small>${q.e}</small>` : ""}</div>`).join("") : ""}
+        <div class="btn-row" style="margin-top:16px">
+          <button type="button" class="go" id="qcm-back-menu">← Choisir un thème</button>
+          ${qBad.length ? `<button type="button" class="go sec" id="qcm-replay-bad">Rejouer mes ${qBad.length} erreurs ↻</button>` : ""}
+        </div>
+      `;
+      $("#qcm-back-menu").addEventListener("click", () => {
+        play.classList.add("hide");
+        $("#menu").classList.remove("hide");
+      });
+      const replayBtn = $("#qcm-replay-bad");
+      if (replayBtn) {
+        replayBtn.addEventListener("click", () => startQcm(qBad));
+      }
+      return;
+    }
+
+    const q = qPool[qIdx];
+    const choices = sh(q.a.map((text, idx) => ({ text, ok: idx === 0 })));
+    play.innerHTML = `
+      <div class="meta">
+        <span>${CAT_LABELS[q.c]}</span>
+        <span>Question ${qIdx + 1} / ${qPool.length} · <b>${qScore} ✓</b></span>
+      </div>
+      <div class="bar"><i style="width:${(qIdx / qPool.length) * 100}%"></i></div>
+      <div class="qt">${q.q}</div>
+      <div id="qcm-opts">
+        ${choices.map(ch => `<button type="button" class="opt" data-ok="${ch.ok ? 1 : 0}">${ch.text}</button>`).join("")}
+      </div>
+      <div class="fb" id="fb"></div>
+    `;
+
+    play.querySelectorAll("#qcm-opts .opt").forEach(btn => {
+      btn.addEventListener("click", () => handleQcmPick(btn));
+    });
+  }
+
+  function handleQcmPick(btn) {
+    const q = qPool[qIdx];
+    const play = $("#play");
+    play.querySelectorAll("#qcm-opts .opt").forEach(opt => {
+      opt.disabled = true;
+      if (opt.dataset.ok === "1") opt.classList.add("ok");
+    });
+
+    const isOk = btn.dataset.ok === "1";
+    if (isOk) {
+      qScore++;
+    } else {
+      btn.classList.add("ko");
+      qBad.push(q);
+    }
+
+    const fb = $("#fb");
+    fb.innerHTML = `${isOk ? "✅ <b>Exact !</b> " : `❌ <b>Réponse : ${q.a[0]}.</b> `}${q.e}
+      <p style="margin-top:12px"><button type="button" class="go" id="qcm-next">Suivant →</button></p>`;
+    $("#qcm-next").addEventListener("click", () => {
+      qIdx++;
+      showQcmQuestion();
+    });
+  }
+
+  /* ========================================================================
+     2. DONNÉES & ATELIER DÉCLINAISONS (1re, 2e MASCULIN & 2e NEUTRE)
+     ======================================================================== */
+  const CASE_NAMES = [
+    "Nominatif singulier", "Vocatif singulier", "Accusatif singulier",
+    "Génitif singulier", "Datif singulier", "Ablatif singulier",
+    "Nominatif pluriel", "Vocatif pluriel", "Accusatif pluriel",
+    "Génitif pluriel", "Datif pluriel", "Ablatif pluriel"
+  ];
+
+  const DECL_NOUNS = [
+    {
+      lemme: "rosa, ae (f.)", sens: "la rose", decl: "1re", stem: "ros",
+      ends: ["a", "a", "am", "ae", "ae", "a", "ae", "ae", "as", "arum", "is", "is"],
+      tip: "1re déclinaison : génitif singulier en -ae, génitif pluriel en -arum."
+    },
+    {
+      lemme: "puella, ae (f.)", sens: "la jeune fille", decl: "1re", stem: "puell",
+      ends: ["a", "a", "am", "ae", "ae", "a", "ae", "ae", "as", "arum", "is", "is"],
+      tip: "1re déclinaison féminine : accusatif singulier -am, accusatif pluriel -as."
+    },
+    {
+      lemme: "nauta, ae (m.)", sens: "le marin", decl: "1re", stem: "naut",
+      ends: ["a", "a", "am", "ae", "ae", "a", "ae", "ae", "as", "arum", "is", "is"],
+      tip: "Nom masculin de la 1re déclinaison : se décline exactement comme rosa."
+    },
+    {
+      lemme: "dominus, i (m.)", sens: "le maître", decl: "2e-m", stem: "domin",
+      ends: ["us", "e", "um", "i", "o", "o", "i", "i", "os", "orum", "is", "is"],
+      tip: "2e déclinaison en -us : attention au vocatif singulier en -e (domine !)."
+    },
+    {
+      lemme: "amicus, i (m.)", sens: "l'ami", decl: "2e-m", stem: "amic",
+      ends: ["us", "e", "um", "i", "o", "o", "i", "i", "os", "orum", "is", "is"],
+      tip: "2e déclinaison masculine : nominatif pluriel en -i, accusatif pluriel en -os."
+    },
+    {
+      lemme: "puer, pueri (m.)", sens: "l'enfant", decl: "2e-m", stem: "puer",
+      formsOverride: ["puer", "puer", "puerum", "pueri", "puero", "puero", "pueri", "pueri", "pueros", "puerorum", "pueris", "pueris"],
+      ends: ["", "", "um", "i", "o", "o", "i", "i", "os", "orum", "is", "is"],
+      tip: "Nom en -er qui garde son -e- à tous les cas (génitif : pueri)."
+    },
+    {
+      lemme: "ager, agri (m.)", sens: "le champ", decl: "2e-m", stem: "agr",
+      formsOverride: ["ager", "ager", "agrum", "agri", "agro", "agro", "agri", "agri", "agros", "agrorum", "agris", "agris"],
+      ends: ["", "", "um", "i", "o", "o", "i", "i", "os", "orum", "is", "is"],
+      tip: "Nom en -er qui perd son -e- dès le génitif singulier (radical agr-)."
+    },
+    {
+      lemme: "templum, i (n.)", sens: "le temple", decl: "2e-n", stem: "templ",
+      ends: ["um", "um", "um", "i", "o", "o", "a", "a", "a", "orum", "is", "is"],
+      tip: "Neutre : Nominatif = Vocatif = Accusatif (-um au singulier, -a au pluriel)."
+    },
+    {
+      lemme: "bellum, i (n.)", sens: "la guerre", decl: "2e-n", stem: "bell",
+      ends: ["um", "um", "um", "i", "o", "o", "a", "a", "a", "orum", "is", "is"],
+      tip: "Neutre pluriel en -a (bella) : ne pas confondre avec un féminin singulier !"
+    },
+    {
+      lemme: "donum, i (n.)", sens: "le cadeau / don", decl: "2e-n", stem: "don",
+      ends: ["um", "um", "um", "i", "o", "o", "a", "a", "a", "orum", "is", "is"],
+      tip: "Au génitif, datif et ablatif (doni, dono, donorum, donis), le neutre est identique au masculin."
+    }
+  ];
+
+  const decDrill = { mode: "write", filter: "all", streak: 0, answered: false, challenge: null };
+
+  function makeDecChallenge() {
+    const candidates = DECL_NOUNS.filter(n => decDrill.filter === "all" || n.decl === decDrill.filter);
+    const noun = candidates[Math.floor(Math.random() * candidates.length)];
+    const cIdx = Math.floor(Math.random() * 12);
+    const fullForm = noun.formsOverride ? noun.formsOverride[cIdx] : (noun.stem + noun.ends[cIdx]);
+    const ending = noun.ends[cIdx];
+    const stemDisplay = (noun.formsOverride && cIdx < 2) ? fullForm : noun.stem;
+    return { noun, cIdx, caseLabel: CASE_NAMES[cIdx], fullForm, stemDisplay, ending };
+  }
+
+  function renderDecDrillFilters() {
+    const el = $("#dec-filters");
+    if (!el) return;
+    const list = [
+      { id: "all", label: "Toutes (1re & 2e)" },
+      { id: "1re", label: "1re (-a)" },
+      { id: "2e-m", label: "2e Masc. (-us / -er)" },
+      { id: "2e-n", label: "2e Neutre (-um / -a)" }
+    ];
+    el.innerHTML = list.map(f =>
+      `<button type="button" class="chip ${decDrill.filter === f.id ? "on" : ""}" data-f="${f.id}">${f.label}</button>`
+    ).join("");
+    el.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        decDrill.filter = btn.dataset.f;
+        renderDecDrillFilters();
+        nextDecChallenge();
+      });
+    });
+  }
+
+  function nextDecChallenge() {
+    decDrill.answered = false;
+    decDrill.challenge = makeDecChallenge();
+    const c = decDrill.challenge;
+    const area = $("#dec-drill-area");
+    if (!area) return;
+
+    if (decDrill.mode === "write") {
+      area.innerHTML = `
+        <div style="color:var(--mu);font-size:14px">Décline le nom suivant :</div>
+        <div class="target-form">${c.noun.lemme} <span style="font-size:16px;color:var(--mu)">— ${c.noun.sens}</span></div>
+        <div class="prompt-sub">Donne le : <b>${c.caseLabel}</b></div>
+        <form id="dec-form" style="margin:10px 0">
+          <input type="text" id="dec-input" class="latin-input" placeholder="Tape la forme déclinée…" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <div class="btn-row" style="justify-content:center;margin-top:10px">
+            <button type="submit" class="go">Vérifier ✓</button>
+            <button type="button" class="go sec" id="dec-hint-btn">Indice (radical)</button>
+          </div>
+        </form>
+        <div id="dec-fb" class="fb"></div>
+      `;
+
+      $("#dec-hint-btn").addEventListener("click", () => {
+        if (decDrill.answered) return;
+        const inp = $("#dec-input");
+        inp.value = c.noun.stem;
+        $("#dec-fb").innerHTML = `💡 Radical : <b>${c.noun.stem}-</b> · ${c.noun.tip}`;
+        inp.focus();
+      });
+
+      $("#dec-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (decDrill.answered) {
+          nextDecChallenge();
+          return;
+        }
+        const inp = $("#dec-input");
+        const val = norm(inp.value);
+        if (!val) return;
+        decDrill.answered = true;
+        inp.readOnly = true;
+
+        if (val === norm(c.fullForm)) {
+          decDrill.streak++;
+          inp.classList.add("ok");
+          $("#dec-fb").innerHTML = `✅ <b>Optime !</b> Forme : <b>${c.stemDisplay}</b><b style="color:var(--ac)">${c.ending}</b><br><small>${c.noun.tip}</small><br><button type="button" class="go" style="margin-top:10px" id="dec-next">Mot suivant →</button>`;
+        } else {
+          decDrill.streak = 0;
+          inp.classList.add("ko");
+          $("#dec-fb").innerHTML = `❌ Réponse attendue : <b>${c.stemDisplay}</b><b style="color:var(--ac)">${c.ending}</b><br><small>${c.noun.tip}</small><br><button type="button" class="go" style="margin-top:10px" id="dec-next">Continuer →</button>`;
+        }
+        $("#dec-streak").textContent = `Série : ${decDrill.streak} 🔥`;
+        $("#dec-next").addEventListener("click", nextDecChallenge);
+      });
+    } else {
+      const matching = [];
+      for (let k = 0; k < 12; k++) {
+        const f = c.noun.formsOverride ? c.noun.formsOverride[k] : (c.noun.stem + c.noun.ends[k]);
+        if (f === c.fullForm) matching.push(CASE_NAMES[k]);
+      }
+      const correctText = matching.length > 1
+        ? `${c.caseLabel} (ou ${matching.filter(x => x !== c.caseLabel).join(", ")})`
+        : c.caseLabel;
+
+      const distractors = new Set();
+      while (distractors.size < 3) {
+        const cand = CASE_NAMES[Math.floor(Math.random() * 12)];
+        if (!matching.includes(cand)) distractors.add(cand);
+      }
+
+      const opts = sh([
+        { text: correctText, ok: true },
+        ...[...distractors].map(text => ({ text, ok: false }))
+      ]);
+
+      area.innerHTML = `
+        <div style="color:var(--mu);font-size:14px">Nom : <b>${c.noun.lemme}</b> (${c.noun.sens})</div>
+        <div class="target-form">${c.stemDisplay}<b>${c.ending}</b></div>
+        <div style="color:var(--mu);font-size:14px">Identifie le cas et le nombre :</div>
+        <div class="grid-2" id="dec-parse-opts" style="margin-top:10px;text-align:left">
+          ${opts.map(o => `<button type="button" class="opt" data-ok="${o.ok ? 1 : 0}">${o.text}</button>`).join("")}
+        </div>
+        <div id="dec-fb" class="fb"></div>
+      `;
+
+      area.querySelectorAll("#dec-parse-opts .opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (decDrill.answered) return;
+          decDrill.answered = true;
+          area.querySelectorAll("#dec-parse-opts .opt").forEach(b => {
+            b.disabled = true;
+            if (b.dataset.ok === "1") b.classList.add("ok");
+          });
+          if (btn.dataset.ok === "1") {
+            decDrill.streak++;
+            $("#dec-fb").innerHTML = `✅ <b>Exact !</b> <small>${c.noun.tip}</small><br><button type="button" class="go" style="margin-top:10px" id="dec-next">Mot suivant →</button>`;
+          } else {
+            decDrill.streak = 0;
+            btn.classList.add("ko");
+            $("#dec-fb").innerHTML = `❌ Réponse : <b>${c.caseLabel}</b>.<br><small>${c.noun.tip}</small><br><button type="button" class="go" style="margin-top:10px" id="dec-next">Continuer →</button>`;
+          }
+          $("#dec-streak").textContent = `Série : ${decDrill.streak} 🔥`;
+          $("#dec-next").addEventListener("click", nextDecChallenge);
+        });
+      });
+    }
+  }
+
+  /* ========================================================================
+     3. BASE DES 10 VERBES & TABLEAUX DE CONJUGAISON
+     ======================================================================== */
+  const PRON_FULL = ["1re sg (je)", "2e sg (tu)", "3e sg (il/elle)", "1re pl (nous)", "2e pl (vous)", "3e pl (ils/elles)"];
+  const PRON_SHORT = ["je", "tu", "il/elle", "nous", "vous", "ils/elles"];
+
+  const IMP = ["bam", "bas", "bat", "bamus", "batis", "bant"];
+  const FB  = ["bo", "bis", "bit", "bimus", "bitis", "bunt"];
+  const FA  = ["am", "es", "et", "emus", "etis", "ent"];
+  const FI  = ["iam", "ies", "iet", "iemus", "ietis", "ient"];
+  const PF  = ["i", "isti", "it", "imus", "istis", "erunt"];
+  const PQ  = ["eram", "eras", "erat", "eramus", "eratis", "erant"];
+  const FUT = ["ero", "eris", "erit", "erimus", "eritis", "erint"];
+  const SI  = ["m", "s", "t", "mus", "tis", "nt"];
+  const SP_PF = ["erim", "eris", "erit", "erimus", "eritis", "erint"];
+  const SP_PQ = ["issem", "isses", "isset", "issemus", "issetis", "issent"];
+  const PAS_IMP = ["bar", "baris", "batur", "bamur", "bamini", "bantur"];
+
+  const VERBS = [
+    {
+      id: "amare", n: "amāre", f: "aimer", g: "1re conj.",
+      prim: "amo, amas, amāre, amavi, amatum",
+      ind: {
+        P: ["am", ["o", "as", "at", "amus", "atis", "ant"]],
+        I: ["ama", IMP],
+        F: ["ama", FB],
+        X: ["amav", PF],
+        Q: ["amav", PQ],
+        A: ["amav", FUT]
+      },
+      sub: {
+        P: ["am", ["em", "es", "et", "emus", "etis", "ent"]],
+        I: ["amare", SI],
+        X: ["amav", SP_PF],
+        Q: ["amav", SP_PQ]
+      },
+      pas: {
+        P: ["am", ["or", "aris", "atur", "amur", "amini", "antur"]],
+        I: ["ama", PAS_IMP],
+        F: ["ama", ["bor", "beris", "bitur", "bimur", "bimini", "buntur"]],
+        X: ["amatus ", ["sum", "es", "est", "sumus (i)", "estis (i)", "sunt (i)"]]
+      },
+      nom: {
+        impSg: "am<b class='end'>a</b>", impPl: "ama<b class='end'>te</b>",
+        infP: "am<b class='end'>āre</b>", infX: "amav<b class='end'>isse</b>", infF: "amat<b class='end'>urum esse</b>",
+        partP: "ama<b class='end'>ns, -ntis</b>", partX: "amat<b class='end'>us, a, um</b>", partF: "amat<b class='end'>urus, a, um</b>"
+      },
+      tip: "Au subjonctif présent, la 1re conjugaison remplace son <b>-a-</b> caractéristique par un <b>-e-</b> (<i>amem, ames…</i>)."
+    },
+    {
+      id: "monere", n: "monēre", f: "avertir", g: "2e conj.",
+      prim: "moneo, mones, monēre, monui, monitum",
+      ind: {
+        P: ["mon", ["eo", "es", "et", "emus", "etis", "ent"]],
+        I: ["mone", IMP],
+        F: ["mone", FB],
+        X: ["monu", PF],
+        Q: ["monu", PQ],
+        A: ["monu", FUT]
+      },
+      sub: {
+        P: ["mone", ["am", "as", "at", "amus", "atis", "ant"]],
+        I: ["monere", SI],
+        X: ["monu", SP_PF],
+        Q: ["monu", SP_PQ]
+      },
+      pas: {
+        P: ["mon", ["eor", "eris", "etur", "emur", "emini", "entur"]],
+        I: ["mone", PAS_IMP],
+        F: ["mone", ["bor", "beris", "bitur", "bimur", "bimini", "buntur"]],
+        X: ["monitus ", ["sum", "es", "est", "sumus (i)", "estis (i)", "sunt (i)"]]
+      },
+      nom: {
+        impSg: "mon<b class='end'>e</b>", impPl: "mone<b class='end'>te</b>",
+        infP: "mon<b class='end'>ēre</b>", infX: "monu<b class='end'>isse</b>", infF: "monit<b class='end'>urum esse</b>",
+        partP: "mone<b class='end'>ns, -ntis</b>", partX: "monit<b class='end'>us, a, um</b>", partF: "monit<b class='end'>urus, a, um</b>"
+      },
+      tip: "Comme la 1re conjugaison, la 2e forme son futur en <b>-bo, -bis, -bit</b> (<i>monebo</i>)."
+    },
+    {
+      id: "regere", n: "regere", f: "diriger", g: "3e conj.",
+      prim: "rego, regis, regere, rexi, rectum",
+      ind: {
+        P: ["reg", ["o", "is", "it", "imus", "itis", "unt"]],
+        I: ["rege", IMP],
+        F: ["reg", FA],
+        X: ["rex", PF],
+        Q: ["rex", PQ],
+        A: ["rex", FUT]
+      },
+      sub: {
+        P: ["reg", ["am", "as", "at", "amus", "atis", "ant"]],
+        I: ["regere", SI],
+        X: ["rex", SP_PF],
+        Q: ["rex", SP_PQ]
+      },
+      pas: {
+        P: ["reg", ["or", "eris", "itur", "imur", "imini", "untur"]],
+        I: ["rege", PAS_IMP],
+        F: ["reg", ["ar", "eris", "etur", "emur", "emini", "entur"]],
+        X: ["rectus ", ["sum", "es", "est", "sumus (i)", "estis (i)", "sunt (i)"]]
+      },
+      nom: {
+        impSg: "reg<b class='end'>e</b>", impPl: "reg<b class='end'>ite</b>",
+        infP: "reg<b class='end'>ere</b>", infX: "rex<b class='end'>isse</b>", infF: "rect<b class='end'>urum esse</b>",
+        partP: "rege<b class='end'>ns, -ntis</b>", partX: "rect<b class='end'>us, a, um</b>", partF: "rect<b class='end'>urus, a, um</b>"
+      },
+      tip: "Futur de la 3e conjugaison en <b>-am, -es, -et</b> (et non <i>-bo</i>). La 1re pers. <i>regam</i> est identique au subjonctif présent !"
+    },
+    {
+      id: "capere", n: "capere", f: "prendre", g: "3e mixte",
+      prim: "capio, capis, capere, cepi, captum",
+      ind: {
+        P: ["cap", ["io", "is", "it", "imus", "itis", "iunt"]],
+        I: ["capie", IMP],
+        F: ["cap", FI],
+        X: ["cep", PF],
+        Q: ["cep", PQ],
+        A: ["cep", FUT]
+      },
+      sub: {
+        P: ["cap", ["iam", "ias", "iat", "iamus", "iatis", "iant"]],
+        I: ["capere", SI],
+        X: ["cep", SP_PF],
+        Q: ["cep", SP_PQ]
+      },
+      pas: {
+        P: ["cap", ["ior", "eris", "itur", "imur", "imini", "iuntur"]],
+        I: ["capie", PAS_IMP],
+        F: ["cap", ["iar", "ieris", "ietur", "iemur", "iemini", "ientur"]],
+        X: ["captus ", ["sum", "es", "est", "sumus (i)", "estis (i)", "sunt (i)"]]
+      },
+      nom: {
+        impSg: "cap<b class='end'>e</b>", impPl: "cap<b class='end'>ite</b>",
+        infP: "cap<b class='end'>ere</b>", infX: "cep<b class='end'>isse</b>", infF: "capt<b class='end'>urum esse</b>",
+        partP: "capie<b class='end'>ns, -ntis</b>", partX: "capt<b class='end'>us, a, um</b>", partF: "capt<b class='end'>urus, a, um</b>"
+      },
+      tip: "Garde un <b>-i-</b> devant les voyelles (<i>capiunt, capiebam, capiam</i>), mais suit la 3e devant <b>r</b> (<i>capere, caperem</i>)."
+    },
+    {
+      id: "audire", n: "audīre", f: "entendre", g: "4e conj.",
+      prim: "audio, audis, audīre, audivi, auditum",
+      ind: {
+        P: ["aud", ["io", "is", "it", "imus", "itis", "iunt"]],
+        I: ["audie", IMP],
+        F: ["aud", FI],
+        X: ["audiv", PF],
+        Q: ["audiv", PQ],
+        A: ["audiv", FUT]
+      },
+      sub: {
+        P: ["aud", ["iam", "ias", "iat", "iamus", "iatis", "iant"]],
+        I: ["audire", SI],
+        X: ["audiv", SP_PF],
+        Q: ["audiv", SP_PQ]
+      },
+      pas: {
+        P: ["aud", ["ior", "iris", "itur", "imur", "imini", "iuntur"]],
+        I: ["audie", PAS_IMP],
+        F: ["aud", ["iar", "ieris", "ietur", "iemur", "iemini", "ientur"]],
+        X: ["auditus ", ["sum", "es", "est", "sumus (i)", "estis (i)", "sunt (i)"]]
+      },
+      nom: {
+        impSg: "aud<b class='end'>i</b>", impPl: "audi<b class='end'>te</b>",
+        infP: "aud<b class='end'>īre</b>", infX: "audiv<b class='end'>isse</b>", infF: "audit<b class='end'>urum esse</b>",
+        partP: "audie<b class='end'>ns, -ntis</b>", partX: "audit<b class='end'>us, a, um</b>", partF: "audit<b class='end'>urus, a, um</b>"
+      },
+      tip: "Conserve son <b>-ī-</b> long au présent (<i>audīs, audīmus, audītis</i>), à l'impératif (<i>audī, audīte</i>) et au subjonctif imparfait (<i>audīrem</i>)."
+    },
+    {
+      id: "esse", n: "esse", f: "être", g: "irrégulier",
+      prim: "sum, es, esse, fui, —",
+      ind: {
+        P: ["", ["sum", "es", "est", "sumus", "estis", "sunt"]],
+        I: ["", ["eram", "eras", "erat", "eramus", "eratis", "erant"]],
+        F: ["", ["ero", "eris", "erit", "erimus", "eritis", "erunt"]],
+        X: ["fu", PF],
+        Q: ["fu", PQ],
+        A: ["fu", FUT]
+      },
+      sub: {
+        P: ["", ["sim", "sis", "sit", "simus", "sitis", "sint"]],
+        I: ["esse", SI],
+        X: ["fu", SP_PF],
+        Q: ["fu", SP_PQ]
+      },
+      pas: null,
+      nom: {
+        impSg: "<b class='end'>es</b>", impPl: "es<b class='end'>te</b>",
+        infP: "<b class='end'>esse</b>", infX: "fu<b class='end'>isse</b>", infF: "fut<b class='end'>urum esse</b> (fore)",
+        partP: "—", partX: "—", partF: "fut<b class='end'>urus, a, um</b>"
+      },
+      tip: "Aux temps du parfait (thème <b>fu-</b>), <i>esse</i> est 100 % régulier !"
+    },
+    {
+      id: "posse", n: "posse", f: "pouvoir", g: "irrégulier",
+      prim: "possum, potes, posse, potui, —",
+      ind: {
+        P: ["", ["possum", "potes", "potest", "possumus", "potestis", "possunt"]],
+        I: ["pot", ["eram", "eras", "erat", "eramus", "eratis", "erant"]],
+        F: ["pot", ["ero", "eris", "erit", "erimus", "eritis", "erunt"]],
+        X: ["potu", PF],
+        Q: ["potu", PQ],
+        A: ["potu", FUT]
+      },
+      sub: {
+        P: ["poss", ["im", "is", "it", "imus", "itis", "int"]],
+        I: ["posse", SI],
+        X: ["potu", SP_PF],
+        Q: ["potu", SP_PQ]
+      },
+      pas: null,
+      nom: {
+        impSg: "—", impPl: "—",
+        infP: "<b class='end'>posse</b>", infX: "potu<b class='end'>isse</b>", infF: "—",
+        partP: "pote<b class='end'>ns, -ntis</b> (adj.)", partX: "—", partF: "—"
+      },
+      tip: "Composé de <b>pot-</b> + <i>esse</i>. Devant <b>s</b>, le <b>t</b> s'assimile en <b>s</b> (<i>possum</i>) ; devant voyelle, il reste <b>pot-</b> (<i>potes, poteram</i>)."
+    },
+    {
+      id: "ire", n: "īre", f: "aller", g: "irrégulier",
+      prim: "eo, is, īre, ivi (ii), itum",
+      ind: {
+        P: ["", ["eo", "is", "it", "imus", "itis", "eunt"]],
+        I: ["i", IMP],
+        F: ["i", FB],
+        X: ["iv", PF],
+        Q: ["iv", PQ],
+        A: ["iv", FUT]
+      },
+      sub: {
+        P: ["e", ["am", "as", "at", "amus", "atis", "ant"]],
+        I: ["ire", SI],
+        X: ["iv", SP_PF],
+        Q: ["iv", SP_PQ]
+      },
+      pas: null,
+      nom: {
+        impSg: "<b class='end'>i</b>", impPl: "i<b class='end'>te</b>",
+        infP: "<b class='end'>īre</b>", infX: "iv<b class='end'>isse</b>", infF: "it<b class='end'>urum esse</b>",
+        partP: "ie<b class='end'>ns, euntis</b>", partX: "it<b class='end'>um</b> (supin)", partF: "it<b class='end'>urus, a, um</b>"
+      },
+      tip: "Le thème <b>i-</b> devient <b>e-</b> devant les voyelles <i>a, o, u</i> (<i>eo, eunt, eam</i>). Futur en <b>-bo</b> (<i>ibo, ibis…</i>)."
+    },
+    {
+      id: "ferre", n: "ferre", f: "porter", g: "irrégulier",
+      prim: "fero, fers, ferre, tuli, latum",
+      ind: {
+        P: ["fer", ["o", "s", "t", "imus", "itis", "unt"]],
+        I: ["fere", IMP],
+        F: ["fer", FA],
+        X: ["tul", PF],
+        Q: ["tul", PQ],
+        A: ["tul", FUT]
+      },
+      sub: {
+        P: ["fer", ["am", "as", "at", "amus", "atis", "ant"]],
+        I: ["ferre", SI],
+        X: ["tul", SP_PF],
+        Q: ["tul", SP_PQ]
+      },
+      pas: {
+        P: ["fer", ["or", "ris", "tur", "imur", "imini", "untur"]],
+        I: ["fere", PAS_IMP],
+        F: ["fer", ["ar", "eris", "etur", "emur", "emini", "entur"]],
+        X: ["latus ", ["sum", "es", "est", "sumus (i)", "estis (i)", "sunt (i)"]]
+      },
+      nom: {
+        impSg: "<b class='end'>fer</b>", impPl: "fer<b class='end'>te</b>",
+        infP: "<b class='end'>ferre</b>", infX: "tul<b class='end'>isse</b>", infF: "lat<b class='end'>urum esse</b>",
+        partP: "fere<b class='end'>ns, -ntis</b>", partX: "lat<b class='end'>us, a, um</b>", partF: "lat<b class='end'>urus, a, um</b>"
+      },
+      tip: "Perd la voyelle de liaison devant <i>r, s, t</i> : <i>fers, fert, fertis, ferre, ferrem, fer</i>. Parfait <i>tuli</i>, supin <i>latum</i>."
+    },
+    {
+      id: "velle", n: "velle", f: "vouloir", g: "irrégulier",
+      prim: "volo, vis, velle, volui, —",
+      ind: {
+        P: ["", ["volo", "vis", "vult", "volumus", "vultis", "volunt"]],
+        I: ["vole", IMP],
+        F: ["vol", FA],
+        X: ["volu", PF],
+        Q: ["volu", PQ],
+        A: ["volu", FUT]
+      },
+      sub: {
+        P: ["vel", ["im", "is", "it", "imus", "itis", "int"]],
+        I: ["velle", SI],
+        X: ["volu", SP_PF],
+        Q: ["volu", SP_PQ]
+      },
+      pas: null,
+      nom: {
+        impSg: "— (noli)", impPl: "— (nolite)",
+        infP: "<b class='end'>velle</b>", infX: "volu<b class='end'>isse</b>", infF: "—",
+        partP: "vole<b class='end'>ns, -ntis</b>", partX: "—", partF: "—"
+      },
+      tip: "Alterne entre <b>vol-</b> (devant <i>o, u, e</i>) et <b>vel-</b> (devant <i>i, l</i>). Subjonctif présent en <b>-im</b> (<i>velim, velis…</i>)."
+    }
+  ];
+
+  const MODES = [
+    { id: "ind", label: "Indicatif Actif (6 temps)" },
+    { id: "sub", label: "Subjonctif Actif (4 temps)" },
+    { id: "pas", label: "Indicatif Passif" },
+    { id: "nom", label: "Impératif, Infinitifs & Participes" }
+  ];
+
+  const verbPanes = [
+    { verbIdx: 0, mode: "ind" },
+    { verbIdx: 5, mode: "ind" }
+  ];
+  let dualVerbCompare = false;
+
+  function renderSingleVerbPane(paneIdx) {
+    const st = verbPanes[paneIdx];
+    const v = VERBS[st.verbIdx];
+    const box = $(`#verb-pane-${paneIdx}`);
+    if (!box) return;
+
+    const verbBtns = VERBS.map((vb, idx) =>
+      `<button type="button" class="vb ${idx === st.verbIdx ? "on" : ""}" data-vi="${idx}">${vb.n}</button>`
+    ).join("");
+
+    const modeBtns = MODES.map(m => {
+      const dis = m.id === "pas" && !v.pas;
+      return `<button type="button" class="mb ${m.id === st.mode ? "on" : ""}" data-mi="${m.id}" ${dis ? 'disabled style="opacity:0.4;cursor:not-allowed"' : ""}>${m.label}</button>`;
+    }).join("");
+
+    let tableHtml = "";
+    if (st.mode === "ind") {
+      const keys = ["P", "I", "F", "X", "Q", "A"];
+      const names = ["Présent", "Imparfait", "Futur", "Parfait", "Plus-que-parfait", "Futur antérieur"];
+      tableHtml = `<div class="sc"><table>
+        <tr><th>Pers.</th>${names.map(n => `<th>${n}</th>`).join("")}</tr>
+        ${PRON_SHORT.map((p, r) => `<tr><td class="pr">${p}</td>${keys.map(k => `<td>${v.ind[k][0]}<b class="end">${v.ind[k][1][r]}</b></td>`).join("")}</tr>`).join("")}
+      </table></div>`;
+    } else if (st.mode === "sub") {
+      const keys = ["P", "I", "X", "Q"];
+      const names = ["Subj. Présent", "Subj. Imparfait", "Subj. Parfait", "Subj. Plus-que-parfait"];
+      tableHtml = `<div class="sc"><table>
+        <tr><th>Pers.</th>${names.map(n => `<th>${n}</th>`).join("")}</tr>
+        ${PRON_SHORT.map((p, r) => `<tr><td class="pr">${p}</td>${keys.map(k => `<td>${v.sub[k][0]}<b class="end">${v.sub[k][1][r]}</b></td>`).join("")}</tr>`).join("")}
+      </table></div>`;
+    } else if (st.mode === "pas") {
+      const keys = ["P", "I", "F", "X"];
+      const names = ["Présent Passif", "Imparfait Passif", "Futur Passif", "Parfait Passif"];
+      tableHtml = `<div class="sc"><table>
+        <tr><th>Pers.</th>${names.map(n => `<th>${n}</th>`).join("")}</tr>
+        ${PRON_SHORT.map((p, r) => `<tr><td class="pr">${p}</td>${keys.map(k => `<td>${v.pas[k][0]}<b class="end">${v.pas[k][1][r]}</b></td>`).join("")}</tr>`).join("")}
+      </table></div>`;
+    } else if (st.mode === "nom") {
+      const n = v.nom;
+      tableHtml = `<div class="sc"><table>
+        <tr><th>Mode / Forme</th><th>Singulier / Masculin</th><th>Pluriel / Génitif</th></tr>
+        <tr><td><b>Impératif présent</b></td><td>${n.impSg} <span class="pr">(2e sg)</span></td><td>${n.impPl} <span class="pr">(2e pl)</span></td></tr>
+        <tr><td><b>Infinitif présent</b></td><td colspan="2">${n.infP}</td></tr>
+        <tr><td><b>Infinitif parfait</b></td><td colspan="2">${n.infX}</td></tr>
+        <tr><td><b>Infinitif futur</b></td><td colspan="2">${n.infF}</td></tr>
+        <tr><td><b>Participe présent</b></td><td colspan="2">${n.partP}</td></tr>
+        <tr><td><b>Participe parfait</b></td><td colspan="2">${n.partX}</td></tr>
+        <tr><td><b>Participe futur</b></td><td colspan="2">${n.partF}</td></tr>
+      </table></div>`;
+    }
+
+    box.innerHTML = `
+      <div class="btn-row">${verbBtns}</div>
+      <div class="btn-row" style="border-top:1px solid var(--bd);padding-top:8px">${modeBtns}</div>
+      <div style="margin-top:10px">
+        <h3 style="margin:0;font-size:18px;color:var(--ac)">${v.n} — ${v.f} <span style="color:var(--mu);font-size:13.5px">(${v.g})</span></h3>
+        <div style="margin-top:6px"><span class="prim">Temps primitifs : ${v.prim}</span></div>
+        ${tableHtml}
+        <div class="note"><strong>Astuce (${v.n}) :</strong> ${v.tip}</div>
+      </div>
+    `;
+
+    box.querySelectorAll(".vb").forEach(btn => {
+      btn.addEventListener("click", () => {
+        st.verbIdx = Number(btn.dataset.vi);
+        if (st.mode === "pas" && !VERBS[st.verbIdx].pas) st.mode = "ind";
+        renderSingleVerbPane(paneIdx);
+      });
+    });
+    box.querySelectorAll(".mb").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        st.mode = btn.dataset.mi;
+        renderSingleVerbPane(paneIdx);
+      });
+    });
+  }
+
+  function renderVerbTables() {
+    const grid = $("#verb-compare-grid");
+    const pane1 = $("#verb-pane-1");
+    if (grid) grid.classList.toggle("dual", dualVerbCompare);
+    if (pane1) pane1.classList.toggle("hide", !dualVerbCompare);
+    renderSingleVerbPane(0);
+    if (dualVerbCompare) renderSingleVerbPane(1);
+  }
+
+  /* ========================================================================
+     4. ATELIER CONJUGAISONS (SAISIE & ANALYSE)
+     ======================================================================== */
+  const TENSE_POOL = [
+    { id: "ind.P", label: "Indicatif Présent" },
+    { id: "ind.I", label: "Indicatif Imparfait" },
+    { id: "ind.F", label: "Indicatif Futur" },
+    { id: "ind.X", label: "Indicatif Parfait" },
+    { id: "ind.Q", label: "Indicatif Plus-que-parfait" },
+    { id: "ind.A", label: "Indicatif Futur antérieur" },
+    { id: "sub.P", label: "Subjonctif Présent" },
+    { id: "sub.I", label: "Subjonctif Imparfait" },
+    { id: "sub.Q", label: "Subjonctif Plus-que-parfait" },
+    { id: "pas.P", label: "Indicatif Présent Passif" },
+    { id: "pas.I", label: "Indicatif Imparfait Passif" }
+  ];
+
+  const verbDrill = {
+    mode: "write",
+    verbs: new Set(["amare", "monere", "regere", "capere", "audire", "esse"]),
+    tenses: new Set(["ind.P", "ind.I", "ind.F", "ind.X", "ind.Q", "sub.I"]),
+    streak: 0,
+    answered: false,
+    challenge: null
+  };
+
+  function makeVerbChallenge() {
+    const vList = VERBS.filter(v => verbDrill.verbs.has(v.id));
+    const tList = TENSE_POOL.filter(t => verbDrill.tenses.has(t.id));
+
+    for (let tries = 0; tries < 50; tries++) {
+      const v = vList[Math.floor(Math.random() * vList.length)];
+      const t = tList[Math.floor(Math.random() * tList.length)];
+      const [mKey, tKey] = t.id.split(".");
+      if (!v[mKey] || !v[mKey][tKey]) continue;
+
+      const pIdx = Math.floor(Math.random() * 6);
+      const stem = v[mKey][tKey][0];
+      const ending = v[mKey][tKey][1][pIdx];
+      return { v, t, pIdx, stem, ending, fullForm: stem + ending };
+    }
+    return { v: VERBS[0], t: TENSE_POOL[0], pIdx: 0, stem: "am", ending: "o", fullForm: "amo" };
+  }
+
+  function renderVerbDrillFilters() {
+    const vEl = $("#vd-verbs");
+    const tEl = $("#vd-tenses");
+    if (!vEl || !tEl) return;
+
+    vEl.innerHTML = VERBS.map(v =>
+      `<button type="button" class="chip ${verbDrill.verbs.has(v.id) ? "on" : ""}" data-vid="${v.id}">${v.n}</button>`
+    ).join("");
+    vEl.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.vid;
+        if (verbDrill.verbs.has(id) && verbDrill.verbs.size > 1) verbDrill.verbs.delete(id);
+        else verbDrill.verbs.add(id);
+        renderVerbDrillFilters();
+        nextVerbChallenge();
+      });
+    });
+
+    tEl.innerHTML = TENSE_POOL.map(t =>
+      `<button type="button" class="chip ${verbDrill.tenses.has(t.id) ? "on" : ""}" data-tid="${t.id}">${t.label}</button>`
+    ).join("");
+    tEl.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.tid;
+        if (verbDrill.tenses.has(id) && verbDrill.tenses.size > 1) verbDrill.tenses.delete(id);
+        else verbDrill.tenses.add(id);
+        renderVerbDrillFilters();
+        nextVerbChallenge();
+      });
+    });
+  }
+
+  function nextVerbChallenge() {
+    verbDrill.answered = false;
+    verbDrill.challenge = makeVerbChallenge();
+    const c = verbDrill.challenge;
+    const area = $("#verb-drill-area");
+    if (!area) return;
+
+    if (verbDrill.mode === "write") {
+      area.innerHTML = `
+        <div style="color:var(--mu);font-size:14px">Conjugue le verbe :</div>
+        <div class="target-form">${c.v.n} <span style="font-size:16px;color:var(--mu)">(${c.v.f})</span></div>
+        <div class="prompt-sub"><b>${c.t.label}</b> · <b>${PRON_FULL[c.pIdx]}</b></div>
+        <form id="verb-form" style="margin:10px 0">
+          <input type="text" id="verb-input" class="latin-input" placeholder="Tape la forme latine…" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <div class="btn-row" style="justify-content:center;margin-top:10px">
+            <button type="submit" class="go">Vérifier ✓</button>
+            <button type="button" class="go sec" id="verb-hint-btn">Indice (radical)</button>
+          </div>
+        </form>
+        <div id="verb-fb" class="fb"></div>
+      `;
+
+      $("#verb-hint-btn").addEventListener("click", () => {
+        if (verbDrill.answered) return;
+        const inp = $("#verb-input");
+        if (c.stem) {
+          inp.value = c.stem;
+          $("#verb-fb").innerHTML = `💡 Radical : <b>${c.stem}-</b> (ajoute la terminaison du <i>${c.t.label.toLowerCase()}</i>).`;
+        } else {
+          $("#verb-fb").innerHTML = `💡 Forme irrégulière commençant par <b>${c.fullForm[0]}…</b>`;
+        }
+        inp.focus();
+      });
+
+      $("#verb-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (verbDrill.answered) {
+          nextVerbChallenge();
+          return;
+        }
+        const inp = $("#verb-input");
+        const val = norm(inp.value);
+        if (!val) return;
+        verbDrill.answered = true;
+        inp.readOnly = true;
+
+        if (val === norm(c.fullForm)) {
+          verbDrill.streak++;
+          inp.classList.add("ok");
+          $("#verb-fb").innerHTML = `✅ <b>Optime !</b> Décomposition : <b>${c.stem}</b><b style="color:var(--ac)">${c.ending}</b><br><button type="button" class="go" style="margin-top:10px" id="verb-next">Forme suivante →</button>`;
+        } else {
+          verbDrill.streak = 0;
+          inp.classList.add("ko");
+          $("#verb-fb").innerHTML = `❌ Réponse attendue : <b>${c.stem}</b><b style="color:var(--ac)">${c.ending}</b><br><small>${c.v.tip}</small><br><button type="button" class="go" style="margin-top:10px" id="verb-next">Continuer →</button>`;
+        }
+        $("#verb-streak").textContent = `Série : ${verbDrill.streak} 🔥`;
+        $("#verb-next").addEventListener("click", nextVerbChallenge);
+      });
+    } else {
+      const correctDesc = `${c.v.n} · ${c.t.label} · ${PRON_SHORT[c.pIdx]}`;
+      const distractors = new Set();
+      while (distractors.size < 3) {
+        const d = makeVerbChallenge();
+        const desc = `${d.v.n} · ${d.t.label} · ${PRON_SHORT[d.pIdx]}`;
+        if (desc !== correctDesc) distractors.add(desc);
+      }
+
+      const opts = sh([
+        { text: correctDesc, ok: true },
+        ...[...distractors].map(text => ({ text, ok: false }))
+      ]);
+
+      area.innerHTML = `
+        <div style="color:var(--mu);font-size:14px">Identifie cette forme verbale :</div>
+        <div class="target-form">${c.stem}<b>${c.ending}</b></div>
+        <div class="grid-2" id="verb-parse-opts" style="margin-top:10px;text-align:left">
+          ${opts.map(o => `<button type="button" class="opt" data-ok="${o.ok ? 1 : 0}">${o.text}</button>`).join("")}
+        </div>
+        <div id="verb-fb" class="fb"></div>
+      `;
+
+      area.querySelectorAll("#verb-parse-opts .opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (verbDrill.answered) return;
+          verbDrill.answered = true;
+          area.querySelectorAll("#verb-parse-opts .opt").forEach(b => {
+            b.disabled = true;
+            if (b.dataset.ok === "1") b.classList.add("ok");
+          });
+          if (btn.dataset.ok === "1") {
+            verbDrill.streak++;
+            $("#verb-fb").innerHTML = `✅ <b>Bravo !</b> (${c.v.f})<br><button type="button" class="go" style="margin-top:10px" id="verb-next">Forme suivante →</button>`;
+          } else {
+            verbDrill.streak = 0;
+            btn.classList.add("ko");
+            $("#verb-fb").innerHTML = `❌ C'était : <b>${c.v.n} (${c.v.f}) · ${c.t.label} · ${PRON_SHORT[c.pIdx]}</b>.<br><button type="button" class="go" style="margin-top:10px" id="verb-next">Continuer →</button>`;
+          }
+          $("#verb-streak").textContent = `Série : ${verbDrill.streak} 🔥`;
+          $("#verb-next").addEventListener("click", nextVerbChallenge);
+        });
+      });
+    }
+  }
+
+  /* ========================================================================
+     5. DÉFINITION DES SECTIONS & SYSTÈME DE FENÊTRES DÉTACHABLES
+     ======================================================================== */
+  const SECTIONS = {
+    "qcm": {
+      tab: "q",
+      title: "QCM · 100 Questions",
+      html: `
+        <div id="menu">
+          <h3 style="margin-top:0">Choisis un thème</h3>
+          <div class="btn-row" id="chips"></div>
+          <h3>Longueur de la série</h3>
+          <div class="btn-row" id="len-chips">
+            <button type="button" class="chip on" data-len="10">Rapide (10)</button>
+            <button type="button" class="chip" data-len="25">Moyenne (25)</button>
+            <button type="button" class="chip" data-len="0">Tout (100)</button>
+          </div>
+          <p style="margin-top:14px"><button type="button" class="go" id="start-qcm-btn">Commencer le QCM →</button></p>
+        </div>
+        <div id="play" class="hide"></div>
+      `,
+      init: () => {
+        renderQcmChips();
+        $("#len-chips").querySelectorAll(".chip").forEach(btn => {
+          btn.addEventListener("click", () => setQcmLen(Number(btn.dataset.len), btn));
+        });
+        $("#start-qcm-btn").addEventListener("click", () => startQcm());
+      }
+    },
+    "dec-drill": {
+      tab: "q",
+      title: "Atelier Déclinaisons (Saisie & Analyse)",
+      html: `
+        <div class="meta" style="margin-bottom:8px">
+          <div class="btn-row" style="margin:0" id="dec-mode-btns">
+            <button type="button" class="chip on" data-m="write">✍️ Décliner</button>
+            <button type="button" class="chip" data-m="parse">🔍 Identifier le cas</button>
+          </div>
+          <span class="badge" id="dec-streak">Série : 0 🔥</span>
+        </div>
+        <div class="btn-row" id="dec-filters"></div>
+        <div id="dec-drill-area" class="drill-box"></div>
+      `,
+      init: () => {
+        $("#dec-mode-btns").querySelectorAll(".chip").forEach(btn => {
+          btn.addEventListener("click", () => {
+            decDrill.mode = btn.dataset.m;
+            $("#dec-mode-btns").querySelectorAll(".chip").forEach(b => b.classList.toggle("on", b === btn));
+            nextDecChallenge();
+          });
+        });
+        renderDecDrillFilters();
+        nextDecChallenge();
+      }
+    },
+    "verb-drill": {
+      tab: "q",
+      title: "Atelier Conjugaisons (Saisie & Analyse)",
+      html: `
+        <div class="meta" style="margin-bottom:8px">
+          <div class="btn-row" style="margin:0" id="verb-mode-btns">
+            <button type="button" class="chip on" data-m="write">✍️ Conjuguer</button>
+            <button type="button" class="chip" data-m="parse">🔍 Analyser la forme</button>
+          </div>
+          <span class="badge" id="verb-streak">Série : 0 🔥</span>
+        </div>
+        <details style="margin-bottom:8px;color:var(--mu);font-size:13.5px">
+          <summary style="cursor:pointer;color:var(--tx);font-weight:600">Filtrer verbes &amp; temps</summary>
+          <div style="margin-top:6px">
+            <div class="btn-row" id="vd-verbs"></div>
+            <div class="btn-row" id="vd-tenses" style="margin-top:6px"></div>
+          </div>
+        </details>
+        <div id="verb-drill-area" class="drill-box"></div>
+      `,
+      init: () => {
+        $("#verb-mode-btns").querySelectorAll(".chip").forEach(btn => {
+          btn.addEventListener("click", () => {
+            verbDrill.mode = btn.dataset.m;
+            $("#verb-mode-btns").querySelectorAll(".chip").forEach(b => b.classList.toggle("on", b === btn));
+            nextVerbChallenge();
+          });
+        });
+        renderVerbDrillFilters();
+        nextVerbChallenge();
+      }
+    },
+    "memo-cas": {
+      tab: "d",
+      title: "Mémo : Les 6 cas latins et leurs fonctions",
+      html: `
+        <div class="sc">
+          <table>
+            <tr><th>Cas</th><th>Fonction principale</th><th>Question / Exemple</th></tr>
+            <tr><td><b>Nominatif</b></td><td>Sujet ou attribut du sujet</td><td><i>Qui est-ce qui ?</i> — <b>Rosa</b> pulchra est.</td></tr>
+            <tr><td><b>Vocatif</b></td><td>Apostrophe (interpellation)</td><td><i>Ô… !</i> — Salve, <b>domine</b> !</td></tr>
+            <tr><td><b>Accusatif</b></td><td>Complément d'objet direct (COD)</td><td><i>Qui ? Quoi ?</i> — <b>Rosam</b> video.</td></tr>
+            <tr><td><b>Génitif</b></td><td>Complément du nom (appartenance)</td><td><i>De qui ? De quoi ?</i> — Color <b>rosae</b>.</td></tr>
+            <tr><td><b>Datif</b></td><td>Complément d'objet indirect (COI)</td><td><i>À qui ? À quoi ?</i> — <b>Domino</b> do.</td></tr>
+            <tr><td><b>Ablatif</b></td><td>Complément circonstanciel (lieu, moyen…)</td><td><i>Par, avec, dans…</i> — Cum <b>amico</b>.</td></tr>
+          </table>
+        </div>
+      `
+    },
+    "decl-1": {
+      tab: "d",
+      title: "1re Déclinaison (Féminin · rosa, rosae)",
+      html: `
+        <div style="margin-bottom:8px"><span class="prim">Modèle : rosa, rosae (f. · la rose) · Radical : ros-</span></div>
+        <div class="sc">
+          <table>
+            <tr><th>Cas</th><th>Singulier</th><th>Term.</th><th>Pluriel</th><th>Term.</th></tr>
+            <tr><td><b>Nominatif</b></td><td>ros<span class="end">a</span></td><td><span class="end">-a</span></td><td>ros<span class="end">ae</span></td><td><span class="end">-ae</span></td></tr>
+            <tr><td><b>Vocatif</b></td><td>ros<span class="end">a</span></td><td><span class="end">-a</span></td><td>ros<span class="end">ae</span></td><td><span class="end">-ae</span></td></tr>
+            <tr><td><b>Accusatif</b></td><td>ros<span class="end">am</span></td><td><span class="end">-am</span></td><td>ros<span class="end">as</span></td><td><span class="end">-as</span></td></tr>
+            <tr><td><b>Génitif</b></td><td>ros<span class="end">ae</span></td><td><span class="end">-ae</span></td><td>ros<span class="end">arum</span></td><td><span class="end">-arum</span></td></tr>
+            <tr><td><b>Datif</b></td><td>ros<span class="end">ae</span></td><td><span class="end">-ae</span></td><td>ros<span class="end">is</span></td><td><span class="end">-is</span></td></tr>
+            <tr><td><b>Ablatif</b></td><td>ros<span class="end">ā</span></td><td><span class="end">-ā</span></td><td>ros<span class="end">is</span></td><td><span class="end">-is</span></td></tr>
+          </table>
+        </div>
+        <div class="note"><strong>À retenir :</strong> Surtout des noms féminins (<i>puella, aqua, terra, villa</i>) et quelques noms masculins de métiers (<i>nauta, agricola, poeta</i>) déclinés à l'identique.</div>
+      `
+    },
+    "decl-2m": {
+      tab: "d",
+      title: "2e Déclinaison · Masculin (dominus, puer, ager)",
+      html: `
+        <div style="margin-bottom:8px"><span class="prim">Gén. sg. en -i · dominus, i · puer, pueri · ager, agri</span></div>
+        <div class="sc">
+          <table>
+            <tr><th>Cas</th><th>En -us (Sg.)</th><th>En -er (Sg.)</th><th>Pluriel commun</th></tr>
+            <tr><td><b>Nominatif</b></td><td>domin<span class="end">us</span></td><td>puer / ager</td><td>domin<span class="end">i</span> · puer<span class="end">i</span> · agr<span class="end">i</span></td></tr>
+            <tr><td><b>Vocatif</b></td><td>domin<span class="end">e</span> ⚠️</td><td>puer / ager</td><td>domin<span class="end">i</span> · puer<span class="end">i</span> · agr<span class="end">i</span></td></tr>
+            <tr><td><b>Accusatif</b></td><td>domin<span class="end">um</span></td><td>puer<span class="end">um</span> / agr<span class="end">um</span></td><td>domin<span class="end">os</span> · puer<span class="end">os</span> · agr<span class="end">os</span></td></tr>
+            <tr><td><b>Génitif</b></td><td>domin<span class="end">i</span></td><td>puer<span class="end">i</span> / agr<span class="end">i</span></td><td>domin<span class="end">orum</span> · puer<span class="end">orum</span> · agr<span class="end">orum</span></td></tr>
+            <tr><td><b>Datif</b></td><td>domin<span class="end">o</span></td><td>puer<span class="end">o</span> / agr<span class="end">o</span></td><td>domin<span class="end">is</span> · puer<span class="end">is</span> · agr<span class="end">is</span></td></tr>
+            <tr><td><b>Ablatif</b></td><td>domin<span class="end">o</span></td><td>puer<span class="end">o</span> / agr<span class="end">o</span></td><td>domin<span class="end">is</span> · puer<span class="end">is</span> · agr<span class="end">is</span></td></tr>
+          </table>
+        </div>
+        <div class="note"><strong>Pièges fréquents :</strong><br>1. Seuls les noms en <b>-us</b> font leur vocatif en <b>-e</b> (<i>domine !</i>). Les noms en <i>-ius</i> font <b>-i</b> (<i>fili !</i>).<br>2. Pour les noms en <b>-er</b> : <i>puer, puer<b>i</b></i> garde son <i>e</i>, tandis que <i>ager, agr<b>i</b></i> le perd à tous les autres cas.</div>
+      `
+    },
+    "decl-2n": {
+      tab: "d",
+      title: "2e Déclinaison · Neutre (templum, bellum, donum)",
+      html: `
+        <div style="margin-bottom:8px"><span class="prim">Gén. sg. en -i · templum, i (n.) · bellum, i · donum, i</span></div>
+        <div class="sc">
+          <table>
+            <tr><th>Cas</th><th>Singulier</th><th>Term.</th><th>Pluriel</th><th>Term.</th></tr>
+            <tr style="background:rgba(201,162,75,0.08)"><td><b>Nominatif</b></td><td>templ<span class="end">um</span></td><td><span class="end">-um</span></td><td>templ<span class="end">a</span></td><td><span class="end">-a</span></td></tr>
+            <tr style="background:rgba(201,162,75,0.08)"><td><b>Vocatif</b></td><td>templ<span class="end">um</span></td><td><span class="end">-um</span></td><td>templ<span class="end">a</span></td><td><span class="end">-a</span></td></tr>
+            <tr style="background:rgba(201,162,75,0.08)"><td><b>Accusatif</b></td><td>templ<span class="end">um</span></td><td><span class="end">-um</span></td><td>templ<span class="end">a</span></td><td><span class="end">-a</span></td></tr>
+            <tr><td><b>Génitif</b></td><td>templ<span class="end">i</span></td><td><span class="end">-i</span></td><td>templ<span class="end">orum</span></td><td><span class="end">-orum</span></td></tr>
+            <tr><td><b>Datif</b></td><td>templ<span class="end">o</span></td><td><span class="end">-o</span></td><td>templ<span class="end">is</span></td><td><span class="end">-is</span></td></tr>
+            <tr><td><b>Ablatif</b></td><td>templ<span class="end">o</span></td><td><span class="end">-o</span></td><td>templ<span class="end">is</span></td><td><span class="end">-is</span></td></tr>
+          </table>
+        </div>
+        <div class="note"><strong>Règle d'or du Neutre :</strong> <b>Nominatif = Vocatif = Accusatif</b> (<b>-um</b> au singulier, <b>-a</b> au pluriel). Attention : la terminaison <b>-a</b> au pluriel neutre ressemble au féminin singulier de la 1re déclinaison (<i>templa</i> = les temples) !</div>
+      `
+    },
+    "conj-rec": {
+      tab: "c",
+      title: "Reconnaître les 5 groupes",
+      html: `
+        <div class="sc">
+          <table>
+            <tr><th>Groupe</th><th>Temps primitifs</th><th>Thème Prés.</th><th>Thème Parf.</th></tr>
+            <tr><td><b>1re</b></td><td>am<b>o</b>, am<b>as</b>, am<b>āre</b>, amav<b>i</b>, amat<b>um</b></td><td>ama-</td><td>amav-</td></tr>
+            <tr><td><b>2e</b></td><td>mon<b>eo</b>, mon<b>es</b>, mon<b>ēre</b>, monu<b>i</b>, monit<b>um</b></td><td>mone-</td><td>monu-</td></tr>
+            <tr><td><b>3e</b></td><td>reg<b>o</b>, reg<b>is</b>, reg<b>ere</b>, rex<b>i</b>, rect<b>um</b></td><td>reg-</td><td>rex-</td></tr>
+            <tr><td><b>3e mixte</b></td><td>cap<b>io</b>, cap<b>is</b>, cap<b>ere</b>, cep<b>i</b>, capt<b>um</b></td><td>capi-</td><td>cep-</td></tr>
+            <tr><td><b>4e</b></td><td>aud<b>io</b>, aud<b>is</b>, aud<b>īre</b>, audiv<b>i</b>, audit<b>um</b></td><td>audi-</td><td>audiv-</td></tr>
+          </table>
+        </div>
+        <div class="note"><strong>Astuce :</strong> <b>-o / -āre</b> = 1re ; <b>-eo / -ēre</b> (ē long) = 2e ; <b>-o / -ere</b> (e bref) = 3e ; <b>-io / -ere</b> = 3e mixte ; <b>-io / -īre</b> = 4e.</div>
+      `
+    },
+    "conj-tables": {
+      tab: "c",
+      title: "Tableaux de conjugaison complets",
+      extraBtn: `<button type="button" class="mini-btn" id="toggle-dual-verb">+ Comparer 2 verbes</button>`,
+      html: `
+        <div class="verb-compare-grid" id="verb-compare-grid">
+          <div id="verb-pane-0"></div>
+          <div id="verb-pane-1" class="hide" style="border-top:1px solid var(--bd);padding-top:12px"></div>
+        </div>
+      `,
+      init: () => {
+        renderVerbTables();
+        const dualBtn = $("#toggle-dual-verb");
+        if (dualBtn) {
+          dualBtn.addEventListener("click", () => {
+            dualVerbCompare = !dualVerbCompare;
+            dualBtn.textContent = dualVerbCompare ? "− Un seul verbe" : "+ Comparer 2 verbes";
+            renderVerbTables();
+          });
+        }
+      }
+    }
+  };
+
+  let topZ = 120;
+  let dragCtx = null;
+
+  function updateEmptyNotes() {
+    ["q", "d", "c"].forEach(tabId => {
+      const pane = $(`#tab-${tabId}`);
+      const note = $(`#empty-${tabId}`);
+      if (!pane || !note) return;
+      const visibleSlots = pane.querySelectorAll(".tear-slot:not(.is-detached)").length;
+      note.classList.toggle("hide", visibleSlots > 0);
+    });
+  }
+
+  function clampFloatingPosition(card, left, top) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const w = card.offsetWidth || Math.min(500, vw * 0.92);
+    const minVisible = Math.min(140, w * 0.5);
+    const clampedLeft = Math.max(-w + minVisible, Math.min(vw - minVisible, left));
+    const clampedTop = Math.max(54, Math.min(vh - 54, top));
+    card.style.left = `${clampedLeft}px`;
+    card.style.top = `${clampedTop}px`;
+  }
+
+  function detachCard(secId) {
+    const card = $(`#card-${secId}`);
+    const slot = $(`#slot-${secId}`);
+    const floatLayer = $("#float-layer");
+    if (!card || !slot || !floatLayer || card.classList.contains("floating")) return;
+
+    const rect = card.getBoundingClientRect();
+    const targetW = Math.min(rect.width || 500, window.innerWidth * 0.92, 520);
+
+    slot.classList.add("is-detached");
+    updateEmptyNotes();
+
+    card.classList.add("floating");
+    card.style.width = `${targetW}px`;
+    card.style.zIndex = ++topZ;
+    floatLayer.appendChild(card);
+
+    const initialLeft = Math.max(8, Math.min(window.innerWidth - targetW - 8, rect.left));
+    const initialTop = Math.max(62, Math.min(window.innerHeight - 120, rect.top));
+    clampFloatingPosition(card, initialLeft, initialTop);
+  }
+
+  function dockCard(secId) {
+    const card = $(`#card-${secId}`);
+    const slot = $(`#slot-${secId}`);
+    if (!card || !slot) return;
+
+    card.classList.remove("floating", "minimized");
+    card.style.width = "";
+    card.style.height = "";
+    card.style.left = "";
+    card.style.top = "";
+    card.style.zIndex = "";
+
+    slot.innerHTML = "";
+    slot.appendChild(card);
+    slot.classList.remove("is-detached");
+    updateEmptyNotes();
+  }
+
+  function mountAllSections() {
+    Object.entries(SECTIONS).forEach(([secId, def]) => {
+      const slot = $(`#slot-${secId}`);
+      if (!slot) return;
+
+      const card = document.createElement("article");
+      card.className = "tear-card";
+      card.id = `card-${secId}`;
+      card.innerHTML = `
+        <div class="tear-head">
+          <div class="tear-title">
+            <span class="drag-grip" title="Glisser pour détacher en fenêtre flottante">⋮⋮</span>
+            <span>${def.title}</span>
+          </div>
+          <div class="tear-controls">
+            ${def.extraBtn || ""}
+            <button type="button" class="mini-btn docked-only popout-btn" title="Détacher en fenêtre flottante">⧉</button>
+            <button type="button" class="mini-btn float-only min-btn" title="Réduire / Agrandir">—</button>
+            <button type="button" class="mini-btn float-only dock-btn" title="Replacer dans la page">📌 Replacer</button>
+          </div>
+        </div>
+        <div class="tear-body">${def.html}</div>
+      `;
+
+      slot.appendChild(card);
+      if (def.init) def.init();
+
+      const head = $(".tear-head", card);
+      const controls = $(".tear-controls", card);
+      const popBtn = $(".popout-btn", card);
+      const minBtn = $(".min-btn", card);
+      const dockBtn = $(".dock-btn", card);
+
+      controls.addEventListener("pointerdown", e => e.stopPropagation());
+      controls.addEventListener("mousedown", e => e.stopPropagation());
+      controls.addEventListener("touchstart", e => e.stopPropagation(), { passive: true });
+
+      popBtn.addEventListener("click", () => detachCard(secId));
+      minBtn.addEventListener("click", () => card.classList.toggle("minimized"));
+      dockBtn.addEventListener("click", () => dockCard(secId));
+
+      card.addEventListener("pointerdown", () => {
+        if (card.classList.contains("floating")) {
+          card.style.zIndex = ++topZ;
+        }
+      });
+
+      const startDrag = (clientX, clientY, pointerId, targetEl) => {
+        const isFloating = card.classList.contains("floating");
+        if (isFloating) card.style.zIndex = ++topZ;
+        const rect = card.getBoundingClientRect();
+        dragCtx = {
+          secId,
+          card,
+          startX: clientX,
+          startY: clientY,
+          offsetX: clientX - rect.left,
+          offsetY: clientY - rect.top,
+          detached: isFloating
+        };
+        if (targetEl && targetEl.setPointerCapture && pointerId !== undefined) {
+          try { targetEl.setPointerCapture(pointerId); } catch (_) {}
+        }
+      };
+
+      head.addEventListener("pointerdown", e => {
+        if (e.button !== undefined && e.button !== 0) return;
+        startDrag(e.clientX, e.clientY, e.pointerId, head);
+      });
+    });
+
+    const moveDrag = (clientX, clientY) => {
+      if (!dragCtx) return;
+      const dx = clientX - dragCtx.startX;
+      const dy = clientY - dragCtx.startY;
+
+      if (!dragCtx.detached) {
+        if (Math.hypot(dx, dy) < 25) return;
+        detachCard(dragCtx.secId);
+        dragCtx.detached = true;
+        const newRect = dragCtx.card.getBoundingClientRect();
+        dragCtx.offsetX = Math.min(dragCtx.offsetX, newRect.width - 40);
+      }
+
+      clampFloatingPosition(
+        dragCtx.card,
+        clientX - dragCtx.offsetX,
+        clientY - dragCtx.offsetY
+      );
+    };
+
+    const endDrag = () => {
+      dragCtx = null;
+    };
+
+    document.addEventListener("pointermove", e => moveDrag(e.clientX, e.clientY));
+    document.addEventListener("pointerup", endDrag);
+    document.addEventListener("pointercancel", endDrag);
+
+    window.addEventListener("resize", () => {
+      document.querySelectorAll(".tear-card.floating").forEach(card => {
+        const rect = card.getBoundingClientRect();
+        clampFloatingPosition(card, rect.left, rect.top);
+      });
+    });
+  }
+
+  /* ========================================================================
+     6. NAVIGATION PAR ONGLETS & MODE SPOILER
+     ======================================================================== */
+  function setupHeaderControls() {
+    const navButtons = document.querySelectorAll("#main-nav button[data-tab]");
+    navButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetTab = btn.dataset.tab;
+        navButtons.forEach(b => b.classList.toggle("on", b === btn));
+        ["q", "d", "c"].forEach(id => {
+          const pane = $(`#tab-${id}`);
+          if (pane) pane.classList.toggle("hide", id !== targetTab);
+        });
+      });
+    });
+
+    let spoilerActive = false;
+    const spoilerBtn = $("#spoiler-toggle");
+    if (spoilerBtn) {
+      spoilerBtn.addEventListener("click", () => {
+        spoilerActive = !spoilerActive;
+        document.body.classList.toggle("spoiler-on", spoilerActive);
+        document.querySelectorAll(".end.revealed").forEach(el => el.classList.remove("revealed"));
+        spoilerBtn.classList.toggle("on", spoilerActive);
+        spoilerBtn.textContent = spoilerActive ? "👁️ Terminaisons masquées" : "🙈 Masquer terminaisons";
+      });
+    }
+
+    document.addEventListener("click", e => {
+      if (spoilerActive && e.target && e.target.classList && e.target.classList.contains("end")) {
+        e.target.classList.toggle("revealed");
+      }
+    });
+  }
+
+  function boot() {
+    mountAllSections();
+    setupHeaderControls();
+    updateEmptyNotes();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
