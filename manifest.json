@@ -1,10 +1,12 @@
 ﻿{
-  "name": "LinguaVault · Study Hub",
+  "name": "LinguaVault · Hub d'étude",
   "short_name": "LinguaVault",
+  "description": "Japonais, latin et espagnol hors-ligne : révisions SM-2, exercices, lectures et minuteur de concentration.",
+  "lang": "fr",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0d0f14",
-  "theme_color": "#0d0f14",
+  "background_color": "#070911",
+  "theme_color": "#070911",
   "icons": [
     {
       "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23151922'/><text x='50' y='68' font-size='56' text-anchor='middle'>🧭</text></svg>",

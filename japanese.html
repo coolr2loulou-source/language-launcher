@@ -234,6 +234,23 @@ rt {
   flex-wrap: wrap;
 }
 
+.hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.hub-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
 .sidebar {
   background: var(--bg-surface);
   border-right: 1px solid var(--border);
@@ -820,6 +837,7 @@ rt {
     </div>
 
     <div class="topbar-actions">
+      <a class="hub-link" href="./index.html" title="Back to LinguaVault" aria-label="Back to LinguaVault">← Hub</a>
       <button class="sm" id="btnSpeed" title="Toggle Audio Playback Speed">1.0x</button>
       <button class="sm" id="btnTheme" title="Toggle Washi & Ink Theme">☀ Light</button>
       <button class="sm" id="btnShortcuts" title="Keyboard Shortcuts">⌨ Keys</button>

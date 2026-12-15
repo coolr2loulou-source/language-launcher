@@ -3,130 +3,601 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Latin · Révisions</title>
+  <meta name="theme-color" content="#12100e">
+  <meta name="description" content="LinguaVault · Latin — QCM, déclinaisons, conjugaisons, vocabulaire SRS et lectures latines, hors ligne.">
+  <title>Tableau de bord · LinguaVault Latin</title>
   <style>
     :root {
-      --bg: #14110f;
-      --card: #211c18;
-      --card-alt: #1a1613;
-      --tx: #f1e9dc;
-      --mu: #9d9285;
-      --ac: #c9a24b;
-      --ac-dim: rgba(201, 162, 75, 0.16);
-      --bd: #332b24;
-      --ok: #4f9d69;
-      --ko: #c8503f;
+      color-scheme: dark;
+      --bg: #12100e;
+      --bg-2: #171310;
+      --card: #1e1a16;
+      --card-2: #262019;
+      --card-3: #2f271f;
+      --tx: #f4ecdf;
+      --mu: #a99a88;
+      --mu-2: #7c7165;
+      --ac: #d7b25f;
+      --ac-2: #b98f36;
+      --ac-ink: #1a1409;
+      --ac-dim: rgba(215, 178, 95, 0.14);
+      --ac-line: rgba(215, 178, 95, 0.38);
+      --bd: #352c24;
+      --bd-2: #453a31;
+      --ok: #5aa877;
+      --ok-dim: rgba(90, 168, 119, 0.16);
+      --ko: #d06452;
+      --ko-dim: rgba(208, 100, 82, 0.16);
+      --info: #82b3da;
+      --rose: #d98aa4;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.38);
+      --radius: 16px;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
     }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f0e4;
+      --bg-2: #efe7d8;
+      --card: #fffdf8;
+      --card-2: #f7f0e2;
+      --card-3: #efe5d2;
+      --tx: #2c251c;
+      --mu: #776a5b;
+      --mu-2: #9b8d7b;
+      --ac: #966514;
+      --ac-2: #b57e1d;
+      --ac-ink: #fffaf0;
+      --ac-dim: rgba(150, 101, 20, 0.11);
+      --ac-line: rgba(150, 101, 20, 0.32);
+      --bd: #dfd3bf;
+      --bd-2: #cdbfa8;
+      --ok: #2f7d4f;
+      --ok-dim: rgba(47, 125, 79, 0.12);
+      --ko: #b23a2c;
+      --ko-dim: rgba(178, 58, 44, 0.12);
+      --info: #2f6d9a;
+      --rose: #a34f6d;
+      --shadow: 0 18px 44px rgba(92, 70, 40, 0.14);
+    }
+
+    html[data-theme="rose"] {
+      color-scheme: dark;
+      --bg: #170f15;
+      --bg-2: #1e131b;
+      --card: #251823;
+      --card-2: #2d1d2a;
+      --card-3: #372433;
+      --tx: #f7e9f1;
+      --mu: #b396aa;
+      --mu-2: #8a6f82;
+      --ac: #e7a3bc;
+      --ac-2: #cf7f9e;
+      --ac-ink: #241019;
+      --ac-dim: rgba(231, 163, 188, 0.14);
+      --ac-line: rgba(231, 163, 188, 0.38);
+      --bd: #3d2a38;
+      --bd-2: #4c3546;
+      --ok: #67b98c;
+      --ok-dim: rgba(103, 185, 140, 0.16);
+      --ko: #e07a68;
+      --ko-dim: rgba(224, 122, 104, 0.16);
+      --info: #9dbde3;
+      --rose: #f0b3c6;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    }
+
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
       background: var(--bg);
       color: var(--tx);
-      font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font: 16px/1.5 var(--sans);
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
     }
-    header {
-      padding: 14px 12px;
-      text-align: center;
-      border-bottom: 1px solid var(--bd);
-      background: #181411;
-      position: sticky;
-      top: 0;
-      z-index: 40;
+    body {
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(215, 178, 95, 0.07), transparent 60%),
+        radial-gradient(800px 460px at 100% 0%, rgba(217, 138, 164, 0.05), transparent 60%),
+        var(--bg);
+      min-height: 100dvh;
     }
-    h1 {
-      margin: 0 0 10px;
-      font: 600 22px Georgia, serif;
-      color: var(--ac);
-      letter-spacing: 0.4px;
+    a { color: var(--ac); }
+    button, input, select, textarea { font: inherit; }
+    :focus-visible {
+      outline: 2px solid var(--ac);
+      outline-offset: 3px;
+      border-radius: 6px;
     }
-    .top-bar {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    nav {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    button, .chip, .opt, .go, .vb, .mb {
-      font: inherit;
-      cursor: pointer;
-      touch-action: manipulation;
-      -webkit-appearance: none;
-      border: 1px solid #3a3029;
-      background: var(--card);
-      color: var(--tx);
-      border-radius: 8px;
-      padding: 8px 13px;
-      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
-    }
-    button:hover:not(:disabled), .chip:hover, .vb:hover, .mb:hover {
-      border-color: var(--ac);
-    }
-    nav button.on, .chip.on, .vb.on, .mb.on {
-      background: var(--ac);
-      color: #14110f;
-      border-color: var(--ac);
-      font-weight: 600;
-    }
-    .spoiler-btn {
-      font-size: 14px;
-      border-color: rgba(201, 162, 75, 0.45);
-    }
-    .spoiler-btn.on {
-      background: var(--ac);
-      color: #14110f;
-      border-color: var(--ac);
-      font-weight: 600;
+    ::selection { background: var(--ac-dim); color: var(--tx); }
+
+    /* ---------- App shell ---------- */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 242px minmax(0, 1fr);
+      grid-template-rows: 62px 1fr;
+      min-height: 100dvh;
     }
 
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 14px 14px 90px;
+    .topbar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--bd);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 60;
     }
-    .page-hint {
-      text-align: center;
-      font-size: 13px;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      color: var(--tx);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 10px;
+      border: 1px solid var(--ac-line);
+      background: linear-gradient(150deg, var(--ac-dim), transparent 70%);
+      color: var(--ac);
+      font: 700 1.12rem/1 var(--serif);
+      box-shadow: inset 0 0 18px rgba(215, 178, 95, 0.08);
+    }
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+    .brand-name {
+      font-size: 0.98rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      line-height: 1.18;
+      white-space: nowrap;
+    }
+    .brand-name em { font-style: normal; color: var(--ac); }
+    .brand-sub {
+      margin-top: 1px;
+      color: var(--mu-2);
+      font-size: 0.6rem;
+      font-weight: 650;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .topbar-pills { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid var(--bd);
+      border-radius: 999px;
+      background: var(--card);
       color: var(--mu);
-      margin: 0 0 14px;
+      font-size: 0.7rem;
+      font-weight: 650;
+      white-space: nowrap;
     }
-    .tab-pane {
+    .pill.accent { color: var(--ac); border-color: var(--ac-line); background: var(--ac-dim); }
+    .pill b { color: var(--tx); font-weight: 750; }
+
+    .top-actions { display: flex; align-items: center; gap: 7px; }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--bd);
+      border-radius: 9px;
+      background: var(--card);
+      color: var(--mu);
+      font-size: 0.95rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .icon-btn:hover { color: var(--tx); border-color: var(--ac-line); background: var(--card-2); }
+    .icon-btn.on { color: var(--ac); border-color: var(--ac-line); background: var(--ac-dim); }
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border: 1px solid var(--ac-line);
+      border-radius: 9px;
+      background: var(--ac-dim);
+      color: var(--ac);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .hub-link:hover { background: var(--ac); color: var(--ac-ink); }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar {
+      position: sticky;
+      top: 62px;
+      height: calc(100dvh - 62px);
       display: flex;
       flex-direction: column;
+      gap: 16px;
+      padding: 18px 14px;
+      border-right: 1px solid var(--bd);
+      background: color-mix(in srgb, var(--bg-2) 72%, transparent);
+      overflow-y: auto;
+      z-index: 30;
+    }
+    .side-label {
+      padding: 0 8px;
+      color: var(--mu-2);
+      font-size: 0.6rem;
+      font-weight: 750;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .side-nav { display: flex; flex-direction: column; gap: 3px; }
+    .side-nav button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--mu);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .side-nav button:hover { background: var(--card); color: var(--tx); }
+    .side-nav button.on {
+      background: var(--ac-dim);
+      border-color: var(--ac-line);
+      color: var(--ac);
+      font-weight: 700;
+    }
+    .nav-ico { width: 19px; text-align: center; flex: 0 0 auto; opacity: 0.92; }
+    .nav-label { flex: 1; min-width: 0; }
+    .nav-badge {
+      min-width: 22px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--card-3);
+      color: var(--mu);
+      font-size: 0.62rem;
+      font-weight: 750;
+      text-align: center;
+    }
+    .side-nav button.on .nav-badge { background: var(--ac); color: var(--ac-ink); }
+
+    .side-card {
+      padding: 12px;
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      background: var(--card);
+    }
+    .side-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--mu);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .side-card-top b { color: var(--ac); font-size: 0.86rem; letter-spacing: 0; }
+    .meter {
+      height: 6px;
+      margin: 9px 0 7px;
+      border-radius: 99px;
+      background: var(--card-3);
+      overflow: hidden;
+    }
+    .meter i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--ac-2), var(--ac));
+      transition: width 0.35s ease;
+    }
+    .side-card-sub { color: var(--mu-2); font-size: 0.66rem; }
+    .sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
+    .side-action {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--mu);
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .side-action:hover { color: var(--tx); background: var(--card); }
+    .side-action.danger:hover { color: var(--ko); background: var(--ko-dim); }
+    .side-privacy {
+      margin: 8px 8px 0;
+      color: var(--mu-2);
+      font-size: 0.62rem;
+      line-height: 1.45;
+    }
+
+    /* ---------- Main ---------- */
+    #main {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px clamp(16px, 3vw, 34px) 80px;
+      min-width: 0;
+    }
+    .view {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: viewIn 0.24s ease both;
+    }
+    .view.hide, .hide { display: none !important; }
+    .tab-pane { display: flex; flex-direction: column; gap: 14px; }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-bottom: 2px;
+    }
+    .page-head h1 {
+      margin: 0;
+      font: 700 clamp(1.45rem, 2.4vw, 1.9rem)/1.1 var(--serif);
+      letter-spacing: -0.028em;
+      color: var(--tx);
+    }
+    .page-head p {
+      margin: 7px 0 0;
+      color: var(--mu);
+      font-size: 0.84rem;
+      max-width: 62ch;
+    }
+    .page-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .primary, .ghost, .danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--ac);
+      background: var(--ac);
+      color: var(--ac-ink);
+      font-size: 0.78rem;
+      font-weight: 750;
+      cursor: pointer;
+      transition: filter 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .primary:hover { filter: brightness(1.06); }
+    .ghost {
+      border-color: var(--bd-2);
+      background: var(--card);
+      color: var(--tx);
+    }
+    .ghost:hover { border-color: var(--ac-line); background: var(--card-2); }
+    .danger { border-color: rgba(208, 100, 82, 0.4); background: var(--ko-dim); color: var(--ko); }
+    .danger:hover { background: var(--ko); color: #fff; }
+
+    /* ---------- Dashboard ---------- */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+    }
+    .stat-card {
+      position: relative;
+      padding: 14px 15px;
+      border: 1px solid var(--bd);
+      border-radius: 13px;
+      background: linear-gradient(155deg, var(--card-2), var(--card));
+      overflow: hidden;
+    }
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -60% auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--ac-dim);
+      filter: blur(18px);
+      pointer-events: none;
+    }
+    .stat-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--mu);
+      font-size: 0.64rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .stat-value {
+      margin-top: 7px;
+      color: var(--tx);
+      font: 700 1.5rem/1 var(--serif);
+      letter-spacing: -0.02em;
+    }
+    .stat-value small { color: var(--mu); font: 600 0.7rem var(--sans); }
+    .stat-sub { margin-top: 6px; color: var(--mu-2); font-size: 0.68rem; line-height: 1.35; }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.9fr);
       gap: 14px;
+      align-items: start;
     }
-    .tab-pane.hide {
-      display: none !important;
+    .panel {
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      background: var(--card);
+      overflow: hidden;
     }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--bd);
+      background: color-mix(in srgb, var(--bg-2) 55%, transparent);
+    }
+    .panel-head h2 {
+      margin: 0;
+      font: 700 0.92rem/1.2 var(--sans);
+      letter-spacing: -0.01em;
+    }
+    .panel-head span { color: var(--mu-2); font-size: 0.66rem; }
+    .panel-body { padding: 14px 15px; }
+
+    .rec-list { display: flex; flex-direction: column; gap: 8px; }
+    .rec-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      background: var(--card-2);
+      color: var(--tx);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+    .rec-item:hover { border-color: var(--ac-line); background: var(--card-3); transform: translateX(2px); }
+    .rec-dot {
+      width: 9px;
+      height: 9px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--ac);
+      box-shadow: 0 0 0 4px var(--ac-dim);
+    }
+    .rec-copy { flex: 1; min-width: 0; }
+    .rec-copy b { display: block; font-size: 0.8rem; font-weight: 700; }
+    .rec-copy small { color: var(--mu); font-size: 0.68rem; }
+    .rec-arrow { color: var(--ac); font-size: 1rem; }
+
+    .chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 126px;
+      padding-top: 8px;
+    }
+    .chart-col {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .chart-bar {
+      width: 100%;
+      max-width: 26px;
+      min-height: 3px;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, var(--ac), var(--ac-2));
+      opacity: 0.9;
+      transition: height 0.35s ease;
+    }
+    .chart-col.is-today .chart-bar { box-shadow: 0 0 0 2px var(--ac-dim); }
+    .chart-day { color: var(--mu-2); font-size: 0.55rem; font-weight: 650; white-space: nowrap; }
+    .chart-legend {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 9px;
+      color: var(--mu-2);
+      font-size: 0.63rem;
+    }
+
+    .weak-list { display: flex; flex-direction: column; gap: 6px; }
+    .weak-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 9px;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: var(--card-2);
+    }
+    .weak-main { flex: 1; min-width: 0; }
+    .weak-main b { display: block; font-size: 0.74rem; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .weak-main small { color: var(--mu-2); font-size: 0.62rem; }
+    .weak-count {
+      flex: 0 0 auto;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: var(--ko-dim);
+      color: var(--ko);
+      font-size: 0.62rem;
+      font-weight: 750;
+    }
+    .empty-state {
+      padding: 22px 16px;
+      border: 1px dashed var(--bd);
+      border-radius: 12px;
+      color: var(--mu);
+      font-size: 0.78rem;
+      text-align: center;
+      background: color-mix(in srgb, var(--card) 55%, transparent);
+    }
+    .empty-state b { color: var(--tx); }
+
+    /* ---------- Existing cards & drills ---------- */
     .empty-tab-note {
       text-align: center;
       padding: 28px 16px;
       border: 1px dashed var(--bd);
       border-radius: 12px;
       color: var(--mu);
-      background: rgba(33, 28, 24, 0.4);
+      background: color-mix(in srgb, var(--card) 55%, transparent);
     }
-
-    /* Emplacements et cartes modulaires détachables */
-    .tear-slot {
-      width: 100%;
-      transition: all 0.2s ease;
-    }
-    .tear-slot.is-detached {
-      display: none;
-    }
+    .tear-slot { width: 100%; transition: all 0.2s ease; }
+    .tear-slot.is-detached { display: none; }
     .tear-card {
       background: var(--card);
-      border: 1px solid #2b241e;
-      border-radius: 12px;
+      border: 1px solid var(--bd);
+      border-radius: 13px;
       overflow: hidden;
       width: 100%;
     }
@@ -136,57 +607,38 @@
       align-items: center;
       gap: 10px;
       padding: 11px 14px;
-      background: #1b1713;
+      background: var(--card-2);
       border-bottom: 1px solid var(--bd);
       cursor: grab;
       user-select: none;
       -webkit-user-select: none;
       touch-action: none;
     }
-    .tear-head:active {
-      cursor: grabbing;
-    }
+    .tear-head:active { cursor: grabbing; }
     .tear-title {
-      font: 600 17px Georgia, serif;
+      font: 700 0.98rem var(--serif);
       color: var(--ac);
       display: flex;
       align-items: center;
       gap: 8px;
       min-width: 0;
     }
-    .drag-grip {
-      color: var(--mu);
-      font-size: 15px;
-      letter-spacing: -1px;
-      flex-shrink: 0;
-    }
-    .tear-head:hover .drag-grip {
-      color: var(--ac);
-    }
-    .tear-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .drag-grip { color: var(--mu-2); font-size: 0.9rem; letter-spacing: -1px; flex-shrink: 0; }
+    .tear-head:hover .drag-grip { color: var(--ac); }
+    .tear-controls { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .mini-btn {
-      padding: 5px 10px;
-      font-size: 13px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
       line-height: 1.2;
       color: var(--mu);
-      border-color: var(--bd);
+      border: 1px solid var(--bd);
       background: var(--card);
       border-radius: 7px;
+      cursor: pointer;
     }
-    .mini-btn:hover {
-      color: var(--tx);
-      border-color: var(--ac);
-    }
-    .tear-body {
-      padding: 16px;
-    }
+    .mini-btn:hover { color: var(--tx); border-color: var(--ac-line); }
+    .tear-body { padding: 16px; }
 
-    /* Fenêtres flottantes détachées */
     .tear-card.floating {
       position: fixed;
       z-index: 120;
@@ -196,49 +648,53 @@
       display: flex;
       flex-direction: column;
       border: 1.5px solid var(--ac);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
       resize: both;
       overflow: auto;
     }
-    .tear-card.floating .tear-head {
-      background: #27211b;
-      position: sticky;
-      top: 0;
-      z-index: 3;
-    }
-    .tear-card.floating .tear-body {
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      flex: 1;
-    }
-    .tear-card.floating.minimized {
-      height: auto !important;
-      max-height: none !important;
-      resize: none !important;
-      overflow: hidden !important;
-    }
-    .tear-card.floating.minimized .tear-body {
-      display: none;
-    }
-    .tear-card:not(.floating) .float-only {
-      display: none;
-    }
-    .tear-card.floating .docked-only {
-      display: none;
-    }
+    .tear-card.floating .tear-head { background: var(--card-3); position: sticky; top: 0; z-index: 3; }
+    .tear-card.floating .tear-body { overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; }
+    .tear-card.floating.minimized { height: auto !important; max-height: none !important; resize: none !important; overflow: hidden !important; }
+    .tear-card.floating.minimized .tear-body { display: none; }
+    .tear-card:not(.floating) .float-only { display: none; }
+    .tear-card.floating .docked-only { display: none; }
+    #float-layer { position: fixed; inset: 0; pointer-events: none; z-index: 120; }
+    #float-layer .tear-card { pointer-events: auto; }
 
-    /* Mode Spoiler sur les terminaisons (.end) */
+    button, .chip, .opt, .go, .vb, .mb {
+      font: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-appearance: none;
+      border: 1px solid var(--bd-2);
+      background: var(--card-2);
+      color: var(--tx);
+      border-radius: 8px;
+      padding: 8px 13px;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    button:hover:not(:disabled), .chip:hover, .vb:hover, .mb:hover { border-color: var(--ac-line); }
+    button:disabled { cursor: not-allowed; opacity: 0.55; }
+    .chip.on, .vb.on, .mb.on {
+      background: var(--ac);
+      color: var(--ac-ink);
+      border-color: var(--ac);
+      font-weight: 650;
+    }
+    .spoiler-btn { font-size: 0.8rem; border-color: var(--ac-line); }
+    .spoiler-btn.on { background: var(--ac); color: var(--ac-ink); border-color: var(--ac); font-weight: 650; }
+
     body.spoiler-on .end {
       display: inline-block;
       min-width: 24px;
-      background: #2f2821;
+      background: var(--card-3);
       color: transparent !important;
       border-radius: 4px;
       padding: 0 6px;
       margin-left: 1px;
       user-select: none;
       cursor: pointer;
-      box-shadow: inset 0 0 0 1px rgba(201, 162, 75, 0.4);
+      box-shadow: inset 0 0 0 1px var(--ac-line);
       position: relative;
       vertical-align: baseline;
     }
@@ -253,238 +709,625 @@
       font-size: 11px;
       letter-spacing: 1px;
     }
-    body.spoiler-on .end.revealed {
-      background: var(--ac-dim);
-      color: var(--ac) !important;
-      box-shadow: none;
-    }
-    body.spoiler-on .end.revealed::after {
-      content: none;
-    }
+    body.spoiler-on .end.revealed { background: var(--ac-dim); color: var(--ac) !important; box-shadow: none; }
+    body.spoiler-on .end.revealed::after { content: none; }
 
-    /* Typographie & Composants internes */
-    .hide { display: none !important; }
-    h3 {
-      font: 600 16px Georgia, serif;
-      color: var(--tx);
-      margin: 14px 0 8px;
-    }
+    h3 { font: 700 0.98rem var(--serif); color: var(--tx); margin: 14px 0 8px; }
     .meta {
       color: var(--mu);
-      font-size: 14px;
+      font-size: 0.8rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
     }
-    .qt {
-      font: 600 19px Georgia, serif;
-      margin: 12px 0 14px;
-      line-height: 1.4;
-    }
-    .opt {
-      display: block;
-      width: 100%;
-      text-align: left;
-      margin: 7px 0;
-      padding: 11px 14px;
-    }
-    .opt.ok { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 600; }
+    .qt { font: 700 1.12rem var(--serif); margin: 12px 0 14px; line-height: 1.4; }
+    .opt { display: block; width: 100%; text-align: left; margin: 7px 0; padding: 11px 14px; }
+    .opt.ok { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 650; }
     .opt.ko { background: var(--ko); border-color: var(--ko); color: #fff; }
-    .go {
-      background: var(--ac);
-      color: #14110f;
-      font-weight: 600;
-      border-color: var(--ac);
-      padding: 10px 18px;
-    }
-    .go.sec {
-      background: transparent;
-      color: var(--ac);
-    }
-    .bar {
-      height: 6px;
-      background: var(--bd);
-      border-radius: 3px;
-      margin-top: 8px;
-      overflow: hidden;
-    }
-    .bar i {
-      display: block;
-      height: 100%;
-      background: var(--ac);
-      border-radius: 3px;
-      transition: width 0.25s ease;
-    }
-    .fb {
-      margin-top: 12px;
-      color: var(--mu);
-      font-size: 15px;
-      line-height: 1.5;
-    }
+    .go { background: var(--ac); color: var(--ac-ink); font-weight: 700; border-color: var(--ac); padding: 9px 17px; }
+    .go.sec { background: transparent; color: var(--ac); }
+    .bar { height: 6px; background: var(--card-3); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--ac); border-radius: 3px; transition: width 0.25s ease; }
+    .fb { margin-top: 12px; color: var(--mu); font-size: 0.9rem; line-height: 1.5; }
     .note {
-      background: var(--card-alt);
+      background: var(--card-2);
       border-left: 3px solid var(--ac);
       padding: 10px 14px;
       border-radius: 0 8px 8px 0;
       margin-top: 12px;
-      font-size: 14.5px;
-      color: #d6cbbd;
+      font-size: 0.86rem;
+      color: var(--tx);
+      opacity: 0.92;
     }
     .note strong { color: var(--ac); }
-    .sc {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      font-size: 15px;
-    }
-    th, td {
-      padding: 7px 10px;
-      border-bottom: 1px solid var(--bd);
-      text-align: left;
-      white-space: nowrap;
-    }
-    th {
-      color: var(--ac);
-      font-weight: 600;
-      background: rgba(0, 0, 0, 0.16);
-    }
+    .sc { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    th, td { padding: 7px 10px; border-bottom: 1px solid var(--bd); text-align: left; white-space: nowrap; }
+    th { color: var(--ac); font-weight: 650; background: color-mix(in srgb, var(--bg) 22%, transparent); }
     td b, th b { color: var(--ac); }
-    td.pr { color: var(--mu); font-size: 14px; }
-    tr:hover td { background: rgba(201, 162, 75, 0.04); }
+    td.pr { color: var(--mu); font-size: 0.84rem; }
+    tr:hover td { background: var(--ac-dim); }
+    .end { color: var(--ac); font-weight: 700; }
 
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 6px 0;
-    }
-    .vb, .mb, .chip {
-      padding: 6px 11px;
-      font-size: 14px;
-    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+    .vb, .mb, .chip { padding: 6px 11px; font-size: 0.84rem; }
     .prim {
       display: inline-block;
       background: var(--ac-dim);
-      border: 1px solid rgba(201, 162, 75, 0.35);
+      border: 1px solid var(--ac-line);
       color: var(--ac);
       padding: 4px 10px;
       border-radius: 6px;
-      font-family: Georgia, serif;
-      font-size: 14.5px;
+      font-family: var(--serif);
+      font-size: 0.84rem;
       margin-bottom: 10px;
     }
     .drill-box {
-      background: var(--card-alt);
+      background: var(--card-2);
       border: 1px solid var(--bd);
       border-radius: 10px;
       padding: 16px;
       margin: 12px 0 4px;
       text-align: center;
     }
-    .target-form {
-      font: 600 24px Georgia, serif;
-      color: var(--ac);
-      margin: 8px 0;
-    }
-    .prompt-sub {
-      font-size: 15.5px;
-      color: var(--tx);
-      margin-bottom: 12px;
-    }
+    .target-form { font: 700 1.35rem var(--serif); color: var(--ac); margin: 8px 0; }
+    .prompt-sub { font-size: 0.9rem; color: var(--tx); margin-bottom: 12px; }
     .latin-input {
       width: 100%;
       max-width: 330px;
       padding: 11px 14px;
-      font: 600 18px Georgia, serif;
+      font: 700 1.05rem var(--serif);
       background: var(--bg);
       color: var(--tx);
-      border: 2px solid #3a3029;
+      border: 2px solid var(--bd-2);
       border-radius: 8px;
       text-align: center;
       outline: none;
     }
     .latin-input:focus { border-color: var(--ac); }
-    .latin-input.ok { border-color: var(--ok); background: rgba(79, 157, 105, 0.14); }
-    .latin-input.ko { border-color: var(--ko); background: rgba(200, 80, 63, 0.14); }
+    .latin-input.ok { border-color: var(--ok); background: var(--ok-dim); }
+    .latin-input.ko { border-color: var(--ko); background: var(--ko-dim); }
     .badge {
       display: inline-block;
       padding: 3px 10px;
       border-radius: 99px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 650;
       background: var(--ac-dim);
       color: var(--ac);
+      white-space: nowrap;
     }
-    .grid-2 {
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .verb-compare-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .verb-compare-grid.dual { grid-template-columns: 1fr 1fr; }
+
+    /* ---------- SRS ---------- */
+    .srs-shell { display: flex; flex-direction: column; gap: 14px; max-width: 820px; margin: 0 auto; width: 100%; }
+    .srs-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--mu);
+      font-size: 0.74rem;
+    }
+    .srs-top b { color: var(--tx); }
+    .srs-card {
+      position: relative;
+      border: 1px solid var(--bd);
+      border-radius: 18px;
+      background:
+        radial-gradient(600px 260px at 50% -20%, var(--ac-dim), transparent 68%),
+        linear-gradient(160deg, var(--card-2), var(--card));
+      box-shadow: var(--shadow);
+      padding: clamp(22px, 5vw, 40px) clamp(18px, 4vw, 34px);
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .srs-kind {
+      padding: 3px 9px;
+      border: 1px solid var(--ac-line);
+      border-radius: 99px;
+      color: var(--ac);
+      background: var(--ac-dim);
+      font-size: 0.62rem;
+      font-weight: 750;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .srs-front {
+      font: 700 clamp(1.8rem, 5vw, 3rem)/1.08 var(--serif);
+      letter-spacing: -0.025em;
+      color: var(--tx);
+      text-wrap: balance;
+      max-width: 22ch;
+    }
+    .srs-back { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+    .srs-answer { font: 700 1.2rem var(--serif); color: var(--ac); }
+    .srs-extra { max-width: 48ch; color: var(--mu); font-size: 0.84rem; }
+    .srs-hint { color: var(--mu-2); font-size: 0.7rem; }
+    .speak-btn {
+      width: 36px;
+      height: 36px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 999px;
+      border: 1px solid var(--bd-2);
+      background: var(--card);
+      color: var(--mu);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .speak-btn:hover { color: var(--ac); border-color: var(--ac-line); }
+    .rating-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      width: 100%;
+    }
+    .rating {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 9px 6px;
+      border: 1px solid var(--bd-2);
+      border-radius: 10px;
+      background: var(--card-2);
+      color: var(--tx);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+    .rating:hover { transform: translateY(-1px); }
+    .rating b { font-size: 0.74rem; font-weight: 750; }
+    .rating small { color: var(--mu-2); font-size: 0.6rem; }
+    .rating.again:hover { border-color: var(--ko); background: var(--ko-dim); }
+    .rating.hard:hover { border-color: var(--ac-2); background: var(--ac-dim); }
+    .rating.good:hover { border-color: var(--ok); background: var(--ok-dim); }
+    .rating.easy:hover { border-color: var(--info); background: color-mix(in srgb, var(--info) 14%, transparent); }
+    .srs-controls { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .srs-stats { display: flex; gap: 7px; flex-wrap: wrap; }
+
+    .deck-tools {
+      display: flex;
+      align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--bd);
+      background: color-mix(in srgb, var(--bg-2) 45%, transparent);
     }
-    .verb-compare-grid {
+    .search-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 8px 11px;
+      border: 1px solid var(--bd-2);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--tx);
+      font-size: 0.8rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--ac); }
+    .deck-wrap { max-height: 440px; overflow: auto; }
+    .deck-table { font-size: 0.78rem; }
+    .deck-table th { position: sticky; top: 0; z-index: 2; }
+    .deck-table td { white-space: normal; vertical-align: top; }
+    .deck-table .deck-latin { font: 700 0.88rem var(--serif); color: var(--tx); }
+    .status {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-size: 0.6rem;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .status.new { background: var(--ac-dim); color: var(--ac); }
+    .status.learning { background: color-mix(in srgb, var(--info) 14%, transparent); color: var(--info); }
+    .status.mature { background: var(--ok-dim); color: var(--ok); }
+    .status.due { background: var(--ko-dim); color: var(--ko); }
+
+    /* ---------- Lectiones ---------- */
+    .reading-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
     }
-    .verb-compare-grid.dual {
-      grid-template-columns: 1fr 1fr;
+    .reading-card {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 15px;
+      border: 1px solid var(--bd);
+      border-radius: 13px;
+      background: linear-gradient(155deg, var(--card-2), var(--card));
+      color: var(--tx);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    @media (max-width: 720px) {
+    .reading-card:hover { border-color: var(--ac-line); transform: translateY(-2px); }
+    .reading-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .reading-level {
+      color: var(--ac);
+      font-size: 0.6rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .reading-card h3 { margin: 0; font-size: 1.05rem; }
+    .reading-card p { margin: 0; color: var(--mu); font-size: 0.74rem; }
+    .reading-card small { color: var(--mu-2); font-size: 0.62rem; }
+    .reading-detail { max-width: 820px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .reading-paper {
+      padding: clamp(18px, 4vw, 30px);
+      border: 1px solid var(--bd);
+      border-radius: 16px;
+      background:
+        linear-gradient(180deg, var(--card-2), var(--card));
+      box-shadow: var(--shadow);
+    }
+    .reading-paper h2 { margin: 0 0 4px; font: 700 1.5rem var(--serif); letter-spacing: -0.02em; }
+    .reading-paper .reading-meta { color: var(--mu); font-size: 0.7rem; }
+    .reading-lines { display: flex; flex-direction: column; gap: 13px; margin-top: 18px; }
+    .reading-line { border-left: 2px solid var(--bd); padding-left: 12px; }
+    .reading-line .la { font: 600 1.04rem/1.55 var(--serif); color: var(--tx); }
+    .reading-line .fr {
+      margin-top: 4px;
+      color: var(--mu);
+      font-size: 0.78rem;
+      font-style: italic;
+      display: none;
+    }
+    .show-translation .reading-line .fr { display: block; }
+    .gloss {
+      display: inline;
+      padding: 0 1px;
+      border: 0;
+      border-bottom: 1.5px dotted var(--ac);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ac);
+      font: inherit;
+      cursor: pointer;
+    }
+    .gloss:hover { background: var(--ac-dim); }
+    .reading-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 16px; }
+    .reading-quiz { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--bd); display: flex; flex-direction: column; gap: 12px; }
+    .reading-q { font-size: 0.86rem; font-weight: 650; }
+    .reading-q-opts { display: flex; flex-direction: column; gap: 6px; margin-top: 7px; }
+    .reading-q-opts button {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border: 1px solid var(--bd-2);
+      border-radius: 8px;
+      background: var(--card-2);
+      color: var(--tx);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .reading-q-opts button.ok { border-color: var(--ok); background: var(--ok-dim); color: var(--ok); }
+    .reading-q-opts button.ko { border-color: var(--ko); background: var(--ko-dim); color: var(--ko); }
+    .reading-q-fb { margin-top: 6px; color: var(--mu); font-size: 0.72rem; }
+
+    /* ---------- Popups, sheets, toasts ---------- */
+    .word-pop {
+      position: fixed;
+      z-index: 300;
+      width: min(330px, calc(100vw - 24px));
+      padding: 14px;
+      border: 1px solid var(--ac-line);
+      border-radius: 12px;
+      background: var(--card-3);
+      color: var(--tx);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      display: none;
+    }
+    .word-pop.show { display: block; animation: popIn 0.16s ease both; }
+    .word-pop .wp-lemma { font: 700 1.08rem var(--serif); color: var(--ac); }
+    .word-pop .wp-meaning { margin-top: 4px; font-size: 0.82rem; }
+    .word-pop .wp-extra { margin-top: 5px; color: var(--mu); font-size: 0.7rem; }
+    .word-pop .wp-actions { display: flex; gap: 6px; margin-top: 11px; }
+    .word-pop .wp-actions button { padding: 6px 9px; font-size: 0.7rem; }
+
+    .sheet {
+      width: min(520px, calc(100vw - 28px));
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--bd-2);
+      border-radius: 18px;
+      background: var(--card);
+      color: var(--tx);
+      box-shadow: 0 34px 100px rgba(0, 0, 0, 0.62);
+    }
+    .sheet::backdrop { background: rgba(6, 5, 4, 0.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--bd);
+    }
+    .sheet-head h2 { margin: 0; font: 700 1rem var(--sans); }
+    .sheet-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .sheet-body p { margin: 0; color: var(--mu); font-size: 0.8rem; line-height: 1.5; }
+    .sheet-actions { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 18px 18px; }
+    .sheet-close {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--mu);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .sheet-close:hover { color: var(--tx); border-color: var(--ac-line); }
+    .sheet kbd {
+      min-width: 28px;
+      padding: 3px 7px;
+      border: 1px solid var(--bd-2);
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      background: var(--card-2);
+      font: 700 0.68rem/1.2 var(--sans);
+      text-align: center;
+    }
+    .key-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px solid var(--bd); }
+    .key-row:last-child { border-bottom: 0; }
+    .key-row span { color: var(--mu); font-size: 0.78rem; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      z-index: 400;
+      max-width: calc(100vw - 32px);
+      padding: 9px 15px;
+      border: 1px solid var(--bd-2);
+      border-radius: 999px;
+      background: var(--card-3);
+      color: var(--tx);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      font-size: 0.76rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.ok { border-color: rgba(90, 168, 119, 0.5); color: var(--ok); }
+    .toast.ko { border-color: rgba(208, 100, 82, 0.5); color: var(--ko); }
+
+    /* ---------- Mobile nav ---------- */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--bd);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      justify-content: space-around;
+      gap: 2px;
+    }
+    .mobile-nav button {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 2px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--mu);
+      font-size: 0.58rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .mobile-nav button .nav-ico { width: auto; font-size: 1rem; }
+    .mobile-nav button.on { color: var(--ac); background: var(--ac-dim); }
+
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 980px) {
+      .dash-grid { grid-template-columns: 1fr; }
       .verb-compare-grid.dual { grid-template-columns: 1fr; }
     }
+
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; grid-template-rows: 58px 1fr; }
+      .sidebar { display: none; }
+      .topbar { padding: 0 14px; gap: 10px; }
+      .brand-mark { width: 32px; height: 32px; font-size: 1rem; }
+      .brand-sub { display: none; }
+      #main { padding: 18px 14px 92px; }
+      .mobile-nav { display: flex; }
+      .topbar-pills .pill:nth-child(2) { display: none; }
+    }
+
     @media (max-width: 600px) {
+      .topbar { gap: 8px; padding: 0 10px; }
+      .brand { gap: 8px; min-width: 0; }
+      .brand-name { font-size: 0.86rem; overflow: hidden; text-overflow: ellipsis; }
+      .brand-name em { display: none; }
+      .brand-mark { width: 29px; height: 29px; font-size: 0.9rem; }
+      .topbar-pills .pill:nth-child(1),
+      .topbar-pills .pill:nth-child(2) { display: none; }
+      .topbar-pills .pill { padding: 5px 8px; font-size: 0.64rem; }
+      #spoiler-toggle { display: none; }
+      .hub-link { padding: 7px 9px; font-size: 0.68rem; }
+      .icon-btn { width: 31px; height: 31px; }
       .grid-2 { grid-template-columns: 1fr; }
-      th, td { padding: 6px 7px; font-size: 14px; }
+      .rating-row { grid-template-columns: 1fr 1fr; }
+      .chart { height: 104px; }
+      .chart-day { font-size: 0.48rem; }
+      th, td { padding: 6px 7px; font-size: 0.82rem; }
+      .tear-body { padding: 12px; }
+      .tear-title { font-size: 0.9rem; }
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .stat-value { font-size: 1.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
 <body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Retour à LinguaVault">
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span class="brand-text">
+        <span class="brand-name">LinguaVault <em>· Latin</em></span>
+        <span class="brand-sub">Lingua Latina · Studium</span>
+      </span>
+    </a>
+    <div class="topbar-pills" aria-label="Progression">
+      <span class="pill" id="pillStreak" title="Série de jours d'étude">🔥 0 j</span>
+      <span class="pill" id="pillXP" title="Points d'expérience">✦ 0 XP</span>
+      <span class="pill accent" id="pillDue" title="Cartes à réviser">🃏 0 à revoir</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="themeBtn" title="Changer de thème" aria-label="Changer de thème">☾</button>
+      <button type="button" class="icon-btn" id="spoiler-toggle" title="Masquer les terminaisons" aria-label="Masquer les terminaisons" aria-pressed="false">🙈</button>
+      <button type="button" class="icon-btn" id="shortcutsBtn" title="Raccourcis clavier" aria-label="Raccourcis clavier">⌨</button>
+      <a class="hub-link" href="./index.html" title="Retour à LinguaVault">← Hub</a>
+    </div>
+  </header>
 
-<header>
-  <h1>Latin · Révisions</h1>
-  <div class="top-bar">
-    <nav id="main-nav">
-      <button type="button" class="on" data-tab="q">Exercices</button>
-      <button type="button" data-tab="d">Déclinaisons (1re &amp; 2e)</button>
-      <button type="button" data-tab="c">Conjugaisons</button>
-    </nav>
-    <button type="button" id="spoiler-toggle" class="spoiler-btn">🙈 Masquer terminaisons</button>
-  </div>
-</header>
+  <aside class="sidebar" aria-label="Navigation principale">
+    <div>
+      <div class="side-label">Studium</div>
+      <nav class="side-nav">
+        <button type="button" data-view="dashboard"><span class="nav-ico" aria-hidden="true">◈</span><span class="nav-label">Tableau de bord</span><span class="nav-badge" id="badgeLevel">1</span></button>
+        <button type="button" data-view="exercices"><span class="nav-ico" aria-hidden="true">✍</span><span class="nav-label">Exercices</span></button>
+        <button type="button" data-view="declinaisons"><span class="nav-ico" aria-hidden="true">▦</span><span class="nav-label">Déclinaisons</span></button>
+        <button type="button" data-view="conjugaisons"><span class="nav-ico" aria-hidden="true">⚙</span><span class="nav-label">Conjugaisons</span></button>
+        <button type="button" data-view="vocabulaire"><span class="nav-ico" aria-hidden="true">🃏</span><span class="nav-label">Vocabulaire</span><span class="nav-badge" id="badgeDue">0</span></button>
+        <button type="button" data-view="lectiones"><span class="nav-ico" aria-hidden="true">📖</span><span class="nav-label">Lectiones</span><span class="nav-badge" id="badgeLect">0/4</span></button>
+      </nav>
+    </div>
 
-<main>
-  <p class="page-hint">💡 Glisse la barre <b>⋮⋮</b> d'une section ou clique sur <b>⧉</b> pour la détacher en fenêtre flottante persistante.</p>
+    <div class="side-card">
+      <div class="side-card-top"><span>Niveau</span><b id="sideLevel">1</b></div>
+      <div class="meter" aria-hidden="true"><i id="sideMeter" style="width:0%"></i></div>
+      <div class="side-card-sub" id="sideXP">0 / 150 XP</div>
+    </div>
 
-  <!-- ONGLET 1 : EXERCICES -->
-  <section id="tab-q" class="tab-pane">
+    <div class="sidebar-foot">
+      <div class="side-label">Données</div>
+      <button type="button" class="side-action" data-action="export">⇩ Exporter ma progression</button>
+      <button type="button" class="side-action" data-action="import">⇧ Importer une sauvegarde</button>
+      <button type="button" class="side-action danger" data-action="reset">⌫ Tout réinitialiser</button>
+      <p class="side-privacy">Ta progression reste sur cet appareil. Aucun compte, aucun serveur.</p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section id="view-dashboard" class="view hide" aria-labelledby="dashTitle"></section>
+
+    <section id="tab-q" class="tab-pane view" aria-label="Exercices">
+      <div class="page-head">
+        <div>
+          <h1>Exercices</h1>
+          <p>Un QCM de 100 questions, un atelier de déclinaison et un atelier de conjugaison. Chaque bonne réponse fait progresser ta série.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="primary" data-action="quick-qcm">QCM rapide · 10</button>
+        </div>
+      </div>
+
     <div class="tear-slot" id="slot-qcm"></div>
     <div class="tear-slot" id="slot-dec-drill"></div>
     <div class="tear-slot" id="slot-verb-drill"></div>
     <div class="empty-tab-note hide" id="empty-q">Toutes les sections d'exercices sont actuellement détachées en fenêtres flottantes.</div>
-  </section>
+    </section>
 
-  <!-- ONGLET 2 : DÉCLINAISONS -->
-  <section id="tab-d" class="tab-pane hide">
+    <section id="tab-d" class="tab-pane view hide" aria-label="Déclinaisons">
+      <div class="page-head">
+        <div>
+          <h1>Déclinaisons</h1>
+          <p>Les six cas latins, la première déclinaison et la deuxième (masculine et neutre). Détache une fiche pour la garder sous les yeux.</p>
+        </div>
+      </div>
+
     <div class="tear-slot" id="slot-memo-cas"></div>
     <div class="tear-slot" id="slot-decl-1"></div>
     <div class="tear-slot" id="slot-decl-2m"></div>
     <div class="tear-slot" id="slot-decl-2n"></div>
     <div class="empty-tab-note hide" id="empty-d">Toutes les fiches de déclinaisons sont actuellement détachées en fenêtres flottantes.</div>
-  </section>
+    </section>
 
-  <!-- ONGLET 3 : CONJUGAISONS -->
-  <section id="tab-c" class="tab-pane hide">
+    <section id="tab-c" class="tab-pane view hide" aria-label="Conjugaisons">
+      <div class="page-head">
+        <div>
+          <h1>Conjugaisons</h1>
+          <p>Cinq groupes, les temps primitifs et des tableaux complets. Active le mode spoiler pour te tester sur les terminaisons.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="ghost" data-action="spoiler">🙈 Mode spoiler</button>
+        </div>
+      </div>
+
     <div class="tear-slot" id="slot-conj-rec"></div>
     <div class="tear-slot" id="slot-conj-tables"></div>
     <div class="empty-tab-note hide" id="empty-c">Toutes les fiches de conjugaison sont actuellement détachées en fenêtres flottantes.</div>
-  </section>
-</main>
+    </section>
+
+    <section id="view-vocab" class="view hide" aria-labelledby="vocabTitle"></section>
+    <section id="view-lect" class="view hide" aria-labelledby="lectTitle"></section>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Navigation mobile">
+    <button type="button" data-view="dashboard"><span class="nav-ico" aria-hidden="true">◈</span><span>Bord</span></button>
+    <button type="button" data-view="exercices"><span class="nav-ico" aria-hidden="true">✍</span><span>Exercer</span></button>
+    <button type="button" data-view="declinaisons"><span class="nav-ico" aria-hidden="true">▦</span><span>Cas</span></button>
+    <button type="button" data-view="conjugaisons"><span class="nav-ico" aria-hidden="true">⚙</span><span>Verbes</span></button>
+    <button type="button" data-view="vocabulaire"><span class="nav-ico" aria-hidden="true">🃏</span><span>Cartes</span></button>
+    <button type="button" data-view="lectiones"><span class="nav-ico" aria-hidden="true">📖</span><span>Lire</span></button>
+  </nav>
+</div>
 
 <div id="float-layer"></div>
+
+<dialog id="sheet" class="sheet" aria-labelledby="sheetTitle"></dialog>
+<div id="wordPop" class="word-pop" role="dialog" aria-live="polite"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json" hidden>
+
 
 <script>
 (function () {
@@ -498,6 +1341,1433 @@
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/\s+/g, " ");
+
+  /* ========================================================================
+     0. ÉTAT PERSISTANT, THÈME, AUDIO, SRS & DONNÉES
+     ======================================================================== */
+  const esc = (str) => String(str == null ? "" : str).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  const escapeRegExp = (str) => String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const slugify = (str) => norm(str).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+  const STORAGE_KEY = "linguavault_latin_v1";
+  const LEVEL_XP = 150;
+  const THEMES = ["dark", "light", "rose"];
+  const THEME_META = {
+    dark: { icon: "☾", label: "Thème sombre (Nox)" },
+    light: { icon: "☀", label: "Thème clair (Lux)" },
+    rose: { icon: "✿", label: "Thème rose (Rosa)" }
+  };
+
+  function defaultState() {
+    return {
+      version: 1,
+      theme: "dark",
+      xp: 0,
+      streak: 0,
+      lastStudyDate: null,
+      studyDays: {},
+      qcm: { seen: 0, correct: 0, sessions: 0 },
+      drills: { decSeen: 0, decCorrect: 0, verbSeen: 0, verbCorrect: 0 },
+      srs: {},
+      customCards: [],
+      misses: {},
+      lectDone: {},
+      lectAnswers: {},
+      prefs: { translation: false },
+      qcmPrefs: { cat: "all", len: 10 },
+      settings: { strict: false }
+    };
+  }
+
+  function normalizeState(raw) {
+    const base = defaultState();
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return base;
+    const merged = { ...base, ...raw };
+    merged.qcm = { ...base.qcm, ...(raw.qcm && typeof raw.qcm === "object" ? raw.qcm : {}) };
+    merged.drills = { ...base.drills, ...(raw.drills && typeof raw.drills === "object" ? raw.drills : {}) };
+    merged.prefs = { ...base.prefs, ...(raw.prefs && typeof raw.prefs === "object" ? raw.prefs : {}) };
+    merged.qcmPrefs = { ...base.qcmPrefs, ...(raw.qcmPrefs && typeof raw.qcmPrefs === "object" ? raw.qcmPrefs : {}) };
+    merged.settings = { ...base.settings, ...(raw.settings && typeof raw.settings === "object" ? raw.settings : {}) };
+    ["studyDays", "srs", "misses", "lectDone", "lectAnswers"].forEach((k) => {
+      if (!merged[k] || typeof merged[k] !== "object" || Array.isArray(merged[k])) merged[k] = {};
+    });
+    if (!Array.isArray(merged.customCards)) merged.customCards = [];
+    merged.customCards = merged.customCards.filter((c) => c && typeof c === "object" && c.id && c.front && c.back);
+    merged.xp = Number.isFinite(Number(merged.xp)) ? Math.max(0, Math.round(Number(merged.xp))) : 0;
+    merged.streak = Number.isFinite(Number(merged.streak)) ? Math.max(0, Math.round(Number(merged.streak))) : 0;
+    if (!THEMES.includes(merged.theme)) merged.theme = "dark";
+    merged.qcm.seen = Math.max(0, Number(merged.qcm.seen) || 0);
+    merged.qcm.correct = Math.max(0, Number(merged.qcm.correct) || 0);
+    merged.qcm.sessions = Math.max(0, Number(merged.qcm.sessions) || 0);
+    ["decSeen", "decCorrect", "verbSeen", "verbCorrect"].forEach((k) => { merged.drills[k] = Math.max(0, Number(merged.drills[k]) || 0); });
+    if (!merged.qcmPrefs.cat) merged.qcmPrefs.cat = "all";
+    merged.qcmPrefs.len = Number.isFinite(Number(merged.qcmPrefs.len)) ? Number(merged.qcmPrefs.len) : 10;
+    return merged;
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      return normalizeState(JSON.parse(raw));
+    } catch (_) {
+      return defaultState();
+    }
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(State)); }
+    catch (_) { toast("Impossible d'enregistrer la progression (stockage plein ?).", "ko"); }
+  }
+
+  let State = loadState();
+  (function initTheme() {
+    const saved = localStorage.getItem("lv_latin_theme");
+    if (saved && THEMES.includes(saved)) State.theme = saved;
+    else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) State.theme = "light";
+  })();
+
+  function applyTheme() {
+    document.documentElement.dataset.theme = State.theme;
+    const meta = THEME_META[State.theme] || THEME_META.dark;
+    const btn = $("#themeBtn");
+    if (btn) { btn.textContent = meta.icon; btn.title = meta.label; btn.setAttribute("aria-label", meta.label); }
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute("content", State.theme === "light" ? "#f6f0e4" : State.theme === "rose" ? "#170f15" : "#12100e");
+  }
+
+  function cycleTheme() {
+    const i = THEMES.indexOf(State.theme);
+    State.theme = THEMES[(i + 1) % THEMES.length];
+    try { localStorage.setItem("lv_latin_theme", State.theme); } catch (_) {}
+    saveState();
+    applyTheme();
+    toast("Thème : " + ({ dark: "Nox", light: "Lux", rose: "Rosa" }[State.theme]));
+  }
+
+  /* ---------- Toasts ---------- */
+  let toastTimer = null;
+  function toast(message, kind = "") {
+    const el = $("#toast");
+    if (!el) return;
+    el.textContent = message;
+    el.className = `toast show ${kind}`.trim();
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  /* ---------- Synthèse vocale (voix italienne pour le latin) ---------- */
+  const Speech = {
+    supported: typeof window !== "undefined" && "speechSynthesis" in window,
+    voice: null,
+    init() {
+      if (!this.supported) return;
+      const load = () => {
+        try {
+          const voices = window.speechSynthesis.getVoices() || [];
+          this.voice = voices.find((v) => /^it([-_]|$)/i.test(v.lang)) || voices.find((v) => /^la([-_]|$)/i.test(v.lang)) || null;
+        } catch (_) {}
+      };
+      load();
+      try { window.speechSynthesis.addEventListener("voiceschanged", load); } catch (_) { window.speechSynthesis.onvoiceschanged = load; }
+    },
+    speak(text, rate = 0.86) {
+      if (!this.supported) { toast("La synthèse vocale n'est pas disponible dans ce navigateur.", "ko"); return; }
+      const map = { "ā": "a", "ē": "e", "ī": "i", "ō": "o", "ū": "u", "ȳ": "y" };
+      const clean = String(text || "")
+        .replace(/[āēīōūȳ]/g, (c) => map[c] || c)
+        .replace(/[«»"“”„]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!clean) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = this.voice ? this.voice.lang : "it-IT";
+        if (this.voice) u.voice = this.voice;
+        u.rate = rate;
+        u.pitch = 1;
+        window.speechSynthesis.speak(u);
+      } catch (_) { toast("Lecture vocale impossible.", "ko"); }
+    }
+  };
+
+  /* ---------- Progression, activité, points faibles ---------- */
+  function getLevelInfo() {
+    const level = Math.floor(State.xp / LEVEL_XP) + 1;
+    const into = State.xp % LEVEL_XP;
+    return { level, into, pct: Math.round((into / LEVEL_XP) * 100), remaining: LEVEL_XP - into };
+  }
+
+  function recordStudyActivity(xp) {
+    const amount = Math.max(0, Math.round(xp));
+    const today = dayKey();
+    if (State.lastStudyDate !== today) {
+      const y = new Date();
+      y.setDate(y.getDate() - 1);
+      State.streak = State.lastStudyDate === dayKey(y) ? (State.streak || 0) + 1 : 1;
+      State.lastStudyDate = today;
+    }
+    State.xp += amount;
+    State.studyDays[today] = (State.studyDays[today] || 0) + amount;
+    saveState();
+    updateShell();
+  }
+
+  function recordMiss(id, label, sub, kind) {
+    const prev = State.misses[id] || { label, sub, kind, count: 0, lastAt: 0 };
+    prev.label = label; prev.sub = sub; prev.kind = kind;
+    prev.count = (prev.count || 0) + 1;
+    prev.lastAt = Date.now();
+    State.misses[id] = prev;
+    saveState();
+  }
+
+  function clearMisses() {
+    State.misses = {};
+    saveState();
+    updateShell();
+  }
+
+  function awardDrill(kind, ok, missId, label, sub) {
+    if (kind === "dec") {
+      State.drills.decSeen++;
+      if (ok) State.drills.decCorrect++;
+    } else {
+      State.drills.verbSeen++;
+      if (ok) State.drills.verbCorrect++;
+    }
+    if (ok) {
+      recordStudyActivity(5);
+    } else {
+      recordMiss(missId, label, sub, kind);
+      recordStudyActivity(1);
+    }
+    updateShell();
+  }
+
+  /* ---------- Deck Latin & SM-2 ---------- */
+  const vc = (id, front, back, extra, kind = "nom", speak = "") => ({
+    id, front, back, extra, kind,
+    speak: speak || (kind === "grammaire" ? "" : front)
+  });
+
+  const LATIN_DECK = [
+    // Noms · 1re déclinaison
+    vc("nom:rosa", "rosa, ae", "la rose", "1re décl. f. · gén. rosae", "nom"),
+    vc("nom:puella", "puella, ae", "la jeune fille", "1re décl. f.", "nom"),
+    vc("nom:aqua", "aqua, ae", "l'eau", "1re décl. f.", "nom"),
+    vc("nom:terra", "terra, ae", "la terre", "1re décl. f.", "nom"),
+    vc("nom:villa", "villa, ae", "la maison de campagne", "1re décl. f.", "nom"),
+    vc("nom:via", "via, ae", "la route, la voie", "1re décl. f.", "nom"),
+    vc("nom:silva", "silva, ae", "la forêt", "1re décl. f.", "nom"),
+    vc("nom:regina", "regina, ae", "la reine", "1re décl. f.", "nom"),
+    vc("nom:epistula", "epistula, ae", "la lettre", "1re décl. f.", "nom"),
+    vc("nom:nauta", "nauta, ae", "le marin", "1re décl. m. (métier)", "nom"),
+    vc("nom:poeta", "poeta, ae", "le poète", "1re décl. m. (métier)", "nom"),
+    vc("nom:agricola", "agricola, ae", "le paysan", "1re décl. m. (métier)", "nom"),
+
+    // Noms · 2e déclinaison masculine
+    vc("nom:dominus", "dominus, i", "le maître", "2e décl. m. · voc. domine", "nom"),
+    vc("nom:amicus", "amicus, i", "l'ami", "2e décl. m.", "nom"),
+    vc("nom:servus", "servus, i", "l'esclave", "2e décl. m.", "nom"),
+    vc("nom:lupus", "lupus, i", "le loup", "2e décl. m.", "nom"),
+    vc("nom:filius", "filius, i", "le fils", "2e décl. m. · voc. fili", "nom"),
+    vc("nom:puer", "puer, pueri", "l'enfant, le garçon", "2e décl. m. · garde le e", "nom"),
+    vc("nom:ager", "ager, agri", "le champ", "2e décl. m. · perd le e", "nom"),
+    vc("nom:magister", "magister, magistri", "le maître d'école", "2e décl. m.", "nom"),
+    vc("nom:deus", "deus, i", "le dieu", "2e décl. m.", "nom"),
+    vc("nom:equus", "equus, i", "le cheval", "2e décl. m.", "nom"),
+
+    // Noms · 2e déclinaison neutre
+    vc("nom:templum", "templum, i", "le temple", "2e décl. n.", "nom"),
+    vc("nom:bellum", "bellum, i", "la guerre", "2e décl. n.", "nom"),
+    vc("nom:donum", "donum, i", "le cadeau, le don", "2e décl. n.", "nom"),
+    vc("nom:verbum", "verbum, i", "le mot, la parole", "2e décl. n.", "nom"),
+    vc("nom:oppidum", "oppidum, i", "la place forte, la ville", "2e décl. n.", "nom"),
+    vc("nom:consilium", "consilium, i", "le conseil, le projet", "2e décl. n.", "nom"),
+    vc("nom:caelum", "caelum, i", "le ciel", "2e décl. n.", "nom"),
+    vc("nom:periculum", "periculum, i", "le danger", "2e décl. n.", "nom"),
+
+    // Noms · 3e déclinaison
+    vc("nom:rex", "rex, regis", "le roi", "3e décl. m.", "nom"),
+    vc("nom:lex", "lex, legis", "la loi", "3e décl. f.", "nom"),
+    vc("nom:pax", "pax, pacis", "la paix", "3e décl. f.", "nom"),
+    vc("nom:nox", "nox, noctis", "la nuit", "3e décl. f.", "nom"),
+    vc("nom:miles", "miles, militis", "le soldat", "3e décl. m.", "nom"),
+    vc("nom:civis", "civis, civis", "le citoyen", "3e décl. m./f.", "nom"),
+    vc("nom:mater", "mater, matris", "la mère", "3e décl. f.", "nom"),
+    vc("nom:pater", "pater, patris", "le père", "3e décl. m.", "nom"),
+    vc("nom:frater", "frater, fratris", "le frère", "3e décl. m.", "nom"),
+    vc("nom:corpus", "corpus, corporis", "le corps", "3e décl. n.", "nom"),
+    vc("nom:tempus", "tempus, temporis", "le temps", "3e décl. n.", "nom"),
+    vc("nom:nomen", "nomen, nominis", "le nom", "3e décl. n.", "nom"),
+    vc("nom:flumen", "flumen, fluminis", "le fleuve", "3e décl. n.", "nom"),
+    vc("nom:urbs", "urbs, urbis", "la ville", "3e décl. f.", "nom"),
+    vc("nom:gens", "gens, gentis", "le peuple, la nation", "3e décl. f.", "nom"),
+    vc("nom:hostis", "hostis, hostis", "l'ennemi", "3e décl. m.", "nom"),
+    vc("nom:dux", "dux, ducis", "le chef", "3e décl. m.", "nom"),
+    vc("nom:vox", "vox, vocis", "la voix", "3e décl. f.", "nom"),
+    vc("nom:amor", "amor, amoris", "l'amour", "3e décl. m.", "nom"),
+
+    // Verbes
+    vc("verbe:amare", "amāre", "aimer", "1re conj. · amo, amas, amāre, amavi, amatum", "verbe"),
+    vc("verbe:monere", "monēre", "avertir", "2e conj. · moneo, mones, monēre, monui, monitum", "verbe"),
+    vc("verbe:regere", "regere", "diriger", "3e conj. · rego, regis, regere, rexi, rectum", "verbe"),
+    vc("verbe:capere", "capere", "prendre", "3e mixte · capio, capis, capere, cepi, captum", "verbe"),
+    vc("verbe:audire", "audīre", "entendre", "4e conj. · audio, audis, audīre, audivi, auditum", "verbe"),
+    vc("verbe:esse", "esse", "être", "irrégulier · sum, es, esse, fui", "verbe"),
+    vc("verbe:posse", "posse", "pouvoir", "irrégulier · possum, potes, posse, potui", "verbe"),
+    vc("verbe:ire", "īre", "aller", "irrégulier · eo, is, īre, ivi, itum", "verbe"),
+    vc("verbe:ferre", "ferre", "porter", "irrégulier · fero, fers, ferre, tuli, latum", "verbe"),
+    vc("verbe:velle", "velle", "vouloir", "irrégulier · volo, vis, velle, volui", "verbe"),
+    vc("verbe:scribere", "scribere", "écrire", "3e conj. · scribo, scribere, scripsi, scriptum", "verbe"),
+    vc("verbe:videre", "vidēre", "voir", "2e conj. · video, vidēre, vidi, visum", "verbe"),
+    vc("verbe:dicere", "dicere", "dire", "3e conj. · dico, dicere, dixi, dictum", "verbe"),
+    vc("verbe:facere", "facere", "faire", "3e mixte · facio, facere, feci, factum", "verbe"),
+    vc("verbe:venire", "venīre", "venir", "4e conj. · venio, venīre, veni, ventum", "verbe"),
+    vc("verbe:dare", "dare", "donner", "1re conj. · do, das, dare, dedi, datum", "verbe"),
+    vc("verbe:legere", "legere", "lire", "3e conj. · lego, legere, legi, lectum", "verbe"),
+    vc("verbe:manere", "manēre", "rester", "2e conj. · maneo, manēre, mansi, mansum", "verbe"),
+    vc("verbe:relinquere", "relinquere", "laisser", "3e conj. · relinquo, relinquere, reliqui, relictum", "verbe"),
+    vc("verbe:vocare", "vocāre", "appeler", "1re conj. · voco, vocāre, vocavi, vocatum", "verbe"),
+
+    // Adjectifs
+    vc("adj:bonus", "bonus, a, um", "bon", "1re classe · bonus, bona, bonum", "adjectif", "bonus"),
+    vc("adj:magnus", "magnus, a, um", "grand", "1re classe · magnus, magna, magnum", "adjectif", "magnus"),
+    vc("adj:pulcher", "pulcher, pulchra, pulchrum", "beau", "1re classe · pulcher, pulchra, pulchrum", "adjectif", "pulcher"),
+    vc("adj:longus", "longus, a, um", "long", "1re classe", "adjectif", "longus"),
+    vc("adj:parvus", "parvus, a, um", "petit", "1re classe", "adjectif", "parvus"),
+    vc("adj:altus", "altus, a, um", "haut, profond", "1re classe", "adjectif", "altus"),
+    vc("adj:fortis", "fortis, forte", "courageux, fort", "2e classe · fortis, forte", "adjectif", "fortis"),
+    vc("adj:omnis", "omnis, omne", "tout, entier", "2e classe", "adjectif", "omnis"),
+    vc("adj:brevis", "brevis, breve", "court", "2e classe", "adjectif", "brevis"),
+    vc("adj:felix", "felix, felicis", "heureux", "2e classe · une terminaison", "adjectif", "felix"),
+
+    // Grammaire
+    vc("gram:nominatif", "Quel cas désigne le sujet ?", "Le nominatif", "Rosa pulchra est. · -a, -us, -um…", "grammaire"),
+    vc("gram:vocatif", "Quel cas sert à interpeller ?", "Le vocatif", "Salve, domine ! · souvent identique au nominatif", "grammaire"),
+    vc("gram:accusatif", "Quel cas désigne le COD ?", "L'accusatif", "Rosam video. · -am, -um, -em…", "grammaire"),
+    vc("gram:genitif", "Quel cas exprime le complément du nom ?", "Le génitif", "Color rosae. · -ae, -i, -is…", "grammaire"),
+    vc("gram:datif", "Quel cas exprime le COI ?", "Le datif", "Domino do. · -ae, -o, -i…", "grammaire"),
+    vc("gram:ablatif", "Quel cas exprime le complément circonstanciel ?", "L'ablatif", "Cum amico. · -a, -o, -e…", "grammaire"),
+    vc("gram:gen1", "Marque du génitif singulier · 1re déclinaison ?", "-ae", "rosa → rosae", "grammaire"),
+    vc("gram:gen2", "Marque du génitif singulier · 2e déclinaison ?", "-i", "dominus → domini", "grammaire"),
+    vc("gram:gen3", "Marque du génitif singulier · 3e déclinaison ?", "-is", "rex → regis", "grammaire"),
+    vc("gram:fut12", "Futur · 1re et 2e conjugaison ?", "En -bo, -bis, -bit…", "amabo, monebo", "grammaire"),
+    vc("gram:fut34", "Futur · 3e et 4e conjugaison ?", "En -am, -es, -et…", "regam, audiam", "grammaire"),
+    vc("gram:inabl", "« in » + lieu où l'on est ?", "L'ablatif", "in agro · in + accusatif = mouvement vers", "grammaire"),
+    vc("gram:neutre", "Règle du neutre au nominatif, vocatif et accusatif ?", "Les trois cas sont identiques", "-um au singulier, -a au pluriel : templum, templa", "grammaire")
+  ];
+
+  function allCards() {
+    return LATIN_DECK.concat(Array.isArray(State.customCards) ? State.customCards : []);
+  }
+  function getDueCards() {
+    const now = Date.now();
+    return allCards()
+      .filter((c) => { const s = State.srs[c.id]; return s && Number(s.due) <= now; })
+      .sort((a, b) => State.srs[a.id].due - State.srs[b.id].due);
+  }
+  function getNewCards(limit = 10) {
+    return allCards().filter((c) => !State.srs[c.id]).slice(0, limit);
+  }
+  function getDeckStats() {
+    const all = allCards();
+    const now = Date.now();
+    let due = 0, fresh = 0, mature = 0, learning = 0, studied = 0;
+    all.forEach((c) => {
+      const s = State.srs[c.id];
+      if (!s) { fresh++; return; }
+      studied++;
+      if (Number(s.due) <= now) due++;
+      if ((s.interval || 0) >= 21) mature++; else learning++;
+    });
+    return { total: all.length, due, fresh, mature, learning, studied };
+  }
+
+  const RATING_Q = { again: 1, hard: 3, good: 4, easy: 5 };
+  function scheduleCard(prev, q) {
+    const base = prev || { reps: 0, interval: 0, ease: 2.5, lapses: 0 };
+    let reps = base.reps || 0;
+    let interval = base.interval || 0;
+    let ease = base.ease || 2.5;
+    let lapses = base.lapses || 0;
+    let due;
+    if (q < 3) {
+      reps = 0;
+      lapses += 1;
+      ease = Math.max(1.3, ease - 0.2);
+      interval = 0;
+      due = Date.now() + 10 * 60 * 1000;
+    } else {
+      if (reps === 0) interval = 1;
+      else if (reps === 1) interval = q === 3 ? 3 : 6;
+      else interval = Math.max(1, Math.round(interval * (q === 3 ? 1.2 : q === 4 ? ease : ease * 1.3)));
+      reps += 1;
+      ease = clamp(ease + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)), 1.3, 3.0);
+      due = Date.now() + interval * 86400000;
+    }
+    return { reps, interval, ease: Math.round(ease * 100) / 100, lapses, due, lastRated: Date.now(), lastQuality: q };
+  }
+  function formatSpan(ms) {
+    if (ms < 3600000) return `${Math.max(1, Math.round(ms / 60000))} min`;
+    const hours = ms / 3600000;
+    if (hours < 24) return `${Math.round(hours)} h`;
+    const days = ms / 86400000;
+    if (days < 30) return `${Math.round(days)} j`;
+    if (days < 365) return `${Math.round(days / 30)} mois`;
+    return `${(days / 365).toFixed(1)} an${days >= 730 ? "s" : ""}`;
+  }
+  function predictLabels(cardId) {
+    const prev = State.srs[cardId] || null;
+    const out = {};
+    Object.keys(RATING_Q).forEach((k) => {
+      const s = scheduleCard(prev, RATING_Q[k]);
+      out[k] = formatSpan(s.due - Date.now());
+    });
+    return out;
+  }
+  function rateSrsCard(cardId, rating) {
+    const q = RATING_Q[rating];
+    if (!q) return null;
+    const next = scheduleCard(State.srs[cardId] || null, q);
+    State.srs[cardId] = next;
+    const xp = rating === "again" ? 1 : rating === "hard" ? 5 : rating === "good" ? 7 : 9;
+    if (rating === "again") {
+      const card = allCards().find((c) => c.id === cardId);
+      if (card) recordMiss(`srs:${cardId}`, card.front, card.back, "srs");
+    }
+    recordStudyActivity(xp);
+    return next;
+  }
+
+  /* ---------- Lectiones ---------- */
+  const READINGS = [
+    {
+      id: "forum",
+      title: "In Foro",
+      level: "Débutant",
+      summary: "Sur le forum : un marché animé, un enfant et un marin.",
+      lines: [
+        { la: "In foro multi homines sunt.", fr: "Sur le forum, il y a beaucoup d'hommes." },
+        { la: "Mercator amicos salutat et panem vendit.", fr: "Le marchand salue ses amis et vend du pain." },
+        { la: "Puer parvam rosam emit.", fr: "Un garçon achète une petite rose." },
+        { la: "Subito nauta clamat: « Ecce navis! »", fr: "Soudain, un marin crie : « Voici un navire ! »" },
+        { la: "Omnes ad portum currunt.", fr: "Tous courent vers le port." }
+      ],
+      vocab: [
+        { forms: ["foro", "forum"], lemma: "forum, i (n.)", meaning: "le forum, la place publique", extra: "2e déclinaison neutre" },
+        { forms: ["mercator"], lemma: "mercator, oris (m.)", meaning: "le marchand", extra: "3e déclinaison" },
+        { forms: ["panem"], lemma: "panis, is (m.)", meaning: "le pain", extra: "3e déclinaison · accusatif panem" },
+        { forms: ["rosam", "rosa"], lemma: "rosa, ae (f.)", meaning: "la rose", extra: "1re déclinaison" },
+        { forms: ["emit"], lemma: "emere", meaning: "acheter", extra: "3e conjugaison · emit = il achète" },
+        { forms: ["nauta"], lemma: "nauta, ae (m.)", meaning: "le marin", extra: "1re déclinaison masculine" },
+        { forms: ["navis"], lemma: "navis, is (f.)", meaning: "le navire", extra: "3e déclinaison" },
+        { forms: ["portum"], lemma: "portus, us (m.)", meaning: "le port", extra: "4e déclinaison · accusatif portum" }
+      ],
+      questions: [
+        { q: "Où se déroule la scène ?", opts: ["Sur le forum", "Dans une villa", "Sur un navire"], a: 0, e: "Le premier vers commence par « In foro… »." },
+        { q: "Que vend le marchand ?", opts: ["Du pain", "Des roses", "Des navires"], a: 0, e: "« …et panem vendit » : il vend du pain." },
+        { q: "Que fait le garçon ?", opts: ["Il achète une rose", "Il vend du pain", "Il dort"], a: 0, e: "« Puer parvam rosam emit » : il achète une petite rose." }
+      ]
+    },
+    {
+      id: "villa",
+      title: "Villa Rustica",
+      level: "Débutant",
+      summary: "Une journée dans une maison de campagne romaine.",
+      lines: [
+        { la: "Villa mea in agro magno sita est.", fr: "Ma maison de campagne est située dans un grand champ." },
+        { la: "Ibi pater et mater cum servis laborant.", fr: "Là, mon père et ma mère travaillent avec les esclaves." },
+        { la: "Servi aquam portant; puer in horto ludit.", fr: "Les esclaves portent de l'eau ; l'enfant joue dans le jardin." },
+        { la: "Canis sub arbore dormit.", fr: "Le chien dort sous l'arbre." },
+        { la: "Vesperi omnes ad cenam veniunt.", fr: "Le soir, tous viennent au dîner." }
+      ],
+      vocab: [
+        { forms: ["villa"], lemma: "villa, ae (f.)", meaning: "la maison de campagne", extra: "1re déclinaison" },
+        { forms: ["agro"], lemma: "ager, agri (m.)", meaning: "le champ", extra: "2e déclinaison · ablatif agro" },
+        { forms: ["pater"], lemma: "pater, patris (m.)", meaning: "le père", extra: "3e déclinaison" },
+        { forms: ["mater"], lemma: "mater, matris (f.)", meaning: "la mère", extra: "3e déclinaison" },
+        { forms: ["servis"], lemma: "servus, i (m.)", meaning: "l'esclave", extra: "2e déclinaison · ablatif pluriel servis" },
+        { forms: ["aquam"], lemma: "aqua, ae (f.)", meaning: "l'eau", extra: "1re déclinaison · accusatif aquam" },
+        { forms: ["horto"], lemma: "hortus, i (m.)", meaning: "le jardin", extra: "2e déclinaison · ablatif horto" },
+        { forms: ["canis"], lemma: "canis, is (m.)", meaning: "le chien", extra: "3e déclinaison" },
+        { forms: ["arbore"], lemma: "arbor, oris (f.)", meaning: "l'arbre", extra: "3e déclinaison · ablatif arbore" },
+        { forms: ["cenam"], lemma: "cena, ae (f.)", meaning: "le dîner", extra: "1re déclinaison · ad cenam = au dîner" }
+      ],
+      questions: [
+        { q: "Où est située la villa ?", opts: ["Dans un grand champ", "Au bord de la mer", "Dans la ville"], a: 0, e: "« in agro magno sita est »." },
+        { q: "Que font les esclaves ?", opts: ["Ils portent de l'eau", "Ils dorment sous l'arbre", "Ils jouent dans le jardin"], a: 0, e: "« Servi aquam portant »." },
+        { q: "Qui dort sous l'arbre ?", opts: ["Le chien", "Le père", "L'enfant"], a: 0, e: "« Canis sub arbore dormit »." }
+      ]
+    },
+    {
+      id: "schola",
+      title: "Magister et Discipuli",
+      level: "Intermédiaire",
+      summary: "Dans une école romaine, un maître interroge ses élèves.",
+      lines: [
+        { la: "Magister in schola docet et discipuli libros legunt.", fr: "Le maître enseigne dans l'école et les élèves lisent leurs livres." },
+        { la: "Marcus respondet: « Roma magna est! »", fr: "Marcus répond : « Rome est grande ! »" },
+        { la: "Magister ridet et dicit: « Bene, Marce! »", fr: "Le maître sourit et dit : « Bien, Marcus ! »" },
+        { la: "Deinde fabulam de Aenea narrat.", fr: "Puis il raconte l'histoire d'Énée." },
+        { la: "Omnes discipuli fabulam libenter audiunt.", fr: "Tous les élèves écoutent l'histoire avec plaisir." }
+      ],
+      vocab: [
+        { forms: ["magister"], lemma: "magister, magistri (m.)", meaning: "le maître, l'instituteur", extra: "2e déclinaison" },
+        { forms: ["schola"], lemma: "schola, ae (f.)", meaning: "l'école", extra: "1re déclinaison" },
+        { forms: ["discipuli", "discipulus"], lemma: "discipulus, i (m.)", meaning: "l'élève", extra: "2e déclinaison" },
+        { forms: ["libros"], lemma: "liber, libri (m.)", meaning: "le livre", extra: "2e déclinaison · accusatif pluriel libros" },
+        { forms: ["respondet"], lemma: "respondere", meaning: "répondre", extra: "2e conjugaison" },
+        { forms: ["ridet"], lemma: "ridere", meaning: "sourire, rire", extra: "2e conjugaison" },
+        { forms: ["fabulam", "fabula"], lemma: "fabula, ae (f.)", meaning: "l'histoire, le récit", extra: "1re déclinaison" },
+        { forms: ["narrat"], lemma: "narrare", meaning: "raconter", extra: "1re conjugaison" },
+        { forms: ["libenter"], lemma: "libenter", meaning: "volontiers, avec plaisir", extra: "adverbe" },
+        { forms: ["audiunt"], lemma: "audire", meaning: "écouter, entendre", extra: "4e conjugaison" }
+      ],
+      questions: [
+        { q: "Que font les élèves ?", opts: ["Ils lisent leurs livres", "Ils écrivent une lettre", "Ils jouent dehors"], a: 0, e: "« discipuli libros legunt »." },
+        { q: "Que dit Marcus ?", opts: ["Que Rome est grande", "Qu'il a faim", "Que le maître est sévère"], a: 0, e: "« Roma magna est! »" },
+        { q: "De qui parle le maître ?", opts: ["D'Énée", "De César", "De Romulus"], a: 0, e: "« fabulam de Aenea narrat »." }
+      ]
+    },
+    {
+      id: "tempestas",
+      title: "Tempestas",
+      level: "Intermédiaire",
+      summary: "Une nuit de tempête en mer, et une étoile qui sauve les marins.",
+      lines: [
+        { la: "Nox erat et caelum obscurum erat.", fr: "C'était la nuit et le ciel était sombre." },
+        { la: "Subito ventus fortis flavit et mare turbidum factum est.", fr: "Soudain un vent fort souffla et la mer devint agitée." },
+        { la: "Nautae in navi timebant.", fr: "Les marins avaient peur dans le navire." },
+        { la: "Tandem gubernator clamat: « Videte stellam! »", fr: "Enfin le pilote crie : « Regardez l'étoile ! »" },
+        { la: "Post horam tempestas transiit et stella clara apparuit.", fr: "Une heure plus tard, la tempête passa et une étoile claire apparut." }
+      ],
+      vocab: [
+        { forms: ["nox"], lemma: "nox, noctis (f.)", meaning: "la nuit", extra: "3e déclinaison" },
+        { forms: ["caelum"], lemma: "caelum, i (n.)", meaning: "le ciel", extra: "2e déclinaison neutre" },
+        { forms: ["obscurum"], lemma: "obscurus, a, um", meaning: "sombre", extra: "1re classe" },
+        { forms: ["ventus"], lemma: "ventus, i (m.)", meaning: "le vent", extra: "2e déclinaison" },
+        { forms: ["fortis"], lemma: "fortis, forte", meaning: "fort, courageux", extra: "2e classe" },
+        { forms: ["mare"], lemma: "mare, is (n.)", meaning: "la mer", extra: "3e déclinaison neutre" },
+        { forms: ["navi"], lemma: "navis, is (f.)", meaning: "le navire", extra: "3e déclinaison · ablatif navi" },
+        { forms: ["timebant"], lemma: "timere", meaning: "craindre, avoir peur", extra: "2e conjugaison · imparfait" },
+        { forms: ["gubernator"], lemma: "gubernator, oris (m.)", meaning: "le pilote, le timonier", extra: "3e déclinaison" },
+        { forms: ["stellam", "stella"], lemma: "stella, ae (f.)", meaning: "l'étoile", extra: "1re déclinaison" },
+        { forms: ["tempestas"], lemma: "tempestas, atis (f.)", meaning: "la tempête", extra: "3e déclinaison" },
+        { forms: ["clara"], lemma: "clarus, a, um", meaning: "clair, brillant", extra: "1re classe" }
+      ],
+      questions: [
+        { q: "Quel temps faisait-il au début ?", opts: ["La nuit, le ciel était sombre", "Le soleil brillait", "Il neigeait"], a: 0, e: "« Nox erat et caelum obscurum erat »." },
+        { q: "Pourquoi les marins avaient-ils peur ?", opts: ["Une tempête éclatait", "Ils étaient perdus dans la forêt", "Le navire était vide"], a: 0, e: "Le vent fort et la mer agitée les effrayaient." },
+        { q: "Que montre le pilote ?", opts: ["Une étoile", "Une île", "Un autre navire"], a: 0, e: "« Videte stellam! »" }
+      ]
+    }
+  ];
+
+  const VIEWS = {
+    dashboard: "view-dashboard",
+    exercices: "tab-q",
+    declinaisons: "tab-d",
+    conjugaisons: "tab-c",
+    vocabulaire: "view-vocab",
+    lectiones: "view-lect"
+  };
+  const VIEW_TITLES = {
+    dashboard: "Tableau de bord",
+    exercices: "Exercices",
+    declinaisons: "Déclinaisons",
+    conjugaisons: "Conjugaisons",
+    vocabulaire: "Vocabulaire",
+    lectiones: "Lectiones"
+  };
+  let currentView = "dashboard";
+  let spoilerActive = false;
+
+  /* ========================================================================
+     0 bis. COQUILLE, TABLEAU DE BORD, SRS, LECTIONES & ROUTAGE
+     ======================================================================== */
+  const vocab = {
+    mode: "overview",
+    queue: [],
+    current: null,
+    flipped: false,
+    sessionDone: 0,
+    filter: "all",
+    search: ""
+  };
+  const lectState = { current: null };
+  const sheetEl = $("#sheet");
+
+  function updateShell() {
+    const lvl = getLevelInfo();
+    const stats = getDeckStats();
+    const xpEl = $("#pillXP");
+    if (!xpEl) return;
+    $("#pillStreak").textContent = `🔥 ${State.streak} j`;
+    xpEl.textContent = `✦ ${State.xp} XP`;
+    $("#pillDue").textContent = `🃏 ${stats.due} à revoir`;
+    const bd = $("#badgeDue"); if (bd) bd.textContent = String(stats.due);
+    const bl = $("#badgeLevel"); if (bl) bl.textContent = `Niv. ${lvl.level}`;
+    const sl = $("#sideLevel"); if (sl) sl.textContent = String(lvl.level);
+    const sm = $("#sideMeter"); if (sm) sm.style.width = `${lvl.pct}%`;
+    const sx = $("#sideXP"); if (sx) sx.textContent = `${lvl.into} / ${LEVEL_XP} XP · ${State.xp} au total`;
+    const done = READINGS.filter((r) => State.lectDone[r.id]).length;
+    const blect = $("#badgeLect"); if (blect) blect.textContent = `${done}/${READINGS.length}`;
+  }
+
+  function showView(name, opts = {}) {
+    if (!VIEWS[name]) name = "dashboard";
+    currentView = name;
+    Object.entries(VIEWS).forEach(([key, id]) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("hide", key !== name);
+    });
+    document.querySelectorAll("[data-view]").forEach((btn) => {
+      const on = btn.dataset.view === name;
+      btn.classList.toggle("on", on);
+      if (on) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    });
+    if (name === "dashboard") renderDashboard();
+    else if (name === "vocabulaire") renderVocab();
+    else if (name === "lectiones") renderLectiones();
+    if (!opts.fromHash) {
+      try { history.replaceState(null, "", `#${name}`); } catch (_) {}
+    }
+    if (!opts.keepScroll) window.scrollTo(0, 0);
+    document.title = `${VIEW_TITLES[name] || "Latin"} · LinguaVault Latin`;
+  }
+
+  /* ---------- Tableau de bord ---------- */
+  function renderDashboard() {
+    const mount = $("#view-dashboard");
+    if (!mount) return;
+    const lvl = getLevelInfo();
+    const stats = getDeckStats();
+    const qcmAcc = State.qcm.seen ? Math.round((State.qcm.correct / State.qcm.seen) * 100) : null;
+    const decAcc = State.drills.decSeen ? Math.round((State.drills.decCorrect / State.drills.decSeen) * 100) : null;
+    const verbAcc = State.drills.verbSeen ? Math.round((State.drills.verbCorrect / State.drills.verbSeen) * 100) : null;
+    const lectDone = READINGS.filter((r) => State.lectDone[r.id]).length;
+    const todayXp = Number(State.studyDays[dayKey()]) || 0;
+    const h = new Date().getHours();
+    const greeting = h < 12 ? "Bonjour" : h < 18 ? "Bel après-midi" : "Bonsoir";
+
+    const days = [];
+    let maxXp = 1;
+    let total14 = 0;
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() - i);
+      const key = dayKey(d);
+      const xp = Number(State.studyDays[key]) || 0;
+      maxXp = Math.max(maxXp, xp);
+      total14 += xp;
+      days.push({
+        xp,
+        isToday: i === 0,
+        label: d.toLocaleDateString("fr-FR", { weekday: "narrow" }),
+        full: d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })
+      });
+    }
+    const bars = days.map((d) => {
+      const height = d.xp > 0 ? Math.max(7, Math.round((d.xp / maxXp) * 100)) : 2;
+      return `<div class="chart-col ${d.isToday ? "is-today" : ""}" title="${esc(d.full)} · ${d.xp} XP"><div class="chart-bar" style="height:${height}%"></div><span class="chart-day">${d.isToday ? "auj." : esc(d.label)}</span></div>`;
+    }).join("");
+
+    const misses = Object.entries(State.misses || {})
+      .sort((a, b) => (b[1].count || 0) - (a[1].count || 0))
+      .slice(0, 8);
+    const missesHtml = misses.length
+      ? misses.map(([id, m]) => `<div class="weak-item">
+          <div class="weak-main"><b>${esc(m.label || id)}</b><small>${esc(m.sub || "")}</small></div>
+          <span class="weak-count">×${m.count || 1}</span>
+        </div>`).join("")
+      : `<div class="empty-state"><b>Rien à consolider pour l'instant.</b><br>Les erreurs du QCM, des ateliers et des cartes SRS apparaîtront ici.</div>`;
+
+    const recs = [];
+    if (stats.due > 0) recs.push({ action: "review-due", title: `Réviser ${stats.due} carte${stats.due > 1 ? "s" : ""} due${stats.due > 1 ? "s" : ""}`, sub: "Répétition espacée · priorité du jour", glyph: "🃏" });
+    else if (stats.fresh > 0) recs.push({ action: "review-new", title: "Découvrir 10 nouvelles cartes", sub: `${stats.fresh} mots et règles à apprendre`, glyph: "✦" });
+    recs.push({ action: "quick-qcm", title: "QCM rapide · 10 questions", sub: "Toutes catégories, correction immédiate", glyph: "✍" });
+    recs.push({ action: "goto-drill", target: "dec-drill", title: "Atelier déclinaisons", sub: "Décliner ou identifier une forme", glyph: "▦" });
+    const nextReading = READINGS.find((r) => !State.lectDone[r.id]);
+    if (nextReading) recs.push({ action: "open-reading", id: nextReading.id, title: `Lire « ${nextReading.title} »`, sub: `${nextReading.level} · ${nextReading.lines.length} lignes`, glyph: "📖" });
+    const recHtml = recs.slice(0, 4).map((r) => `<button type="button" class="rec-item" data-action="${r.action}"${r.target ? ` data-target="${r.target}"` : ""}${r.id ? ` data-id="${esc(r.id)}"` : ""}>
+      <span class="rec-dot" aria-hidden="true"></span>
+      <span class="rec-copy"><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></span>
+      <span class="rec-arrow" aria-hidden="true">→</span>
+    </button>`).join("");
+
+    mount.innerHTML = `
+      <div class="page-head">
+        <div>
+          <h1 id="dashTitle">${greeting} — prêt à progresser ?</h1>
+          <p>${todayXp > 0 ? `Déjà ${todayXp} XP aujourd'hui. Continue sur ta lancée.` : "Un petit pas aujourd'hui, un grand chemin demain."}</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="primary" data-action="${stats.due ? "review-due" : "review-new"}">${stats.due ? "Réviser maintenant" : "Commencer une session"}</button>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card">
+          <div class="stat-label">Niveau</div>
+          <div class="stat-value">${lvl.level} <small>· ${lvl.into}/${LEVEL_XP} XP</small></div>
+          <div class="stat-sub">Encore ${lvl.remaining} XP pour le niveau ${lvl.level + 1}.</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Série</div>
+          <div class="stat-value">${State.streak} <small>jour${State.streak > 1 ? "s" : ""}</small></div>
+          <div class="stat-sub">Aujourd'hui : ${todayXp} XP · total ${State.xp} XP.</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">QCM</div>
+          <div class="stat-value">${qcmAcc === null ? "—" : `${qcmAcc} %`}</div>
+          <div class="stat-sub">${State.qcm.correct} / ${State.qcm.seen} bonnes réponses · ${State.qcm.sessions} série${State.qcm.sessions > 1 ? "s" : ""}.</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Cartes SRS</div>
+          <div class="stat-value">${stats.due} <small>à revoir</small></div>
+          <div class="stat-sub">${stats.mature} maîtrisées · ${stats.fresh} nouvelles · ${stats.total} au total.</div>
+        </article>
+      </div>
+
+      <div class="dash-grid">
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+          <section class="panel">
+            <div class="panel-head"><h2>Prochaines étapes</h2><span>recommandé</span></div>
+            <div class="panel-body"><div class="rec-list">${recHtml}</div></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h2>Activité · 14 jours</h2><span>${total14} XP</span></div>
+            <div class="panel-body">
+              <div class="chart">${bars}</div>
+              <div class="chart-legend"><span>Il y a 14 jours</span><span>Aujourd'hui</span></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h2>Points à consolider</h2>${misses.length ? `<button type="button" class="ghost" data-action="clear-misses" style="padding:5px 9px;font-size:.66rem">Effacer</button>` : "<span>faiblesses</span>"}</div>
+            <div class="panel-body"><div class="weak-list">${missesHtml}</div></div>
+          </section>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+          <section class="panel">
+            <div class="panel-head"><h2>Détails</h2><span>progression</span></div>
+            <div class="panel-body">
+              <div class="weak-list">
+                <div class="weak-item"><div class="weak-main"><b>Déclinaisons</b><small>${State.drills.decSeen ? `${decAcc} % de réussite` : "Pas encore essayé"}</small></div><span class="weak-count">${State.drills.decSeen}</span></div>
+                <div class="weak-item"><div class="weak-main"><b>Conjugaisons</b><small>${State.drills.verbSeen ? `${verbAcc} % de réussite` : "Pas encore essayé"}</small></div><span class="weak-count">${State.drills.verbSeen}</span></div>
+                <div class="weak-item"><div class="weak-main"><b>Lectiones</b><small>${lectDone} / ${READINGS.length} leçons lues</small></div><span class="weak-count">${lectDone}</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h2>Mes données</h2><span>local</span></div>
+            <div class="panel-body" style="display:flex;flex-direction:column;gap:7px">
+              <button type="button" class="ghost" data-action="export" style="justify-content:flex-start">⇩ Exporter ma progression</button>
+              <button type="button" class="ghost" data-action="import" style="justify-content:flex-start">⇧ Importer une sauvegarde</button>
+              <button type="button" class="danger" data-action="reset" style="justify-content:flex-start">⌫ Tout réinitialiser</button>
+              <p style="margin:6px 0 0;color:var(--mu-2);font-size:.66rem;line-height:1.45">Tout est stocké dans ton navigateur. Aucun compte, aucun serveur, aucune connexion requise.</p>
+            </div>
+          </section>
+        </div>
+      </div>`;
+  }
+
+  /* ---------- SRS ---------- */
+  const KIND_LABELS = { nom: "Nom", verbe: "Verbe", adjectif: "Adjectif", grammaire: "Grammaire", lecture: "Lecture", expression: "Expression" };
+
+  function cardStatus(card) {
+    const s = State.srs[card.id];
+    if (!s) return { label: "Nouvelle", cls: "new", due: "—" };
+    if (Number(s.due) <= Date.now()) return { label: "À revoir", cls: "due", due: "maintenant" };
+    if ((s.interval || 0) >= 21) return { label: "Maîtrisée", cls: "mature", due: formatSpan(s.due - Date.now()) };
+    return { label: "En cours", cls: "learning", due: formatSpan(s.due - Date.now()) };
+  }
+
+  function renderDeckTable() {
+    const body = $("#deckRows");
+    if (!body) return;
+    const query = norm(vocab.search);
+    const all = allCards();
+    const rows = all.filter((c) => {
+      if (vocab.filter !== "all" && c.kind !== vocab.filter) return false;
+      if (!query) return true;
+      return norm(`${c.front} ${c.back} ${c.extra || ""}`).includes(query);
+    });
+    body.innerHTML = rows.map((c) => {
+      const st = cardStatus(c);
+      const speak = c.speak
+        ? `<button type="button" class="speak-btn" data-action="speak" data-text="${esc(c.speak)}" title="Écouter" aria-label="Écouter ${esc(c.front)}">🔊</button>`
+        : `<span style="color:var(--mu-2)">—</span>`;
+      const remove = c.id.startsWith("mined:")
+        ? `<button type="button" class="speak-btn" data-action="delete-card" data-id="${esc(c.id)}" title="Retirer cette carte" aria-label="Retirer ${esc(c.front)} du deck">🗑</button>`
+        : "";
+      return `<tr>
+        <td><div class="deck-latin">${esc(c.front)}</div><div style="color:var(--mu);font-size:.68rem">${esc(c.back)}</div></td>
+        <td style="color:var(--mu);font-size:.7rem">${esc(c.extra || "")}</td>
+        <td><span class="status ${st.cls}">${st.label}</span></td>
+        <td style="color:var(--mu-2);font-size:.68rem">${st.due}</td>
+        <td style="text-align:right;white-space:nowrap">${speak}${remove}</td>
+      </tr>`;
+    }).join("") || `<tr><td colspan="5"><div class="empty-state">Aucune carte ne correspond à cette recherche.</div></td></tr>`;
+    const count = $("#deckCount");
+    if (count) count.textContent = `${rows.length} / ${all.length} cartes`;
+  }
+
+  function renderVocab() {
+    const mount = $("#view-vocab");
+    if (!mount) return;
+    if (vocab.mode === "review") { mount.innerHTML = renderReview(); return; }
+
+    const stats = getDeckStats();
+    const filters = [
+      ["all", "Tout"], ["nom", "Noms"], ["verbe", "Verbes"],
+      ["adjectif", "Adjectifs"], ["grammaire", "Grammaire"], ["lecture", "Lecture"]
+    ];
+    mount.innerHTML = `
+      <div class="page-head">
+        <div>
+          <h1 id="vocabTitle">Vocabulaire</h1>
+          <p>${stats.total} cartes · répétition espacée SM-2. Les intervalles s'allongent quand tu réponds bien, les oublis reviennent vite.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="primary" data-action="review-due" ${stats.due ? "" : "disabled"}>Réviser ${stats.due} due${stats.due > 1 ? "s" : ""}</button>
+          <button type="button" class="ghost" data-action="review-new" ${stats.fresh ? "" : "disabled"}>Nouvelles cartes</button>
+        </div>
+      </div>
+
+      <div class="srs-shell">
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-label">À revoir</div><div class="stat-value">${stats.due}</div><div class="stat-sub">prêtes maintenant</div></article>
+          <article class="stat-card"><div class="stat-label">Nouvelles</div><div class="stat-value">${stats.fresh}</div><div class="stat-sub">jamais étudiées</div></article>
+          <article class="stat-card"><div class="stat-label">Maîtrisées</div><div class="stat-value">${stats.mature}</div><div class="stat-sub">intervalle ≥ 21 jours</div></article>
+          <article class="stat-card"><div class="stat-label">Étudiées</div><div class="stat-value">${stats.studied}</div><div class="stat-sub">sur ${stats.total} cartes</div></article>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Parcourir le deck</h2><span id="deckCount">${stats.total} / ${stats.total} cartes</span></div>
+          <div class="deck-tools">
+            <input id="deckSearch" class="search-input" type="search" placeholder="Rechercher un mot, un sens…" value="${esc(vocab.search)}" autocomplete="off">
+            ${filters.map(([id, label]) => `<button type="button" class="chip ${vocab.filter === id ? "on" : ""}" data-action="deck-filter" data-filter="${id}">${label}</button>`).join("")}
+          </div>
+          <div class="deck-wrap">
+            <table class="deck-table">
+              <thead><tr><th>Mot / sens</th><th>Détail</th><th>État</th><th>Prochaine</th><th></th></tr></thead>
+              <tbody id="deckRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>`;
+    renderDeckTable();
+  }
+
+  function renderReview() {
+    if (!vocab.current) {
+      return `<div class="srs-shell">
+        <div class="srs-card">
+          <div class="srs-kind">Session terminée</div>
+          <div class="srs-front">Optime! ✨</div>
+          <div class="srs-extra">${vocab.sessionDone} carte${vocab.sessionDone > 1 ? "s" : ""} révisée${vocab.sessionDone > 1 ? "s" : ""}. Les prochaines révisions sont déjà programmées.</div>
+          <div class="srs-controls">
+            <button type="button" class="primary" data-action="review-due">Réviser encore</button>
+            <button type="button" class="ghost" data-action="review-new">Nouvelles cartes</button>
+            <button type="button" class="ghost" data-action="srs-back">Retour au deck</button>
+          </div>
+        </div>
+      </div>`;
+    }
+    const card = allCards().find((c) => c.id === vocab.current);
+    if (!card) {
+      vocab.queue.shift();
+      vocab.current = vocab.queue[0] || null;
+      return renderReview();
+    }
+    const labels = predictLabels(card.id);
+    const kind = KIND_LABELS[card.kind] || "Carte";
+    const front = esc(card.front);
+    const back = esc(card.back);
+    const extra = esc(card.extra || "");
+    const speakHtml = card.speak
+      ? `<button type="button" class="speak-btn" data-action="speak" data-text="${esc(card.speak)}" title="Écouter (R)" aria-label="Écouter">🔊</button>`
+      : "";
+    const ratingRow = `<div class="rating-row">
+      <button type="button" class="rating again" data-action="rate" data-rating="again"><b>✗ À revoir</b><small>1 · ${labels.again}</small></button>
+      <button type="button" class="rating hard" data-action="rate" data-rating="hard"><b>≈ Difficile</b><small>2 · ${labels.hard}</small></button>
+      <button type="button" class="rating good" data-action="rate" data-rating="good"><b>✓ Bien</b><small>3 · ${labels.good}</small></button>
+      <button type="button" class="rating easy" data-action="rate" data-rating="easy"><b>★ Facile</b><small>4 · ${labels.easy}</small></button>
+    </div>
+    <div class="srs-hint">Espace pour retourner · 1–4 pour noter · R pour écouter</div>`;
+
+    return `<div class="srs-shell">
+      <div class="srs-top">
+        <button type="button" class="ghost" data-action="srs-back">← Retour au deck</button>
+        <span>Session : <b>${vocab.sessionDone + 1}</b> · Reste : <b>${Math.max(0, vocab.queue.length - 1)}</b></span>
+      </div>
+      <div class="srs-card">
+        <span class="srs-kind">${kind}</span>
+        <div class="srs-front">${front}</div>
+        ${speakHtml}
+        ${vocab.flipped
+          ? `<div class="srs-back"><div class="srs-answer">${back}</div>${extra ? `<div class="srs-extra">${extra}</div>` : ""}</div>`
+          : `<div class="srs-hint">Réfléchis, puis retourne la carte.</div>`}
+      </div>
+      ${vocab.flipped
+        ? ratingRow
+        : `<div class="srs-controls"><button type="button" class="primary" data-action="flip">Afficher la réponse</button></div>`}
+    </div>`;
+  }
+
+  function startReview(kind) {
+    let ids = [];
+    if (kind === "due") ids = getDueCards().map((c) => c.id);
+    else if (kind === "new") ids = getNewCards(10).map((c) => c.id);
+    if (!ids.length) {
+      toast(kind === "due" ? "Aucune carte due — tout est à jour ✨" : "Toutes les cartes sont déjà dans ton deck.", "ok");
+      return;
+    }
+    vocab.queue = sh(ids.slice());
+    vocab.sessionDone = 0;
+    vocab.mode = "review";
+    vocab.flipped = false;
+    vocab.current = vocab.queue[0] || null;
+    if (currentView !== "vocabulaire") showView("vocabulaire");
+    else renderVocab();
+    window.scrollTo(0, 0);
+  }
+
+  function handleRate(rating) {
+    if (!vocab.current || !vocab.flipped) return;
+    const cardId = vocab.current;
+    rateSrsCard(cardId, rating);
+    vocab.sessionDone += 1;
+    vocab.queue.shift();
+    if (rating === "again" && vocab.queue.length) vocab.queue.push(cardId);
+    vocab.current = vocab.queue[0] || null;
+    vocab.flipped = false;
+    renderVocab();
+    updateShell();
+  }
+
+  /* ---------- Lectiones ---------- */
+  function tokenizeLine(text, vocabList, readingId) {
+    const formMap = new Map();
+    vocabList.forEach((v, idx) => (v.forms || []).forEach((f) => formMap.set(f.toLowerCase(), idx)));
+    const keys = [...formMap.keys()].sort((a, b) => b.length - a.length);
+    if (!keys.length) return esc(text);
+    const re = new RegExp(`\\b(${keys.map(escapeRegExp).join("|")})\\b`, "gi");
+    let out = esc(text).replace(re, (m) => `\u0000${formMap.get(m.toLowerCase())}\u0001${m}\u0002`);
+    out = out.replace(/\u0000(\d+)\u0001([\s\S]*?)\u0002/g, (_, idx, m) => `<button type="button" class="gloss" data-action="gloss" data-reading="${esc(readingId)}" data-vocab="${idx}">${m}</button>`);
+    return out;
+  }
+
+  function renderLectiones() {
+    const mount = $("#view-lect");
+    if (!mount) return;
+    const r = READINGS.find((x) => x.id === lectState.current);
+    if (!r) {
+      const cards = READINGS.map((rd) => {
+        const done = !!State.lectDone[rd.id];
+        const ans = State.lectAnswers[rd.id] || {};
+        const good = rd.questions.filter((q, i) => ans[i] === q.a).length;
+        return `<button type="button" class="reading-card" data-action="open-reading" data-id="${esc(rd.id)}">
+          <div class="reading-card-top"><span class="reading-level">${esc(rd.level)}</span>${done ? `<span class="status mature">Lue ✓</span>` : `<span class="status new">À lire</span>`}</div>
+          <h3>${esc(rd.title)}</h3>
+          <p>${esc(rd.summary)}</p>
+          <small>${rd.lines.length} lignes · ${rd.questions.length} questions${done ? ` · ${good}/${rd.questions.length} ✓` : ""}</small>
+        </button>`;
+      }).join("");
+      mount.innerHTML = `
+        <div class="page-head">
+          <div>
+            <h1 id="lectTitle">Lectiones</h1>
+            <p>Quatre petits textes latins pour lire en contexte. Clique sur un mot souligné pour voir son sens et l'ajouter à ton deck SRS.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="ghost" data-action="review-new">Réviser du vocabulaire</button>
+          </div>
+        </div>
+        <div class="reading-grid">${cards}</div>`;
+      return;
+    }
+
+    const done = !!State.lectDone[r.id];
+    const showFr = !!State.prefs.translation;
+    const answers = State.lectAnswers[r.id] || {};
+    const lines = r.lines.map((ln) => `<div class="reading-line">
+      <div class="la">${tokenizeLine(ln.la, r.vocab, r.id)}</div>
+      <div class="fr">${esc(ln.fr)}</div>
+    </div>`).join("");
+    const questions = r.questions.map((q, qi) => {
+      const picked = answers[qi];
+      const answered = picked !== undefined;
+      const opts = q.opts.map((opt, oi) => {
+        let cls = "";
+        if (answered) {
+          if (oi === q.a) cls = "ok";
+          else if (oi === picked) cls = "ko";
+        }
+        return `<button type="button" class="${cls}" data-action="answer" data-reading="${esc(r.id)}" data-qi="${qi}" data-oi="${oi}" ${answered ? "disabled" : ""}>${esc(opt)}</button>`;
+      }).join("");
+      return `<div class="reading-q">
+        <div>${qi + 1}. ${esc(q.q)}</div>
+        <div class="reading-q-opts">${opts}</div>
+        ${answered ? `<div class="reading-q-fb">${picked === q.a ? "✓ Exact !" : `✗ Réponse : ${esc(q.opts[q.a])}.`} ${esc(q.e || "")}</div>` : ""}
+      </div>`;
+    }).join("");
+
+    mount.innerHTML = `
+      <div class="reading-detail">
+        <div class="srs-top">
+          <button type="button" class="ghost" data-action="close-reading">← Toutes les leçons</button>
+          <span>${esc(r.level)} · ${r.lines.length} lignes · ${r.questions.length} questions</span>
+        </div>
+        <article class="reading-paper ${showFr ? "show-translation" : ""}">
+          <h2 id="lectTitle">${esc(r.title)}</h2>
+          <div class="reading-meta">${esc(r.summary)}</div>
+          <div class="reading-lines">${lines}</div>
+          <div class="reading-actions">
+            <button type="button" class="primary" data-action="read-all" data-id="${esc(r.id)}">🔊 Écouter le texte</button>
+            <button type="button" class="ghost" data-action="toggle-translation">${showFr ? "Masquer la traduction" : "Afficher la traduction"}</button>
+            <button type="button" class="${done ? "ghost" : "primary"}" data-action="mark-read" data-id="${esc(r.id)}" ${done ? "disabled" : ""}>${done ? "Leçon lue ✓" : "Marquer comme lue · +15 XP"}</button>
+          </div>
+          <div class="reading-quiz">
+            <h3 style="margin:0">Compréhension</h3>
+            ${questions}
+          </div>
+        </article>
+      </div>`;
+    closeWordPop();
+  }
+
+  function showWordPop(el) {
+    const r = READINGS.find((x) => x.id === el.dataset.reading);
+    if (!r) return;
+    const v = r.vocab[Number(el.dataset.vocab)];
+    if (!v) return;
+    const pop = $("#wordPop");
+    if (!pop) return;
+    pop.innerHTML = `
+      <div class="wp-lemma">${esc(v.lemma)}</div>
+      <div class="wp-meaning">${esc(v.meaning)}</div>
+      <div class="wp-extra">${esc(v.extra || "")}</div>
+      <div class="wp-actions">
+        <button type="button" class="primary" data-action="mine" data-reading="${esc(r.id)}" data-vocab="${el.dataset.vocab}">+ Ajouter au deck</button>
+        <button type="button" class="ghost" data-action="speak" data-text="${esc(v.forms[0] || v.lemma)}">🔊 Écouter</button>
+      </div>`;
+    pop.classList.add("show");
+    const rect = el.getBoundingClientRect();
+    const width = Math.min(330, window.innerWidth - 24);
+    const left = Math.min(window.innerWidth - width - 12, Math.max(12, rect.left + rect.width / 2 - width / 2));
+    const height = pop.offsetHeight || 150;
+    let top = rect.bottom + 8;
+    if (top + height > window.innerHeight - 12) top = Math.max(12, rect.top - height - 8);
+    pop.style.left = `${left}px`;
+    pop.style.top = `${top}px`;
+    setTimeout(() => {
+      const off = (ev) => {
+        if (!pop.contains(ev.target)) {
+          closeWordPop();
+          document.removeEventListener("pointerdown", off, true);
+        }
+      };
+      document.addEventListener("pointerdown", off, true);
+    }, 0);
+  }
+
+  function closeWordPop() {
+    const pop = $("#wordPop");
+    if (pop) pop.classList.remove("show");
+  }
+
+  function mineVocab(readingId, vocabIndex) {
+    const r = READINGS.find((x) => x.id === readingId);
+    if (!r) return;
+    const v = r.vocab[Number(vocabIndex)];
+    if (!v) return;
+    const id = `mined:${slugify(v.lemma)}`;
+    if (allCards().some((c) => c.id === id)) { toast("Ce mot est déjà dans ton deck.", ""); return; }
+    State.customCards.push({
+      id,
+      front: v.lemma,
+      back: v.meaning,
+      extra: `${v.extra || "Lectiones"} · ${r.title}`,
+      kind: "lecture",
+      speak: v.forms[0] || v.lemma
+    });
+    saveState();
+    updateShell();
+    toast(`« ${v.lemma} » ajouté à ton deck ✓`, "ok");
+  }
+
+  function answerQuestion(readingId, qi, oi) {
+    const r = READINGS.find((x) => x.id === readingId);
+    if (!r) return;
+    const q = r.questions[qi];
+    if (!q) return;
+    State.lectAnswers[readingId] = State.lectAnswers[readingId] || {};
+    if (State.lectAnswers[readingId][qi] !== undefined) return;
+    State.lectAnswers[readingId][qi] = oi;
+    if (oi === q.a) {
+      recordStudyActivity(5);
+    } else {
+      recordMiss(`lect:${readingId}:${qi}`, q.q, q.opts[q.a], "lecture");
+      recordStudyActivity(1);
+    }
+    saveState();
+    renderLectiones();
+  }
+
+  function markReadingDone(id) {
+    if (State.lectDone[id]) return;
+    State.lectDone[id] = true;
+    saveState();
+    recordStudyActivity(15);
+    renderLectiones();
+    updateShell();
+    toast("Leçon terminée · +15 XP", "ok");
+  }
+
+  /* ---------- Dialogues, sauvegarde, raccourcis ---------- */
+  function openSheet(title, bodyHtml, actionsHtml = "") {
+    if (!sheetEl) return;
+    sheetEl.innerHTML = `<div class="sheet-head"><h2 id="sheetTitle">${esc(title)}</h2><button type="button" class="sheet-close" data-action="close-sheet" aria-label="Fermer">×</button></div>
+      <div class="sheet-body">${bodyHtml}</div>
+      ${actionsHtml ? `<div class="sheet-actions">${actionsHtml}</div>` : ""}`;
+    if (typeof sheetEl.showModal === "function") {
+      if (!sheetEl.open) sheetEl.showModal();
+    } else {
+      sheetEl.setAttribute("open", "");
+    }
+  }
+
+  function closeSheet() {
+    if (!sheetEl) return;
+    if (typeof sheetEl.close === "function") sheetEl.close();
+    else sheetEl.removeAttribute("open");
+  }
+
+  function openHelp() {
+    openSheet("Raccourcis clavier", `
+      <div class="key-row"><span>Choisir une réponse (QCM) ou noter une carte</span><div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></div></div>
+      <div class="key-row"><span>Valider / question suivante</span><kbd>Entrée</kbd></div>
+      <div class="key-row"><span>Retourner une carte SRS</span><kbd>Espace</kbd></div>
+      <div class="key-row"><span>Écouter le mot ou le texte</span><kbd>R</kbd></div>
+      <div class="key-row"><span>Fermer une fenêtre</span><kbd>Échap</kbd></div>
+      <div class="key-row"><span>Ouvrir cette aide</span><kbd>?</kbd></div>
+      <p style="margin:4px 0 0">Astuce : le mode spoiler masque les terminaisons des tableaux. Clique sur une terminaison masquée pour la révéler.</p>
+    `);
+  }
+
+  function exportState() {
+    const payload = { app: "linguavault-latin", version: 1, exportedAt: new Date().toISOString(), state: State };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `linguavault-latin-${dayKey()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("Sauvegarde exportée ✓", "ok");
+  }
+
+  function requestImport() {
+    const input = $("#importFile");
+    if (!input) return;
+    input.value = "";
+    input.click();
+  }
+
+  function openResetSheet() {
+    openSheet("Réinitialiser la progression ?",
+      `<p>Tout sera effacé sur cet appareil : XP, série, cartes SRS, points faibles et leçons lues. Cette action est irréversible.</p>`,
+      `<button type="button" class="danger" data-action="confirm-reset">Oui, tout effacer</button>
+       <button type="button" class="ghost" data-action="close-sheet">Annuler</button>`);
+  }
+
+  function importBackup(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        const incoming = parsed && parsed.state ? parsed.state : parsed;
+        if (!incoming || typeof incoming !== "object") throw new Error("invalid");
+        State = normalizeState(incoming);
+        const savedTheme = localStorage.getItem("lv_latin_theme");
+        if (savedTheme && THEMES.includes(savedTheme)) State.theme = savedTheme;
+        saveState();
+        applyTheme();
+        qCat = State.qcmPrefs.cat || "all";
+        qLen = Number.isFinite(Number(State.qcmPrefs.len)) ? Number(State.qcmPrefs.len) : 10;
+        if (typeof renderQcmChips === "function") renderQcmChips();
+        document.querySelectorAll("#len-chips .chip").forEach((b) => b.classList.toggle("on", Number(b.dataset.len) === qLen));
+        updateShell();
+        showView(currentView);
+        toast("Sauvegarde importée ✓", "ok");
+      } catch (_) {
+        toast("Fichier de sauvegarde invalide.", "ko");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ---------- Actions ---------- */
+  function handleAction(action, el) {
+    switch (action) {
+      case "quick-qcm": {
+        qCat = "all";
+        qLen = 10;
+        State.qcmPrefs.cat = "all";
+        State.qcmPrefs.len = 10;
+        saveState();
+        renderQcmChips();
+        document.querySelectorAll("#len-chips .chip").forEach((b) => b.classList.toggle("on", Number(b.dataset.len) === 10));
+        showView("exercices");
+        startQcm();
+        break;
+      }
+      case "goto-drill": {
+        showView("exercices");
+        const slot = el.dataset.target ? document.getElementById(`slot-${el.dataset.target}`) : null;
+        if (slot) setTimeout(() => slot.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+        break;
+      }
+      case "review-due": startReview("due"); break;
+      case "review-new": startReview("new"); break;
+      case "srs-back":
+        vocab.mode = "overview";
+        vocab.current = null;
+        vocab.queue = [];
+        vocab.flipped = false;
+        renderVocab();
+        break;
+      case "flip":
+        vocab.flipped = !vocab.flipped;
+        renderVocab();
+        break;
+      case "rate": handleRate(el.dataset.rating); break;
+      case "speak": Speech.speak(el.dataset.text || ""); break;
+      case "deck-filter":
+        vocab.filter = el.dataset.filter || "all";
+        renderVocab();
+        break;
+      case "delete-card": {
+        const id = el.dataset.id;
+        const card = State.customCards.find((c) => c.id === id);
+        State.customCards = State.customCards.filter((c) => c.id !== id);
+        delete State.srs[id];
+        saveState();
+        updateShell();
+        renderVocab();
+        toast(card ? `« ${card.front} » retiré du deck.` : "Carte retirée du deck.");
+        break;
+      }
+      case "clear-misses":
+        clearMisses();
+        renderDashboard();
+        toast("Points faibles effacés.");
+        break;
+      case "open-reading":
+        lectState.current = el.dataset.id;
+        if (currentView !== "lectiones") showView("lectiones");
+        else renderLectiones();
+        window.scrollTo(0, 0);
+        break;
+      case "close-reading":
+        lectState.current = null;
+        closeWordPop();
+        renderLectiones();
+        break;
+      case "toggle-translation":
+        State.prefs.translation = !State.prefs.translation;
+        saveState();
+        renderLectiones();
+        break;
+      case "read-all": {
+        const r = READINGS.find((x) => x.id === el.dataset.id);
+        if (r) Speech.speak(r.lines.map((l) => l.la).join(" "), 0.82);
+        break;
+      }
+      case "mark-read": markReadingDone(el.dataset.id); break;
+      case "answer": answerQuestion(el.dataset.reading, Number(el.dataset.qi), Number(el.dataset.oi)); break;
+      case "gloss": showWordPop(el); break;
+      case "mine":
+        mineVocab(el.dataset.reading, el.dataset.vocab);
+        closeWordPop();
+        break;
+      case "spoiler": setSpoiler(!spoilerActive); break;
+      case "export": exportState(); break;
+      case "import": requestImport(); break;
+      case "reset": openResetSheet(); break;
+      case "confirm-reset":
+        State = defaultState();
+        State.theme = localStorage.getItem("lv_latin_theme") || "dark";
+        saveState();
+        location.reload();
+        break;
+      case "close-sheet": closeSheet(); break;
+      default: break;
+    }
+  }
+
+  /* ---------- Mode spoiler ---------- */
+  function setSpoiler(active) {
+    spoilerActive = active;
+    document.body.classList.toggle("spoiler-on", spoilerActive);
+    document.querySelectorAll(".end.revealed").forEach((node) => node.classList.remove("revealed"));
+    const topBtn = $("#spoiler-toggle");
+    if (topBtn) {
+      topBtn.classList.toggle("on", spoilerActive);
+      topBtn.textContent = spoilerActive ? "👁️" : "🙈";
+      const label = spoilerActive ? "Afficher les terminaisons" : "Masquer les terminaisons";
+      topBtn.title = label;
+      topBtn.setAttribute("aria-label", label);
+      topBtn.setAttribute("aria-pressed", String(spoilerActive));
+    }
+    document.querySelectorAll('[data-action="spoiler"]').forEach((btn) => {
+      btn.classList.toggle("on", spoilerActive);
+      btn.textContent = spoilerActive ? "👁️ Spoiler actif" : "🙈 Mode spoiler";
+    });
+  }
+
+  /* ---------- Raccourcis clavier ---------- */
+  function handleKeys(event) {
+    if (event.defaultPrevented) return;
+    if (event.key === "Escape") {
+      closeWordPop();
+      if (sheetEl && sheetEl.open) closeSheet();
+      return;
+    }
+    const target = event.target;
+    const tag = target && target.tagName ? target.tagName : "";
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (target && target.isContentEditable);
+    if (typing || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key === "?") { event.preventDefault(); openHelp(); return; }
+
+    if (currentView === "exercices") {
+      const play = $("#play");
+      if (play && !play.classList.contains("hide")) {
+        const next = $("#qcm-next");
+        if (next && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault(); next.click(); return;
+        }
+        if (event.key >= "1" && event.key <= "4") {
+          const opts = [...play.querySelectorAll("#qcm-opts .opt:not(:disabled)")];
+          const idx = Number(event.key) - 1;
+          if (opts[idx]) { event.preventDefault(); opts[idx].click(); return; }
+        }
+      }
+      return;
+    }
+
+    if (currentView === "vocabulaire" && vocab.current) {
+      const onButton = target && target.closest && target.closest("button");
+      if (!onButton && (event.key === " " || event.key === "Enter")) {
+        if (!vocab.flipped) {
+          event.preventDefault();
+          vocab.flipped = true;
+          renderVocab();
+        }
+        return;
+      }
+      if (event.key.toLowerCase() === "r") {
+        event.preventDefault();
+        const card = allCards().find((c) => c.id === vocab.current);
+        if (card) Speech.speak(card.speak || card.front);
+        return;
+      }
+      if (vocab.flipped && ["1", "2", "3", "4"].includes(event.key)) {
+        event.preventDefault();
+        handleRate(["again", "hard", "good", "easy"][Number(event.key) - 1]);
+      }
+    }
+  }
+
+  /* ---------- Branchements de la coquille ---------- */
+  function setupShell() {
+    const themeBtn = $("#themeBtn");
+    if (themeBtn) themeBtn.addEventListener("click", cycleTheme);
+    const shortcutsBtn = $("#shortcutsBtn");
+    if (shortcutsBtn) shortcutsBtn.addEventListener("click", openHelp);
+    const spoilerTop = $("#spoiler-toggle");
+    if (spoilerTop) spoilerTop.addEventListener("click", () => setSpoiler(!spoilerActive));
+
+    document.addEventListener("click", (event) => {
+      const viewBtn = event.target.closest && event.target.closest("[data-view]");
+      if (viewBtn) { showView(viewBtn.dataset.view); return; }
+      const actionEl = event.target.closest && event.target.closest("[data-action]");
+      if (actionEl) handleAction(actionEl.dataset.action, actionEl);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (spoilerActive && event.target && event.target.classList && event.target.classList.contains("end")) {
+        event.target.classList.toggle("revealed");
+      }
+    });
+
+    document.addEventListener("input", (event) => {
+      if (event.target && event.target.id === "deckSearch") {
+        vocab.search = event.target.value;
+        renderDeckTable();
+      }
+    });
+
+    document.addEventListener("keydown", handleKeys);
+
+    if (sheetEl) {
+      sheetEl.addEventListener("click", (event) => {
+        if (event.target === sheetEl) closeSheet();
+      });
+    }
+
+    const fileInput = $("#importFile");
+    if (fileInput) {
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files && fileInput.files[0];
+        importBackup(file);
+        fileInput.value = "";
+      });
+    }
+
+    window.addEventListener("hashchange", () => {
+      const name = location.hash.replace(/^#/, "");
+      if (VIEWS[name] && name !== currentView) showView(name, { fromHash: true });
+    });
+    window.addEventListener("resize", closeWordPop);
+    setSpoiler(false);
+  }
+
+  function boot() {
+    const hadSave = !!localStorage.getItem(STORAGE_KEY);
+    State = loadState();
+    const savedTheme = localStorage.getItem("lv_latin_theme");
+    if (savedTheme && THEMES.includes(savedTheme)) State.theme = savedTheme;
+    else if (!hadSave && window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) State.theme = "light";
+    applyTheme();
+    Speech.init();
+    qCat = State.qcmPrefs.cat || "all";
+    qLen = Number.isFinite(Number(State.qcmPrefs.len)) ? Number(State.qcmPrefs.len) : 10;
+    mountAllSections();
+    setupShell();
+    updateShell();
+    updateEmptyNotes();
+    const hash = location.hash.replace(/^#/, "");
+    const initial = VIEWS[hash] ? hash : "dashboard";
+    showView(initial, { fromHash: true });
+    document.querySelectorAll("#len-chips .chip").forEach((b) => b.classList.toggle("on", Number(b.dataset.len) === qLen));
+  }
 
   /* ========================================================================
      1. BANQUE DE 100 QUESTIONS QCM
@@ -642,6 +2912,8 @@
     chipsEl.querySelectorAll(".chip").forEach(btn => {
       btn.addEventListener("click", () => {
         qCat = btn.dataset.cat;
+        State.qcmPrefs.cat = qCat;
+        saveState();
         renderQcmChips();
       });
     });
@@ -649,6 +2921,8 @@
 
   function setQcmLen(len, btn) {
     qLen = len;
+    State.qcmPrefs.len = len;
+    saveState();
     const parent = $("#len-chips");
     if (parent) {
       parent.querySelectorAll(".chip").forEach(b => b.classList.remove("on"));
@@ -666,6 +2940,9 @@
     qIdx = 0;
     qScore = 0;
     qBad = [];
+    State.qcm.sessions++;
+    saveState();
+    updateShell();
     const menu = $("#menu");
     const play = $("#play");
     if (menu) menu.classList.add("hide");
@@ -728,12 +3005,19 @@
     });
 
     const isOk = btn.dataset.ok === "1";
+    State.qcm.seen++;
     if (isOk) {
       qScore++;
+      State.qcm.correct++;
+      recordStudyActivity(6);
     } else {
       btn.classList.add("ko");
       qBad.push(q);
+      recordMiss(`qcm:${slugify(q.q).slice(0, 56)}`, q.q, `Réponse : ${q.a[0]}`, "qcm");
+      recordStudyActivity(1);
     }
+    saveState();
+    updateShell();
 
     const fb = $("#fb");
     fb.innerHTML = `${isOk ? "✅ <b>Exact !</b> " : `❌ <b>Réponse : ${q.a[0]}.</b> `}${q.e}
@@ -884,10 +3168,12 @@
         decDrill.answered = true;
         inp.readOnly = true;
 
-        if (val === norm(c.fullForm)) {
+        const decOk = val === norm(c.fullForm);
+        awardDrill("dec", decOk, `dec:${c.noun.lemme}:${c.cIdx}`, `${c.noun.lemme} · ${c.caseLabel}`, c.fullForm);
+        if (decOk) {
           decDrill.streak++;
           inp.classList.add("ok");
-          $("#dec-fb").innerHTML = `✅ <b>Optime !</b> Forme : <b>${c.stemDisplay}</b><b style="color:var(--ac)">${c.ending}</b><br><small>${c.noun.tip}</small><br><button type="button" class="go" style="margin-top:10px" id="dec-next">Mot suivant →</button>`;
+          $("#dec-fb").innerHTML = `✅ <b>Optime !</b> Forme : <b>${c.stemDisplay}</b><b style="color:var(--ac)">${c.ending}</b> · <span style="color:var(--ok)">+5 XP</span><br><small>${c.noun.tip}</small><br><button type="button" class="go" style="margin-top:10px" id="dec-next">Mot suivant →</button>`;
         } else {
           decDrill.streak = 0;
           inp.classList.add("ko");
@@ -935,7 +3221,9 @@
             b.disabled = true;
             if (b.dataset.ok === "1") b.classList.add("ok");
           });
-          if (btn.dataset.ok === "1") {
+          const decParseOk = btn.dataset.ok === "1";
+          awardDrill("dec", decParseOk, `dec:${c.noun.lemme}:${c.cIdx}`, `${c.noun.lemme} · ${c.caseLabel}`, c.fullForm);
+          if (decParseOk) {
             decDrill.streak++;
             $("#dec-fb").innerHTML = `✅ <b>Exact !</b> <small>${c.noun.tip}</small><br><button type="button" class="go" style="margin-top:10px" id="dec-next">Mot suivant →</button>`;
           } else {
@@ -1473,7 +3761,9 @@
         verbDrill.answered = true;
         inp.readOnly = true;
 
-        if (val === norm(c.fullForm)) {
+        const verbOk = val === norm(c.fullForm);
+        awardDrill("verb", verbOk, `verb:${c.v.id}:${c.t.id}:${c.pIdx}`, `${c.v.n} · ${c.t.label}`, `${PRON_SHORT[c.pIdx]} → ${c.fullForm}`);
+        if (verbOk) {
           verbDrill.streak++;
           inp.classList.add("ok");
           $("#verb-fb").innerHTML = `✅ <b>Optime !</b> Décomposition : <b>${c.stem}</b><b style="color:var(--ac)">${c.ending}</b><br><button type="button" class="go" style="margin-top:10px" id="verb-next">Forme suivante →</button>`;
@@ -1516,7 +3806,9 @@
             b.disabled = true;
             if (b.dataset.ok === "1") b.classList.add("ok");
           });
-          if (btn.dataset.ok === "1") {
+          const verbParseOk = btn.dataset.ok === "1";
+          awardDrill("verb", verbParseOk, `verb:${c.v.id}:${c.t.id}:${c.pIdx}`, `${c.v.n} · ${c.t.label}`, `${PRON_SHORT[c.pIdx]} → ${c.fullForm}`);
+          if (verbParseOk) {
             verbDrill.streak++;
             $("#verb-fb").innerHTML = `✅ <b>Bravo !</b> (${c.v.f})<br><button type="button" class="go" style="margin-top:10px" id="verb-next">Forme suivante →</button>`;
           } else {
@@ -1904,47 +4196,7 @@
     });
   }
 
-  /* ========================================================================
-     6. NAVIGATION PAR ONGLETS & MODE SPOILER
-     ======================================================================== */
-  function setupHeaderControls() {
-    const navButtons = document.querySelectorAll("#main-nav button[data-tab]");
-    navButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const targetTab = btn.dataset.tab;
-        navButtons.forEach(b => b.classList.toggle("on", b === btn));
-        ["q", "d", "c"].forEach(id => {
-          const pane = $(`#tab-${id}`);
-          if (pane) pane.classList.toggle("hide", id !== targetTab);
-        });
-      });
-    });
-
-    let spoilerActive = false;
-    const spoilerBtn = $("#spoiler-toggle");
-    if (spoilerBtn) {
-      spoilerBtn.addEventListener("click", () => {
-        spoilerActive = !spoilerActive;
-        document.body.classList.toggle("spoiler-on", spoilerActive);
-        document.querySelectorAll(".end.revealed").forEach(el => el.classList.remove("revealed"));
-        spoilerBtn.classList.toggle("on", spoilerActive);
-        spoilerBtn.textContent = spoilerActive ? "👁️ Terminaisons masquées" : "🙈 Masquer terminaisons";
-      });
-    }
-
-    document.addEventListener("click", e => {
-      if (spoilerActive && e.target && e.target.classList && e.target.classList.contains("end")) {
-        e.target.classList.toggle("revealed");
-      }
-    });
-  }
-
-  function boot() {
-    mountAllSections();
-    setupHeaderControls();
-    updateEmptyNotes();
-  }
-
+  /* Point d'entrée : voir boot() dans la section 0 bis. */
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
   } else {

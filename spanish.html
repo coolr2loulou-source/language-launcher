@@ -1,0 +1,3910 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#120e0d">
+  <meta name="description" content="LinguaVault · Español — tableau de bord, vocabulaire SM-2, QCM, grammaire, conjugaison et lectures guidées, hors ligne.">
+  <title>Tableau de bord · LinguaVault Español</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #12100e;
+      --bg-2: #171310;
+      --card: #1e1a16;
+      --card-2: #262019;
+      --card-3: #2f271f;
+      --tx: #f4ecdf;
+      --mu: #a99a88;
+      --mu-2: #7c7165;
+      --ac: #e98a63;
+      --ac-2: #c9683f;
+      --ac-ink: #200d06;
+      --ac-dim: rgba(233, 138, 99, 0.14);
+      --ac-line: rgba(233, 138, 99, 0.38);
+      --bd: #352c24;
+      --bd-2: #453a31;
+      --ok: #5aa877;
+      --ok-dim: rgba(90, 168, 119, 0.16);
+      --ko: #d06452;
+      --ko-dim: rgba(208, 100, 82, 0.16);
+      --info: #82b3da;
+      --rose: #d98aa4;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.38);
+      --radius: 16px;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f0e4;
+      --bg-2: #efe7d8;
+      --card: #fffdf8;
+      --card-2: #f7f0e2;
+      --card-3: #efe5d2;
+      --tx: #2c251c;
+      --mu: #776a5b;
+      --mu-2: #9b8d7b;
+      --ac: #b3522c;
+      --ac-2: #c9683f;
+      --ac-ink: #fffaf0;
+      --ac-dim: rgba(179, 82, 44, 0.11);
+      --ac-line: rgba(179, 82, 44, 0.32);
+      --bd: #dfd3bf;
+      --bd-2: #cdbfa8;
+      --ok: #2f7d4f;
+      --ok-dim: rgba(47, 125, 79, 0.12);
+      --ko: #b23a2c;
+      --ko-dim: rgba(178, 58, 44, 0.12);
+      --info: #2f6d9a;
+      --rose: #a34f6d;
+      --shadow: 0 18px 44px rgba(92, 70, 40, 0.14);
+    }
+
+    html[data-theme="rose"] {
+      color-scheme: dark;
+      --bg: #170f15;
+      --bg-2: #1e131b;
+      --card: #251823;
+      --card-2: #2d1d2a;
+      --card-3: #372433;
+      --tx: #f7e9f1;
+      --mu: #b396aa;
+      --mu-2: #8a6f82;
+      --ac: #e7a3bc;
+      --ac-2: #cf7f9e;
+      --ac-ink: #241019;
+      --ac-dim: rgba(231, 163, 188, 0.14);
+      --ac-line: rgba(231, 163, 188, 0.38);
+      --bd: #3d2a38;
+      --bd-2: #4c3546;
+      --ok: #67b98c;
+      --ok-dim: rgba(103, 185, 140, 0.16);
+      --ko: #e07a68;
+      --ko-dim: rgba(224, 122, 104, 0.16);
+      --info: #9dbde3;
+      --rose: #f0b3c6;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 16px/1.5 var(--sans);
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    body {
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(215, 178, 95, 0.07), transparent 60%),
+        radial-gradient(800px 460px at 100% 0%, rgba(217, 138, 164, 0.05), transparent 60%),
+        var(--bg);
+      min-height: 100dvh;
+    }
+    a { color: var(--ac); }
+    button, input, select, textarea { font: inherit; }
+    :focus-visible {
+      outline: 2px solid var(--ac);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+    ::selection { background: var(--ac-dim); color: var(--tx); }
+
+    /* ---------- App shell ---------- */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 242px minmax(0, 1fr);
+      grid-template-rows: 62px 1fr;
+      min-height: 100dvh;
+    }
+
+    .topbar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--bd);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      color: var(--tx);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 10px;
+      border: 1px solid var(--ac-line);
+      background: linear-gradient(150deg, var(--ac-dim), transparent 70%);
+      color: var(--ac);
+      font: 700 1.12rem/1 var(--serif);
+      box-shadow: inset 0 0 18px rgba(215, 178, 95, 0.08);
+    }
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+    .brand-name {
+      font-size: 0.98rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      line-height: 1.18;
+      white-space: nowrap;
+    }
+    .brand-name em { font-style: normal; color: var(--ac); }
+    .brand-sub {
+      margin-top: 1px;
+      color: var(--mu-2);
+      font-size: 0.6rem;
+      font-weight: 650;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .topbar-pills { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid var(--bd);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--mu);
+      font-size: 0.7rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .pill.accent { color: var(--ac); border-color: var(--ac-line); background: var(--ac-dim); }
+    .pill b { color: var(--tx); font-weight: 750; }
+
+    .top-actions { display: flex; align-items: center; gap: 7px; }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--bd);
+      border-radius: 9px;
+      background: var(--card);
+      color: var(--mu);
+      font-size: 0.95rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .icon-btn:hover { color: var(--tx); border-color: var(--ac-line); background: var(--card-2); }
+    .icon-btn.on { color: var(--ac); border-color: var(--ac-line); background: var(--ac-dim); }
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border: 1px solid var(--ac-line);
+      border-radius: 9px;
+      background: var(--ac-dim);
+      color: var(--ac);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .hub-link:hover { background: var(--ac); color: var(--ac-ink); }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar {
+      position: sticky;
+      top: 62px;
+      height: calc(100dvh - 62px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 18px 14px;
+      border-right: 1px solid var(--bd);
+      background: color-mix(in srgb, var(--bg-2) 72%, transparent);
+      overflow-y: auto;
+      z-index: 30;
+    }
+    .side-label {
+      padding: 0 8px;
+      color: var(--mu-2);
+      font-size: 0.6rem;
+      font-weight: 750;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .side-nav { display: flex; flex-direction: column; gap: 3px; }
+    .side-nav button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--mu);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .side-nav button:hover { background: var(--card); color: var(--tx); }
+    .side-nav button.on {
+      background: var(--ac-dim);
+      border-color: var(--ac-line);
+      color: var(--ac);
+      font-weight: 700;
+    }
+    .nav-ico { width: 19px; text-align: center; flex: 0 0 auto; opacity: 0.92; }
+    .nav-label { flex: 1; min-width: 0; }
+    .nav-badge {
+      min-width: 22px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--card-3);
+      color: var(--mu);
+      font-size: 0.62rem;
+      font-weight: 750;
+      text-align: center;
+    }
+    .side-nav button.on .nav-badge { background: var(--ac); color: var(--ac-ink); }
+
+    .side-card {
+      padding: 12px;
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      background: var(--card);
+    }
+    .side-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--mu);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .side-card-top b { color: var(--ac); font-size: 0.86rem; letter-spacing: 0; }
+    .meter {
+      height: 6px;
+      margin: 9px 0 7px;
+      border-radius: 99px;
+      background: var(--card-3);
+      overflow: hidden;
+    }
+    .meter i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--ac-2), var(--ac));
+      transition: width 0.35s ease;
+    }
+    .side-card-sub { color: var(--mu-2); font-size: 0.66rem; }
+    .sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
+    .side-action {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--mu);
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .side-action:hover { color: var(--tx); background: var(--card); }
+    .side-action.danger:hover { color: var(--ko); background: var(--ko-dim); }
+    .side-privacy {
+      margin: 8px 8px 0;
+      color: var(--mu-2);
+      font-size: 0.62rem;
+      line-height: 1.45;
+    }
+
+    /* ---------- Main ---------- */
+    #main {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px clamp(16px, 3vw, 34px) 80px;
+      min-width: 0;
+    }
+    .view {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: viewIn 0.24s ease both;
+    }
+    .view.hide, .hide { display: none !important; }
+    .tab-pane { display: flex; flex-direction: column; gap: 14px; }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-bottom: 2px;
+    }
+    .page-head h1 {
+      margin: 0;
+      font: 700 clamp(1.45rem, 2.4vw, 1.9rem)/1.1 var(--serif);
+      letter-spacing: -0.028em;
+      color: var(--tx);
+    }
+    .page-head p {
+      margin: 7px 0 0;
+      color: var(--mu);
+      font-size: 0.84rem;
+      max-width: 62ch;
+    }
+    .page-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .primary, .ghost, .danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--ac);
+      background: var(--ac);
+      color: var(--ac-ink);
+      font-size: 0.78rem;
+      font-weight: 750;
+      cursor: pointer;
+      transition: filter 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .primary:hover { filter: brightness(1.06); }
+    .ghost {
+      border-color: var(--bd-2);
+      background: var(--card);
+      color: var(--tx);
+    }
+    .ghost:hover { border-color: var(--ac-line); background: var(--card-2); }
+    .danger { border-color: rgba(208, 100, 82, 0.4); background: var(--ko-dim); color: var(--ko); }
+    .danger:hover { background: var(--ko); color: #fff; }
+
+    /* ---------- Dashboard ---------- */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+    }
+    .stat-card {
+      position: relative;
+      padding: 14px 15px;
+      border: 1px solid var(--bd);
+      border-radius: 13px;
+      background: linear-gradient(155deg, var(--card-2), var(--card));
+      overflow: hidden;
+    }
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -60% auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--ac-dim);
+      filter: blur(18px);
+      pointer-events: none;
+    }
+    .stat-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--mu);
+      font-size: 0.64rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .stat-value {
+      margin-top: 7px;
+      color: var(--tx);
+      font: 700 1.5rem/1 var(--serif);
+      letter-spacing: -0.02em;
+    }
+    .stat-value small { color: var(--mu); font: 600 0.7rem var(--sans); }
+    .stat-sub { margin-top: 6px; color: var(--mu-2); font-size: 0.68rem; line-height: 1.35; }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.9fr);
+      gap: 14px;
+      align-items: start;
+    }
+    .panel {
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      background: var(--card);
+      overflow: hidden;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--bd);
+      background: color-mix(in srgb, var(--bg-2) 55%, transparent);
+    }
+    .panel-head h2 {
+      margin: 0;
+      font: 700 0.92rem/1.2 var(--sans);
+      letter-spacing: -0.01em;
+    }
+    .panel-head span { color: var(--mu-2); font-size: 0.66rem; }
+    .panel-body { padding: 14px 15px; }
+
+    .rec-list { display: flex; flex-direction: column; gap: 8px; }
+    .rec-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      background: var(--card-2);
+      color: var(--tx);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+    .rec-item:hover { border-color: var(--ac-line); background: var(--card-3); transform: translateX(2px); }
+    .rec-dot {
+      width: 9px;
+      height: 9px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--ac);
+      box-shadow: 0 0 0 4px var(--ac-dim);
+    }
+    .rec-copy { flex: 1; min-width: 0; }
+    .rec-copy b { display: block; font-size: 0.8rem; font-weight: 700; }
+    .rec-copy small { color: var(--mu); font-size: 0.68rem; }
+    .rec-arrow { color: var(--ac); font-size: 1rem; }
+
+    .chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 126px;
+      padding-top: 8px;
+    }
+    .chart-col {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .chart-bar {
+      width: 100%;
+      max-width: 26px;
+      min-height: 3px;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, var(--ac), var(--ac-2));
+      opacity: 0.9;
+      transition: height 0.35s ease;
+    }
+    .chart-col.is-today .chart-bar { box-shadow: 0 0 0 2px var(--ac-dim); }
+    .chart-day { color: var(--mu-2); font-size: 0.55rem; font-weight: 650; white-space: nowrap; }
+    .chart-legend {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 9px;
+      color: var(--mu-2);
+      font-size: 0.63rem;
+    }
+
+    .weak-list { display: flex; flex-direction: column; gap: 6px; }
+    .weak-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 9px;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: var(--card-2);
+    }
+    .weak-main { flex: 1; min-width: 0; }
+    .weak-main b { display: block; font-size: 0.74rem; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .weak-main small { color: var(--mu-2); font-size: 0.62rem; }
+    .weak-count {
+      flex: 0 0 auto;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: var(--ko-dim);
+      color: var(--ko);
+      font-size: 0.62rem;
+      font-weight: 750;
+    }
+    .empty-state {
+      padding: 22px 16px;
+      border: 1px dashed var(--bd);
+      border-radius: 12px;
+      color: var(--mu);
+      font-size: 0.78rem;
+      text-align: center;
+      background: color-mix(in srgb, var(--card) 55%, transparent);
+    }
+    .empty-state b { color: var(--tx); }
+
+    /* ---------- Existing cards & drills ---------- */
+    .empty-tab-note {
+      text-align: center;
+      padding: 28px 16px;
+      border: 1px dashed var(--bd);
+      border-radius: 12px;
+      color: var(--mu);
+      background: color-mix(in srgb, var(--card) 55%, transparent);
+    }
+    .tear-slot { width: 100%; transition: all 0.2s ease; }
+    .tear-slot.is-detached { display: none; }
+    .tear-card {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 13px;
+      overflow: hidden;
+      width: 100%;
+    }
+    .tear-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      background: var(--card-2);
+      border-bottom: 1px solid var(--bd);
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .tear-head:active { cursor: grabbing; }
+    .tear-title {
+      font: 700 0.98rem var(--serif);
+      color: var(--ac);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .drag-grip { color: var(--mu-2); font-size: 0.9rem; letter-spacing: -1px; flex-shrink: 0; }
+    .tear-head:hover .drag-grip { color: var(--ac); }
+    .tear-controls { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .mini-btn {
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      line-height: 1.2;
+      color: var(--mu);
+      border: 1px solid var(--bd);
+      background: var(--card);
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .mini-btn:hover { color: var(--tx); border-color: var(--ac-line); }
+    .tear-body { padding: 16px; }
+
+    .tear-card.floating {
+      position: fixed;
+      z-index: 120;
+      width: min(500px, 92vw);
+      max-width: 96vw;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      border: 1.5px solid var(--ac);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
+      resize: both;
+      overflow: auto;
+    }
+    .tear-card.floating .tear-head { background: var(--card-3); position: sticky; top: 0; z-index: 3; }
+    .tear-card.floating .tear-body { overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; }
+    .tear-card.floating.minimized { height: auto !important; max-height: none !important; resize: none !important; overflow: hidden !important; }
+    .tear-card.floating.minimized .tear-body { display: none; }
+    .tear-card:not(.floating) .float-only { display: none; }
+    .tear-card.floating .docked-only { display: none; }
+    #float-layer { position: fixed; inset: 0; pointer-events: none; z-index: 120; }
+    #float-layer .tear-card { pointer-events: auto; }
+
+    button, .chip, .opt, .go, .vb, .mb {
+      font: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-appearance: none;
+      border: 1px solid var(--bd-2);
+      background: var(--card-2);
+      color: var(--tx);
+      border-radius: 8px;
+      padding: 8px 13px;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    button:hover:not(:disabled), .chip:hover, .vb:hover, .mb:hover { border-color: var(--ac-line); }
+    button:disabled { cursor: not-allowed; opacity: 0.55; }
+    .chip.on, .vb.on, .mb.on {
+      background: var(--ac);
+      color: var(--ac-ink);
+      border-color: var(--ac);
+      font-weight: 650;
+    }
+    .spoiler-btn { font-size: 0.8rem; border-color: var(--ac-line); }
+    .spoiler-btn.on { background: var(--ac); color: var(--ac-ink); border-color: var(--ac); font-weight: 650; }
+
+    body.spoiler-on .end {
+      display: inline-block;
+      min-width: 24px;
+      background: var(--card-3);
+      color: transparent !important;
+      border-radius: 4px;
+      padding: 0 6px;
+      margin-left: 1px;
+      user-select: none;
+      cursor: pointer;
+      box-shadow: inset 0 0 0 1px var(--ac-line);
+      position: relative;
+      vertical-align: baseline;
+    }
+    body.spoiler-on .end::after {
+      content: "•••";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ac);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+    body.spoiler-on .end.revealed { background: var(--ac-dim); color: var(--ac) !important; box-shadow: none; }
+    body.spoiler-on .end.revealed::after { content: none; }
+
+    h3 { font: 700 0.98rem var(--serif); color: var(--tx); margin: 14px 0 8px; }
+    .meta {
+      color: var(--mu);
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .qt { font: 700 1.12rem var(--serif); margin: 12px 0 14px; line-height: 1.4; }
+    .opt { display: block; width: 100%; text-align: left; margin: 7px 0; padding: 11px 14px; }
+    .opt.ok { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 650; }
+    .opt.ko { background: var(--ko); border-color: var(--ko); color: #fff; }
+    .go { background: var(--ac); color: var(--ac-ink); font-weight: 700; border-color: var(--ac); padding: 9px 17px; }
+    .go.sec { background: transparent; color: var(--ac); }
+    .bar { height: 6px; background: var(--card-3); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--ac); border-radius: 3px; transition: width 0.25s ease; }
+    .fb { margin-top: 12px; color: var(--mu); font-size: 0.9rem; line-height: 1.5; }
+    .note {
+      background: var(--card-2);
+      border-left: 3px solid var(--ac);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: var(--tx);
+      opacity: 0.92;
+    }
+    .note strong { color: var(--ac); }
+    .sc { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    th, td { padding: 7px 10px; border-bottom: 1px solid var(--bd); text-align: left; white-space: nowrap; }
+    th { color: var(--ac); font-weight: 650; background: color-mix(in srgb, var(--bg) 22%, transparent); }
+    td b, th b { color: var(--ac); }
+    td.pr { color: var(--mu); font-size: 0.84rem; }
+    tr:hover td { background: var(--ac-dim); }
+    .end { color: var(--ac); font-weight: 700; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+    .vb, .mb, .chip { padding: 6px 11px; font-size: 0.84rem; }
+    .prim {
+      display: inline-block;
+      background: var(--ac-dim);
+      border: 1px solid var(--ac-line);
+      color: var(--ac);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: var(--serif);
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+    }
+    .drill-box {
+      background: var(--card-2);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 12px 0 4px;
+      text-align: center;
+    }
+    .target-form { font: 700 1.35rem var(--serif); color: var(--ac); margin: 8px 0; }
+    .prompt-sub { font-size: 0.9rem; color: var(--tx); margin-bottom: 12px; }
+    .latin-input {
+      width: 100%;
+      max-width: 330px;
+      padding: 11px 14px;
+      font: 700 1.05rem var(--serif);
+      background: var(--bg);
+      color: var(--tx);
+      border: 2px solid var(--bd-2);
+      border-radius: 8px;
+      text-align: center;
+      outline: none;
+    }
+    .latin-input:focus { border-color: var(--ac); }
+    .latin-input.ok { border-color: var(--ok); background: var(--ok-dim); }
+    .latin-input.ko { border-color: var(--ko); background: var(--ko-dim); }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 650;
+      background: var(--ac-dim);
+      color: var(--ac);
+      white-space: nowrap;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .verb-compare-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .verb-compare-grid.dual { grid-template-columns: 1fr 1fr; }
+
+    /* ---------- SRS ---------- */
+    .srs-shell { display: flex; flex-direction: column; gap: 14px; max-width: 820px; margin: 0 auto; width: 100%; }
+    .srs-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--mu);
+      font-size: 0.74rem;
+    }
+    .srs-top b { color: var(--tx); }
+    .srs-card {
+      position: relative;
+      border: 1px solid var(--bd);
+      border-radius: 18px;
+      background:
+        radial-gradient(600px 260px at 50% -20%, var(--ac-dim), transparent 68%),
+        linear-gradient(160deg, var(--card-2), var(--card));
+      box-shadow: var(--shadow);
+      padding: clamp(22px, 5vw, 40px) clamp(18px, 4vw, 34px);
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .srs-kind {
+      padding: 3px 9px;
+      border: 1px solid var(--ac-line);
+      border-radius: 99px;
+      color: var(--ac);
+      background: var(--ac-dim);
+      font-size: 0.62rem;
+      font-weight: 750;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .srs-front {
+      font: 700 clamp(1.8rem, 5vw, 3rem)/1.08 var(--serif);
+      letter-spacing: -0.025em;
+      color: var(--tx);
+      text-wrap: balance;
+      max-width: 22ch;
+    }
+    .srs-back { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+    .srs-answer { font: 700 1.2rem var(--serif); color: var(--ac); }
+    .srs-extra { max-width: 48ch; color: var(--mu); font-size: 0.84rem; }
+    .srs-hint { color: var(--mu-2); font-size: 0.7rem; }
+    .speak-btn {
+      width: 36px;
+      height: 36px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 999px;
+      border: 1px solid var(--bd-2);
+      background: var(--card);
+      color: var(--mu);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .speak-btn:hover { color: var(--ac); border-color: var(--ac-line); }
+    .rating-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      width: 100%;
+    }
+    .rating {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 9px 6px;
+      border: 1px solid var(--bd-2);
+      border-radius: 10px;
+      background: var(--card-2);
+      color: var(--tx);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+    .rating:hover { transform: translateY(-1px); }
+    .rating b { font-size: 0.74rem; font-weight: 750; }
+    .rating small { color: var(--mu-2); font-size: 0.6rem; }
+    .rating.again:hover { border-color: var(--ko); background: var(--ko-dim); }
+    .rating.hard:hover { border-color: var(--ac-2); background: var(--ac-dim); }
+    .rating.good:hover { border-color: var(--ok); background: var(--ok-dim); }
+    .rating.easy:hover { border-color: var(--info); background: color-mix(in srgb, var(--info) 14%, transparent); }
+    .srs-controls { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .srs-stats { display: flex; gap: 7px; flex-wrap: wrap; }
+
+    .deck-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--bd);
+      background: color-mix(in srgb, var(--bg-2) 45%, transparent);
+    }
+    .search-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 8px 11px;
+      border: 1px solid var(--bd-2);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--tx);
+      font-size: 0.8rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--ac); }
+    .deck-wrap { max-height: 440px; overflow: auto; }
+    .deck-table { font-size: 0.78rem; }
+    .deck-table th { position: sticky; top: 0; z-index: 2; }
+    .deck-table td { white-space: normal; vertical-align: top; }
+    .deck-table .deck-latin { font: 700 0.88rem var(--serif); color: var(--tx); }
+    .status {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-size: 0.6rem;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .status.new { background: var(--ac-dim); color: var(--ac); }
+    .status.learning { background: color-mix(in srgb, var(--info) 14%, transparent); color: var(--info); }
+    .status.mature { background: var(--ok-dim); color: var(--ok); }
+    .status.due { background: var(--ko-dim); color: var(--ko); }
+
+    /* ---------- Lectures ---------- */
+    .reading-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .reading-card {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 15px;
+      border: 1px solid var(--bd);
+      border-radius: 13px;
+      background: linear-gradient(155deg, var(--card-2), var(--card));
+      color: var(--tx);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .reading-card:hover { border-color: var(--ac-line); transform: translateY(-2px); }
+    .reading-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .reading-level {
+      color: var(--ac);
+      font-size: 0.6rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .reading-card h3 { margin: 0; font-size: 1.05rem; }
+    .reading-card p { margin: 0; color: var(--mu); font-size: 0.74rem; }
+    .reading-card small { color: var(--mu-2); font-size: 0.62rem; }
+    .reading-detail { max-width: 820px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .reading-paper {
+      padding: clamp(18px, 4vw, 30px);
+      border: 1px solid var(--bd);
+      border-radius: 16px;
+      background:
+        linear-gradient(180deg, var(--card-2), var(--card));
+      box-shadow: var(--shadow);
+    }
+    .reading-paper h2 { margin: 0 0 4px; font: 700 1.5rem var(--serif); letter-spacing: -0.02em; }
+    .reading-paper .reading-meta { color: var(--mu); font-size: 0.7rem; }
+    .reading-lines { display: flex; flex-direction: column; gap: 13px; margin-top: 18px; }
+    .reading-line { border-left: 2px solid var(--bd); padding-left: 12px; }
+    .reading-line .la { font: 600 1.04rem/1.55 var(--serif); color: var(--tx); }
+    .reading-line .fr {
+      margin-top: 4px;
+      color: var(--mu);
+      font-size: 0.78rem;
+      font-style: italic;
+      display: none;
+    }
+    .show-translation .reading-line .fr { display: block; }
+    .gloss {
+      display: inline;
+      padding: 0 1px;
+      border: 0;
+      border-bottom: 1.5px dotted var(--ac);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ac);
+      font: inherit;
+      cursor: pointer;
+    }
+    .gloss:hover { background: var(--ac-dim); }
+    .reading-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 16px; }
+    .reading-quiz { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--bd); display: flex; flex-direction: column; gap: 12px; }
+    .reading-q { font-size: 0.86rem; font-weight: 650; }
+    .reading-q-opts { display: flex; flex-direction: column; gap: 6px; margin-top: 7px; }
+    .reading-q-opts button {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border: 1px solid var(--bd-2);
+      border-radius: 8px;
+      background: var(--card-2);
+      color: var(--tx);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .reading-q-opts button.ok { border-color: var(--ok); background: var(--ok-dim); color: var(--ok); }
+    .reading-q-opts button.ko { border-color: var(--ko); background: var(--ko-dim); color: var(--ko); }
+    .reading-q-fb { margin-top: 6px; color: var(--mu); font-size: 0.72rem; }
+
+    /* ---------- Popups, sheets, toasts ---------- */
+    .word-pop {
+      position: fixed;
+      z-index: 300;
+      width: min(330px, calc(100vw - 24px));
+      padding: 14px;
+      border: 1px solid var(--ac-line);
+      border-radius: 12px;
+      background: var(--card-3);
+      color: var(--tx);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      display: none;
+    }
+    .word-pop.show { display: block; animation: popIn 0.16s ease both; }
+    .word-pop .wp-lemma { font: 700 1.08rem var(--serif); color: var(--ac); }
+    .word-pop .wp-meaning { margin-top: 4px; font-size: 0.82rem; }
+    .word-pop .wp-extra { margin-top: 5px; color: var(--mu); font-size: 0.7rem; }
+    .word-pop .wp-actions { display: flex; gap: 6px; margin-top: 11px; }
+    .word-pop .wp-actions button { padding: 6px 9px; font-size: 0.7rem; }
+
+    .sheet {
+      width: min(520px, calc(100vw - 28px));
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--bd-2);
+      border-radius: 18px;
+      background: var(--card);
+      color: var(--tx);
+      box-shadow: 0 34px 100px rgba(0, 0, 0, 0.62);
+    }
+    .sheet::backdrop { background: rgba(6, 5, 4, 0.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--bd);
+    }
+    .sheet-head h2 { margin: 0; font: 700 1rem var(--sans); }
+    .sheet-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .sheet-body p { margin: 0; color: var(--mu); font-size: 0.8rem; line-height: 1.5; }
+    .sheet-actions { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 18px 18px; }
+    .sheet-close {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--mu);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .sheet-close:hover { color: var(--tx); border-color: var(--ac-line); }
+    .sheet kbd {
+      min-width: 28px;
+      padding: 3px 7px;
+      border: 1px solid var(--bd-2);
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      background: var(--card-2);
+      font: 700 0.68rem/1.2 var(--sans);
+      text-align: center;
+    }
+    .key-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px solid var(--bd); }
+    .key-row:last-child { border-bottom: 0; }
+    .key-row span { color: var(--mu); font-size: 0.78rem; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      z-index: 400;
+      max-width: calc(100vw - 32px);
+      padding: 9px 15px;
+      border: 1px solid var(--bd-2);
+      border-radius: 999px;
+      background: var(--card-3);
+      color: var(--tx);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      font-size: 0.76rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.ok { border-color: rgba(90, 168, 119, 0.5); color: var(--ok); }
+    .toast.ko { border-color: rgba(208, 100, 82, 0.5); color: var(--ko); }
+
+    /* ---------- Mobile nav ---------- */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--bd);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      justify-content: space-around;
+      gap: 2px;
+    }
+    .mobile-nav button {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 2px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--mu);
+      font-size: 0.58rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .mobile-nav button .nav-ico { width: auto; font-size: 1rem; }
+    .mobile-nav button.on { color: var(--ac); background: var(--ac-dim); }
+
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 980px) {
+      .dash-grid { grid-template-columns: 1fr; }
+      .verb-compare-grid.dual { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; grid-template-rows: 58px 1fr; }
+      .sidebar { display: none; }
+      .topbar { padding: 0 14px; gap: 10px; }
+      .brand-mark { width: 32px; height: 32px; font-size: 1rem; }
+      .brand-sub { display: none; }
+      #main { padding: 18px 14px 92px; }
+      .mobile-nav { display: flex; }
+      .topbar-pills .pill:nth-child(2) { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .topbar { gap: 8px; padding: 0 10px; }
+      .brand { gap: 8px; min-width: 0; }
+      .brand-name { font-size: 0.86rem; overflow: hidden; text-overflow: ellipsis; }
+      .brand-name em { display: none; }
+      .brand-mark { width: 29px; height: 29px; font-size: 0.9rem; }
+      .topbar-pills .pill:nth-child(1),
+      .topbar-pills .pill:nth-child(2) { display: none; }
+      .topbar-pills .pill { padding: 5px 8px; font-size: 0.64rem; }
+      #spoiler-toggle { display: none; }
+      .hub-link { padding: 7px 9px; font-size: 0.68rem; }
+      .icon-btn { width: 31px; height: 31px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .rating-row { grid-template-columns: 1fr 1fr; }
+      .chart { height: 104px; }
+      .chart-day { font-size: 0.48rem; }
+      th, td { padding: 6px 7px; font-size: 0.82rem; }
+      .tear-body { padding: 12px; }
+      .tear-title { font-size: 0.9rem; }
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .stat-value { font-size: 1.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Retour à LinguaVault">
+      <span class="brand-mark" aria-hidden="true">Ñ</span>
+      <span class="brand-text">
+        <span class="brand-name">LinguaVault <em>· Español</em></span>
+        <span class="brand-sub">Español · Estudio</span>
+      </span>
+    </a>
+    <div class="topbar-pills" aria-label="Progression">
+      <span class="pill" id="pillStreak" title="Série de jours d'étude">🔥 0 j</span>
+      <span class="pill" id="pillXP" title="Points d'expérience">✦ 0 XP</span>
+      <span class="pill accent" id="pillDue" title="Cartes à réviser">🃏 0 à revoir</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="themeBtn" title="Changer de thème" aria-label="Changer de thème">☾</button>
+      <button type="button" class="icon-btn" id="spoiler-toggle" title="Masquer les formes" aria-label="Masquer les formes" aria-pressed="false">🙈</button>
+      <button type="button" class="icon-btn" id="shortcutsBtn" title="Raccourcis clavier" aria-label="Raccourcis clavier">⌨</button>
+      <a class="hub-link" href="./index.html" title="Retour à LinguaVault">← Hub</a>
+    </div>
+  </header>
+
+  <aside class="sidebar" aria-label="Navigation principale">
+    <div>
+      <div class="side-label">Estudio</div>
+      <nav class="side-nav">
+        <button type="button" data-view="dashboard"><span class="nav-ico" aria-hidden="true">◈</span><span class="nav-label">Tableau de bord</span><span class="nav-badge" id="badgeLevel">1</span></button>
+        <button type="button" data-view="exercices"><span class="nav-ico" aria-hidden="true">✍</span><span class="nav-label">Exercices</span></button>
+        <button type="button" data-view="declinaisons"><span class="nav-ico" aria-hidden="true">▦</span><span class="nav-label">Grammaire</span></button>
+        <button type="button" data-view="conjugaisons"><span class="nav-ico" aria-hidden="true">⚙</span><span class="nav-label">Conjugaison</span></button>
+        <button type="button" data-view="vocabulaire"><span class="nav-ico" aria-hidden="true">🃏</span><span class="nav-label">Vocabulaire</span><span class="nav-badge" id="badgeDue">0</span></button>
+        <button type="button" data-view="lectiones"><span class="nav-ico" aria-hidden="true">📖</span><span class="nav-label">Lectures</span><span class="nav-badge" id="badgeLect">0/4</span></button>
+      </nav>
+    </div>
+
+    <div class="side-card">
+      <div class="side-card-top"><span>Niveau</span><b id="sideLevel">1</b></div>
+      <div class="meter" aria-hidden="true"><i id="sideMeter" style="width:0%"></i></div>
+      <div class="side-card-sub" id="sideXP">0 / 150 XP</div>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="side-label">Données</div>
+      <button type="button" class="side-action" data-action="export">⇩ Exporter ma progression</button>
+      <button type="button" class="side-action" data-action="import">⇧ Importer une sauvegarde</button>
+      <button type="button" class="side-action danger" data-action="reset">⌫ Tout réinitialiser</button>
+      <p class="side-privacy">Ta progression reste sur cet appareil. Aucun compte, aucun serveur.</p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section id="view-dashboard" class="view hide" aria-labelledby="dashTitle"></section>
+
+    <section id="tab-q" class="tab-pane view" aria-label="Exercices">
+      <div class="page-head">
+        <div>
+          <h1>Exercices</h1>
+          <p>Un QCM de 100 questions, un atelier de grammaire et un atelier de conjugaison. Chaque bonne réponse fait progresser ta série.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="primary" data-action="quick-qcm">QCM rapide · 10</button>
+        </div>
+      </div>
+
+    <div class="tear-slot" id="slot-qcm"></div>
+    <div class="tear-slot" id="slot-gram-drill"></div>
+    <div class="tear-slot" id="slot-verb-drill"></div>
+    <div class="empty-tab-note hide" id="empty-q">Toutes les sections d'exercices sont actuellement détachées en fenêtres flottantes.</div>
+    </section>
+
+    <section id="tab-d" class="tab-pane view hide" aria-label="Grammaire">
+      <div class="page-head">
+        <div>
+          <h1>Grammaire</h1>
+          <p>Articles, genre, pluriel, ser et estar, pronoms : les fiches de base pour construire une phrase juste. Détache une fiche pour la garder sous les yeux.</p>
+        </div>
+      </div>
+
+    <div class="tear-slot" id="slot-memo-articles"></div>
+    <div class="tear-slot" id="slot-memo-genre"></div>
+    <div class="tear-slot" id="slot-memo-pluriel"></div>
+    <div class="tear-slot" id="slot-memo-serestar"></div>
+    <div class="tear-slot" id="slot-memo-pronoms"></div>
+    <div class="empty-tab-note hide" id="empty-d">Toutes les fiches de grammaire sont actuellement détachées en fenêtres flottantes.</div>
+    </section>
+
+    <section id="tab-c" class="tab-pane view hide" aria-label="Conjugaison">
+      <div class="page-head">
+        <div>
+          <h1>Conjugaison</h1>
+          <p>Présent, passé simple, imparfait et futur : les trois groupes réguliers et les irréguliers essentiels. Active le mode spoiler pour te tester sur les formes.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="ghost" data-action="spoiler">🙈 Mode spoiler</button>
+        </div>
+      </div>
+
+    <div class="tear-slot" id="slot-conj-rec"></div>
+    <div class="tear-slot" id="slot-conj-tables"></div>
+    <div class="empty-tab-note hide" id="empty-c">Toutes les fiches de conjugaison sont actuellement détachées en fenêtres flottantes.</div>
+    </section>
+
+    <section id="view-vocab" class="view hide" aria-labelledby="vocabTitle"></section>
+    <section id="view-lect" class="view hide" aria-labelledby="lectTitle"></section>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Navigation mobile">
+    <button type="button" data-view="dashboard"><span class="nav-ico" aria-hidden="true">◈</span><span>Bord</span></button>
+    <button type="button" data-view="exercices"><span class="nav-ico" aria-hidden="true">✍</span><span>Exercer</span></button>
+    <button type="button" data-view="declinaisons"><span class="nav-ico" aria-hidden="true">▦</span><span>Gram.</span></button>
+    <button type="button" data-view="conjugaisons"><span class="nav-ico" aria-hidden="true">⚙</span><span>Verbes</span></button>
+    <button type="button" data-view="vocabulaire"><span class="nav-ico" aria-hidden="true">🃏</span><span>Cartes</span></button>
+    <button type="button" data-view="lectiones"><span class="nav-ico" aria-hidden="true">📖</span><span>Lire</span></button>
+  </nav>
+</div>
+
+<div id="float-layer"></div>
+
+<dialog id="sheet" class="sheet" aria-labelledby="sheetTitle"></dialog>
+<div id="wordPop" class="word-pop" role="dialog" aria-live="polite"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json" hidden>
+
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const sh = (arr) => arr.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
+  const norm = (str) => String(str || "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ");
+
+  /* ========================================================================
+     0. ÉTAT PERSISTANT, THÈME, AUDIO, SRS & DONNÉES
+     ======================================================================== */
+  const esc = (str) => String(str == null ? "" : str).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  const escapeRegExp = (str) => String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const slugify = (str) => norm(str).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+  const STORAGE_KEY = "linguavault_spanish_v1";
+  const LEVEL_XP = 150;
+  const THEMES = ["dark", "light", "rose"];
+  const THEME_META = {
+    dark: { icon: "☾", label: "Thème sombre (Noche)" },
+    light: { icon: "☀", label: "Thème clair (Luz)" },
+    rose: { icon: "✿", label: "Thème rose (Rosa)" }
+  };
+
+  function defaultState() {
+    return {
+      version: 1,
+      theme: "dark",
+      xp: 0,
+      streak: 0,
+      lastStudyDate: null,
+      studyDays: {},
+      qcm: { seen: 0, correct: 0, sessions: 0 },
+      drills: { decSeen: 0, decCorrect: 0, verbSeen: 0, verbCorrect: 0 },
+      srs: {},
+      customCards: [],
+      misses: {},
+      lectDone: {},
+      lectAnswers: {},
+      prefs: { translation: false },
+      qcmPrefs: { cat: "all", len: 10 },
+      settings: { strict: false }
+    };
+  }
+
+  function normalizeState(raw) {
+    const base = defaultState();
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return base;
+    const merged = { ...base, ...raw };
+    merged.qcm = { ...base.qcm, ...(raw.qcm && typeof raw.qcm === "object" ? raw.qcm : {}) };
+    merged.drills = { ...base.drills, ...(raw.drills && typeof raw.drills === "object" ? raw.drills : {}) };
+    merged.prefs = { ...base.prefs, ...(raw.prefs && typeof raw.prefs === "object" ? raw.prefs : {}) };
+    merged.qcmPrefs = { ...base.qcmPrefs, ...(raw.qcmPrefs && typeof raw.qcmPrefs === "object" ? raw.qcmPrefs : {}) };
+    merged.settings = { ...base.settings, ...(raw.settings && typeof raw.settings === "object" ? raw.settings : {}) };
+    ["studyDays", "srs", "misses", "lectDone", "lectAnswers"].forEach((k) => {
+      if (!merged[k] || typeof merged[k] !== "object" || Array.isArray(merged[k])) merged[k] = {};
+    });
+    if (!Array.isArray(merged.customCards)) merged.customCards = [];
+    merged.customCards = merged.customCards.filter((c) => c && typeof c === "object" && c.id && c.front && c.back);
+    merged.xp = Number.isFinite(Number(merged.xp)) ? Math.max(0, Math.round(Number(merged.xp))) : 0;
+    merged.streak = Number.isFinite(Number(merged.streak)) ? Math.max(0, Math.round(Number(merged.streak))) : 0;
+    if (!THEMES.includes(merged.theme)) merged.theme = "dark";
+    merged.qcm.seen = Math.max(0, Number(merged.qcm.seen) || 0);
+    merged.qcm.correct = Math.max(0, Number(merged.qcm.correct) || 0);
+    merged.qcm.sessions = Math.max(0, Number(merged.qcm.sessions) || 0);
+    ["decSeen", "decCorrect", "verbSeen", "verbCorrect"].forEach((k) => { merged.drills[k] = Math.max(0, Number(merged.drills[k]) || 0); });
+    if (!merged.qcmPrefs.cat) merged.qcmPrefs.cat = "all";
+    merged.qcmPrefs.len = Number.isFinite(Number(merged.qcmPrefs.len)) ? Number(merged.qcmPrefs.len) : 10;
+    return merged;
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      return normalizeState(JSON.parse(raw));
+    } catch (_) {
+      return defaultState();
+    }
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(State)); }
+    catch (_) { toast("Impossible d'enregistrer la progression (stockage plein ?).", "ko"); }
+  }
+
+  let State = loadState();
+  (function initTheme() {
+    const saved = localStorage.getItem("lv_spanish_theme");
+    if (saved && THEMES.includes(saved)) State.theme = saved;
+    else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) State.theme = "light";
+  })();
+
+  function applyTheme() {
+    document.documentElement.dataset.theme = State.theme;
+    const meta = THEME_META[State.theme] || THEME_META.dark;
+    const btn = $("#themeBtn");
+    if (btn) { btn.textContent = meta.icon; btn.title = meta.label; btn.setAttribute("aria-label", meta.label); }
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute("content", State.theme === "light" ? "#fbf4e8" : State.theme === "rose" ? "#170f15" : "#120e0d");
+  }
+
+  function cycleTheme() {
+    const i = THEMES.indexOf(State.theme);
+    State.theme = THEMES[(i + 1) % THEMES.length];
+    try { localStorage.setItem("lv_spanish_theme", State.theme); } catch (_) {}
+    saveState();
+    applyTheme();
+    toast("Thème : " + ({ dark: "Noche", light: "Luz", rose: "Rosa" }[State.theme]));
+  }
+
+  /* ---------- Toasts ---------- */
+  let toastTimer = null;
+  function toast(message, kind = "") {
+    const el = $("#toast");
+    if (!el) return;
+    el.textContent = message;
+    el.className = `toast show ${kind}`.trim();
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  /* ---------- Synthèse vocale (voix espagnole) ---------- */
+  const Speech = {
+    supported: typeof window !== "undefined" && "speechSynthesis" in window,
+    voice: null,
+    init() {
+      if (!this.supported) return;
+      const load = () => {
+        try {
+          const voices = window.speechSynthesis.getVoices() || [];
+          this.voice = voices.find((v) => /^es([-_]|$)/i.test(v.lang)) || null;
+        } catch (_) {}
+      };
+      load();
+      try { window.speechSynthesis.addEventListener("voiceschanged", load); } catch (_) { window.speechSynthesis.onvoiceschanged = load; }
+    },
+    speak(text, rate = 0.86) {
+      if (!this.supported) { toast("La synthèse vocale n'est pas disponible dans ce navigateur.", "ko"); return; }
+      const clean = String(text || "")
+        .replace(/[«»"“”„]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!clean) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = this.voice ? this.voice.lang : "es-ES";
+        if (this.voice) u.voice = this.voice;
+        u.rate = rate;
+        u.pitch = 1;
+        window.speechSynthesis.speak(u);
+      } catch (_) { toast("Lecture vocale impossible.", "ko"); }
+    }
+  };
+
+  /* ---------- Progression, activité, points faibles ---------- */
+  function getLevelInfo() {
+    const level = Math.floor(State.xp / LEVEL_XP) + 1;
+    const into = State.xp % LEVEL_XP;
+    return { level, into, pct: Math.round((into / LEVEL_XP) * 100), remaining: LEVEL_XP - into };
+  }
+
+  function recordStudyActivity(xp) {
+    const amount = Math.max(0, Math.round(xp));
+    const today = dayKey();
+    if (State.lastStudyDate !== today) {
+      const y = new Date();
+      y.setDate(y.getDate() - 1);
+      State.streak = State.lastStudyDate === dayKey(y) ? (State.streak || 0) + 1 : 1;
+      State.lastStudyDate = today;
+    }
+    State.xp += amount;
+    State.studyDays[today] = (State.studyDays[today] || 0) + amount;
+    saveState();
+    updateShell();
+  }
+
+  function recordMiss(id, label, sub, kind) {
+    const prev = State.misses[id] || { label, sub, kind, count: 0, lastAt: 0 };
+    prev.label = label; prev.sub = sub; prev.kind = kind;
+    prev.count = (prev.count || 0) + 1;
+    prev.lastAt = Date.now();
+    State.misses[id] = prev;
+    saveState();
+  }
+
+  function clearMisses() {
+    State.misses = {};
+    saveState();
+    updateShell();
+  }
+
+  function awardDrill(kind, ok, missId, label, sub) {
+    if (kind === "dec") {
+      State.drills.decSeen++;
+      if (ok) State.drills.decCorrect++;
+    } else {
+      State.drills.verbSeen++;
+      if (ok) State.drills.verbCorrect++;
+    }
+    if (ok) {
+      recordStudyActivity(5);
+    } else {
+      recordMiss(missId, label, sub, kind);
+      recordStudyActivity(1);
+    }
+    updateShell();
+  }
+
+  /* ---------- Deck Espagnol & SM-2 ---------- */
+  const vc = (id, front, back, extra, kind = "nom", speak = "") => ({
+    id, front, back, extra, kind,
+    speak: speak || (kind === "grammaire" ? "" : front)
+  });
+
+  const SPANISH_DECK = [
+  // Noms : la famille
+  vc("nom:familia", "la familia", "la famille", "f. · pluriel : las familias", "nom"),
+  vc("nom:padre", "el padre", "le père", "m. · pluriel : los padres", "nom"),
+  vc("nom:madre", "la madre", "la mère", "f. · pluriel : las madres", "nom"),
+  vc("nom:hermano", "el hermano", "le frère", "m. · pluriel : los hermanos", "nom"),
+  vc("nom:hija", "la hija", "la fille (descendance)", "f. · pluriel : las hijas", "nom"),
+  vc("nom:abuelos", "los abuelos", "les grands-parents", "m. pl. · singulier : el abuelo, la abuela", "nom"),
+  // Noms : la maison
+  vc("nom:casa", "la casa", "la maison", "f. · pluriel : las casas", "nom"),
+  vc("nom:cocina", "la cocina", "la cuisine (pièce)", "f. · pluriel : las cocinas", "nom"),
+  vc("nom:dormitorio", "el dormitorio", "la chambre", "m. · pluriel : los dormitorios", "nom"),
+  vc("nom:bano", "el baño", "la salle de bains", "m. · pluriel : los baños", "nom"),
+  vc("nom:ventana", "la ventana", "la fenêtre", "f. · pluriel : las ventanas", "nom"),
+  vc("nom:mesa", "la mesa", "la table", "f. · pluriel : las mesas", "nom"),
+  // Noms : la ville
+  vc("nom:ciudad", "la ciudad", "la ville", "f. · pluriel : las ciudades", "nom"),
+  vc("nom:calle", "la calle", "la rue", "f. · pluriel : las calles", "nom"),
+  vc("nom:plaza", "la plaza", "la place", "f. · pluriel : las plazas", "nom"),
+  vc("nom:mercado", "el mercado", "le marché", "m. · pluriel : los mercados", "nom"),
+  vc("nom:tienda", "la tienda", "le magasin", "f. · pluriel : las tiendas", "nom"),
+  vc("nom:parque", "el parque", "le parc", "m. · pluriel : los parques", "nom"),
+  // Noms : l'école et le travail
+  vc("nom:escuela", "la escuela", "l'école", "f. · pluriel : las escuelas", "nom"),
+  vc("nom:libro", "el libro", "le livre", "m. · pluriel : los libros", "nom"),
+  vc("nom:alumno", "el alumno", "l'élève", "m. · pluriel : los alumnos · f. : la alumna", "nom"),
+  vc("nom:trabajo", "el trabajo", "le travail", "m. · pluriel : los trabajos", "nom"),
+  vc("nom:oficina", "la oficina", "le bureau", "f. · pluriel : las oficinas", "nom"),
+  vc("nom:empresa", "la empresa", "l'entreprise", "f. · pluriel : las empresas", "nom"),
+  // Noms : la nourriture
+  vc("nom:pan", "el pan", "le pain", "m. · pluriel : los panes", "nom"),
+  vc("nom:manzana", "la manzana", "la pomme", "f. · pluriel : las manzanas", "nom"),
+  vc("nom:agua", "el agua", "l'eau", "f. · « el » au singulier pour raison phonétique · pluriel : las aguas", "nom"),
+  vc("nom:leche", "la leche", "le lait", "f. · pluriel : las leches", "nom"),
+  vc("nom:queso", "el queso", "le fromage", "m. · pluriel : los quesos", "nom"),
+  vc("nom:carne", "la carne", "la viande", "f. · pluriel : las carnes", "nom"),
+  // Noms : le temps et la nature
+  vc("nom:sol", "el sol", "le soleil", "m. · pluriel : los soles", "nom"),
+  vc("nom:lluvia", "la lluvia", "la pluie", "f. · pluriel : las lluvias", "nom"),
+  vc("nom:viento", "el viento", "le vent", "m. · pluriel : los vientos", "nom"),
+  vc("nom:nieve", "la nieve", "la neige", "f. · pluriel : las nieves", "nom"),
+  vc("nom:arbol", "el árbol", "l'arbre", "m. · pluriel : los árboles", "nom"),
+  vc("nom:playa", "la playa", "la plage", "f. · pluriel : las playas", "nom"),
+  // Noms : le corps et les vêtements
+  vc("nom:cabeza", "la cabeza", "la tête", "f. · pluriel : las cabezas", "nom"),
+  vc("nom:mano", "la mano", "la main", "f. malgré le -o · pluriel : las manos", "nom"),
+  vc("nom:camisa", "la camisa", "la chemise", "f. · pluriel : las camisas", "nom"),
+  vc("nom:zapatos", "los zapatos", "les chaussures", "m. pl. · singulier : el zapato", "nom"),
+  vc("nom:abrigo", "el abrigo", "le manteau", "m. · pluriel : los abrigos", "nom"),
+  // Noms : les animaux
+  vc("nom:perro", "el perro", "le chien", "m. · pluriel : los perros · f. : la perra", "nom"),
+  vc("nom:gato", "el gato", "le chat", "m. · pluriel : los gatos · f. : la gata", "nom"),
+  vc("nom:pajaro", "el pájaro", "l'oiseau", "m. · pluriel : los pájaros", "nom"),
+  vc("nom:caballo", "el caballo", "le cheval", "m. · pluriel : los caballos", "nom"),
+  vc("nom:vaca", "la vaca", "la vache", "f. · pluriel : las vacas", "nom"),
+  // Verbes : -ar réguliers
+  vc("verbe:hablar", "hablar", "parler", "1er groupe (-ar) régulier · yo hablo", "verbe"),
+  vc("verbe:trabajar", "trabajar", "travailler", "1er groupe (-ar) régulier · yo trabajo", "verbe"),
+  vc("verbe:estudiar", "estudiar", "étudier", "1er groupe (-ar) régulier · yo estudio", "verbe"),
+  vc("verbe:comprar", "comprar", "acheter", "1er groupe (-ar) régulier · yo compro", "verbe"),
+  // Verbes : -er réguliers
+  vc("verbe:comer", "comer", "manger", "2e groupe (-er) régulier · yo como", "verbe"),
+  vc("verbe:beber", "beber", "boire", "2e groupe (-er) régulier · yo bebo", "verbe"),
+  vc("verbe:aprender", "aprender", "apprendre", "2e groupe (-er) régulier · yo aprendo", "verbe"),
+  // Verbes : -ir réguliers
+  vc("verbe:vivir", "vivir", "vivre, habiter", "3e groupe (-ir) régulier · yo vivo", "verbe"),
+  vc("verbe:escribir", "escribir", "écrire", "3e groupe (-ir) régulier · yo escribo", "verbe"),
+  // Verbes : irréguliers
+  vc("verbe:ser", "ser", "être (essence, identité)", "verbe irrégulier en -er · yo soy · eres, es, somos, sois, son", "verbe"),
+  vc("verbe:estar", "estar", "être (état, lieu)", "verbe irrégulier en -ar · yo estoy · estás, está, estamos, estáis, están", "verbe"),
+  vc("verbe:ir", "ir", "aller", "verbe irrégulier en -ir · yo voy · vas, va, vamos, vais, van", "verbe"),
+  vc("verbe:tener", "tener", "avoir", "verbe irrégulier en -er · yo tengo · tienes, tiene, tenemos, tenéis, tienen", "verbe"),
+  vc("verbe:hacer", "hacer", "faire", "verbe irrégulier en -er · yo hago · haces, hace, hacemos, hacéis, hacen", "verbe"),
+  vc("verbe:poder", "poder", "pouvoir", "verbe irrégulier en -er · yo puedo · diphtongue o → ue : puedes, puede", "verbe"),
+  vc("verbe:querer", "querer", "vouloir, aimer", "verbe irrégulier en -er · yo quiero · diphtongue e → ie : quieres, quiere", "verbe"),
+  vc("verbe:venir", "venir", "venir", "verbe irrégulier en -ir · yo vengo · diphtongue e → ie : vienes, viene", "verbe"),
+  vc("verbe:decir", "decir", "dire", "verbe irrégulier en -ir · yo digo · diphtongue e → i : dices, dice", "verbe"),
+  vc("verbe:dormir", "dormir", "dormir", "verbe irrégulier en -ir · yo duermo · diphtongue o → ue : duermes, duerme", "verbe"),
+  vc("verbe:conocer", "conocer", "connaître", "verbe irrégulier en -er · yo conozco · -zco à la 1re personne", "verbe"),
+  // Adjectifs
+  vc("adj:grande", "grande", "grand", "m. et f. identiques · pluriel : grandes", "adjectif"),
+  vc("adj:pequeno", "pequeño", "petit", "f. : pequeña · m. pl. : pequeños · f. pl. : pequeñas", "adjectif"),
+  vc("adj:bueno", "bueno", "bon", "f. : buena · m. pl. : buenos · f. pl. : buenas · bueno → buen devant un nom masc. sing.", "adjectif"),
+  vc("adj:malo", "malo", "mauvais", "f. : mala · m. pl. : malos · f. pl. : malas · malo → mal devant un nom masc. sing.", "adjectif"),
+  vc("adj:nuevo", "nuevo", "nouveau", "f. : nueva · m. pl. : nuevos · f. pl. : nuevas", "adjectif"),
+  vc("adj:viejo", "viejo", "vieux", "f. : vieja · m. pl. : viejos · f. pl. : viejas", "adjectif"),
+  vc("adj:joven", "joven", "jeune", "m. et f. identiques · pluriel : jóvenes (accent ajouté)", "adjectif"),
+  vc("adj:feliz", "feliz", "heureux", "m. et f. identiques · pluriel : felices (z → c)", "adjectif"),
+  vc("adj:facil", "fácil", "facile", "m. et f. identiques · pluriel : fáciles", "adjectif"),
+  vc("adj:dificil", "difícil", "difficile", "m. et f. identiques · pluriel : difíciles", "adjectif"),
+  vc("adj:espanol", "español", "espagnol", "f. : española · m. pl. : españoles · f. pl. : españolas", "adjectif"),
+  vc("adj:frances", "francés", "français", "f. : francesa · m. pl. : franceses · f. pl. : francesas · l'accent disparaît", "adjectif"),
+  vc("adj:azul", "azul", "bleu", "m. et f. identiques · pluriel : azules", "adjectif"),
+  vc("adj:verde", "verde", "vert", "m. et f. identiques · pluriel : verdes", "adjectif"),
+  vc("adj:blanco", "blanco", "blanc", "f. : blanca · m. pl. : blancos · f. pl. : blancas", "adjectif"),
+  vc("adj:negro", "negro", "noir", "f. : negra · m. pl. : negros · f. pl. : negras", "adjectif"),
+  vc("adj:rapido", "rápido", "rapide", "f. : rápida · m. pl. : rápidos · f. pl. : rápidas", "adjectif"),
+  vc("adj:importante", "importante", "important", "m. et f. identiques · pluriel : importantes", "adjectif"),
+  // Expressions
+  vc("expr:hola", "hola", "bonjour, salut", "salutation familière, à tout moment de la journée", "expression"),
+  vc("expr:buenos_dias", "buenos días", "bonjour (le matin)", "salutation du matin · littéralement « bons jours »", "expression"),
+  vc("expr:buenas_tardes", "buenas tardes", "bonjour (l'après-midi) / bonsoir (début de soirée)", "de la mi-journée jusqu'au soir", "expression"),
+  vc("expr:por_favor", "por favor", "s'il vous plaît / s'il te plaît", "formule de politesse · « por » = pour / par", "expression"),
+  vc("expr:gracias", "gracias", "merci", "réponse courante : « de nada »", "expression"),
+  vc("expr:lo_siento", "lo siento", "je suis désolé(e)", "expression de regret · du verbe sentir", "expression"),
+  vc("expr:no_entiendo", "no entiendo", "je ne comprends pas", "phrase de classe · infinitif : entender (e → ie)", "expression"),
+  // Grammaire
+  vc("gram:ser_estar", "ser / estar", "être (permanent) / être (état, lieu)", "ser = essence, identité · estar = état passager ou position", "grammaire"),
+  vc("gram:hay_esta", "hay / está", "il y a / il est (situé)", "hay = existence ou quantité (invariable) · está = localisation d'un élément connu", "grammaire"),
+  vc("gram:genero", "el género de los sustantivos", "le genre des noms", "noms en -o souvent masculins, en -a souvent féminins · exceptions : el día, la mano, el problema", "grammaire"),
+  vc("gram:plural", "el plural", "le pluriel", "-a → -as, -o → -os · consonne → + es · z → ces · -és perd l'accent", "grammaire"),
+  vc("gram:por_para", "por / para", "par (cause, moyen) / pour (but, destination)", "por = cause, moyen, durée, échange · para = but, destinataire, destination, échéance", "grammaire"),
+  ];
+
+  function allCards() {
+    return SPANISH_DECK.concat(Array.isArray(State.customCards) ? State.customCards : []);
+  }
+  function getDueCards() {
+    const now = Date.now();
+    return allCards()
+      .filter((c) => { const s = State.srs[c.id]; return s && Number(s.due) <= now; })
+      .sort((a, b) => State.srs[a.id].due - State.srs[b.id].due);
+  }
+  function getNewCards(limit = 10) {
+    return allCards().filter((c) => !State.srs[c.id]).slice(0, limit);
+  }
+  function getDeckStats() {
+    const all = allCards();
+    const now = Date.now();
+    let due = 0, fresh = 0, mature = 0, learning = 0, studied = 0;
+    all.forEach((c) => {
+      const s = State.srs[c.id];
+      if (!s) { fresh++; return; }
+      studied++;
+      if (Number(s.due) <= now) due++;
+      if ((s.interval || 0) >= 21) mature++; else learning++;
+    });
+    return { total: all.length, due, fresh, mature, learning, studied };
+  }
+
+  const RATING_Q = { again: 1, hard: 3, good: 4, easy: 5 };
+  function scheduleCard(prev, q) {
+    const base = prev || { reps: 0, interval: 0, ease: 2.5, lapses: 0 };
+    let reps = base.reps || 0;
+    let interval = base.interval || 0;
+    let ease = base.ease || 2.5;
+    let lapses = base.lapses || 0;
+    let due;
+    if (q < 3) {
+      reps = 0;
+      lapses += 1;
+      ease = Math.max(1.3, ease - 0.2);
+      interval = 0;
+      due = Date.now() + 10 * 60 * 1000;
+    } else {
+      if (reps === 0) interval = 1;
+      else if (reps === 1) interval = q === 3 ? 3 : 6;
+      else interval = Math.max(1, Math.round(interval * (q === 3 ? 1.2 : q === 4 ? ease : ease * 1.3)));
+      reps += 1;
+      ease = clamp(ease + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)), 1.3, 3.0);
+      due = Date.now() + interval * 86400000;
+    }
+    return { reps, interval, ease: Math.round(ease * 100) / 100, lapses, due, lastRated: Date.now(), lastQuality: q };
+  }
+  function formatSpan(ms) {
+    if (ms < 3600000) return `${Math.max(1, Math.round(ms / 60000))} min`;
+    const hours = ms / 3600000;
+    if (hours < 24) return `${Math.round(hours)} h`;
+    const days = ms / 86400000;
+    if (days < 30) return `${Math.round(days)} j`;
+    if (days < 365) return `${Math.round(days / 30)} mois`;
+    return `${(days / 365).toFixed(1)} an${days >= 730 ? "s" : ""}`;
+  }
+  function predictLabels(cardId) {
+    const prev = State.srs[cardId] || null;
+    const out = {};
+    Object.keys(RATING_Q).forEach((k) => {
+      const s = scheduleCard(prev, RATING_Q[k]);
+      out[k] = formatSpan(s.due - Date.now());
+    });
+    return out;
+  }
+  function rateSrsCard(cardId, rating) {
+    const q = RATING_Q[rating];
+    if (!q) return null;
+    const next = scheduleCard(State.srs[cardId] || null, q);
+    State.srs[cardId] = next;
+    const xp = rating === "again" ? 1 : rating === "hard" ? 5 : rating === "good" ? 7 : 9;
+    if (rating === "again") {
+      const card = allCards().find((c) => c.id === cardId);
+      if (card) recordMiss(`srs:${cardId}`, card.front, card.back, "srs");
+    }
+    recordStudyActivity(xp);
+    return next;
+  }
+
+  /* ---------- Lectures ---------- */
+  const READINGS = [
+  {
+    id: "mercado",
+    title: "En el mercado",
+    level: "Débutant",
+    summary: "Marta fait ses courses au marché du quartier.",
+    lines: [
+      { la: "Hoy hace sol y Marta va al mercado.", fr: "Aujourd'hui il fait beau et Marta va au marché." },
+      { la: "El mercado está cerca de su casa.", fr: "Le marché se trouve près de sa maison." },
+      { la: "Marta compra pan, manzanas y queso.", fr: "Marta achète du pain, des pommes et du fromage." },
+      { la: "El pan es fresco y las manzanas son rojas.", fr: "Le pain est frais et les pommes sont rouges." },
+      { la: "El vendedor es muy amable y habla despacio.", fr: "Le vendeur est très aimable et parle lentement." },
+      { la: "Marta paga con tarjeta y vuelve a casa contenta.", fr: "Marta paie par carte et rentre à la maison contente." }
+    ],
+    vocab: [
+      { forms: ["mercado"], lemma: "el mercado", meaning: "le marché", extra: "nom masculin" },
+      { forms: ["sol"], lemma: "el sol", meaning: "le soleil", extra: "nom masculin" },
+      { forms: ["casa"], lemma: "la casa", meaning: "la maison", extra: "nom féminin" },
+      { forms: ["compra"], lemma: "comprar", meaning: "acheter", extra: "verbe régulier en -ar" },
+      { forms: ["pan"], lemma: "el pan", meaning: "le pain", extra: "nom masculin" },
+      { forms: ["manzanas"], lemma: "la manzana", meaning: "la pomme", extra: "nom féminin · ici au pluriel" },
+      { forms: ["queso"], lemma: "el queso", meaning: "le fromage", extra: "nom masculin" },
+      { forms: ["fresco"], lemma: "fresco", meaning: "frais", extra: "adjectif · f. : fresca" },
+      { forms: ["vendedor"], lemma: "el vendedor", meaning: "le vendeur", extra: "nom masculin · f. : la vendedora" },
+      { forms: ["vuelve"], lemma: "volver", meaning: "revenir, rentrer", extra: "verbe irrégulier : o → ue" }
+    ],
+    questions: [
+      { q: "Où va Marta ?", opts: ["Au marché", "À l'école", "À la plage"], a: 0, e: "« Marta va al mercado. »" },
+      { q: "Qu'est-ce que Marta achète ?", opts: ["Du pain, des pommes et du fromage", "Du poisson, du riz et du lait", "Des œufs, des tomates et du jambon"], a: 0, e: "« Marta compra pan, manzanas y queso. »" },
+      { q: "Comment Marta paie-t-elle ?", opts: ["Par carte", "En espèces", "Par chèque"], a: 0, e: "« Marta paga con tarjeta y vuelve a casa contenta. »" }
+    ]
+  },
+  {
+    id: "familia",
+    title: "Mi familia",
+    level: "Débutant",
+    summary: "Lucía présente les membres de sa famille et leurs habitudes du dimanche.",
+    lines: [
+      { la: "Me llamo Lucía y tengo una familia pequeña.", fr: "Je m'appelle Lucía et j'ai une petite famille." },
+      { la: "Vivo con mis padres y mi hermano pequeño.", fr: "Je vis avec mes parents et mon petit frère." },
+      { la: "Mi padre es profesor y mi madre es médica.", fr: "Mon père est professeur et ma mère est médecin." },
+      { la: "Los domingos comemos juntos en casa de mis abuelos.", fr: "Le dimanche, nous mangeons ensemble chez mes grands-parents." },
+      { la: "Mi abuela cocina muy bien y mi abuelo cuenta historias divertidas.", fr: "Ma grand-mère cuisine très bien et mon grand-père raconte des histoires amusantes." },
+      { la: "Después de comer, mi hermano y yo jugamos en el jardín.", fr: "Après le repas, mon frère et moi jouons dans le jardin." }
+    ],
+    vocab: [
+      { forms: ["familia"], lemma: "la familia", meaning: "la famille", extra: "nom féminin" },
+      { forms: ["padres"], lemma: "el padre", meaning: "le père", extra: "pluriel : los padres = les parents" },
+      { forms: ["madre"], lemma: "la madre", meaning: "la mère", extra: "nom féminin" },
+      { forms: ["hermano"], lemma: "el hermano", meaning: "le frère", extra: "nom masculin" },
+      { forms: ["abuelo", "abuelos"], lemma: "el abuelo", meaning: "le grand-père", extra: "pluriel : los abuelos = les grands-parents" },
+      { forms: ["abuela"], lemma: "la abuela", meaning: "la grand-mère", extra: "nom féminin" },
+      { forms: ["cocina"], lemma: "cocinar", meaning: "cuisiner", extra: "verbe régulier en -ar" },
+      { forms: ["cuenta"], lemma: "contar", meaning: "raconter", extra: "verbe irrégulier : o → ue" },
+      { forms: ["jugamos"], lemma: "jugar", meaning: "jouer", extra: "verbe irrégulier : u → ue" },
+      { forms: ["jardín"], lemma: "el jardín", meaning: "le jardin", extra: "nom masculin · pluriel : los jardines" }
+    ],
+    questions: [
+      { q: "Avec qui Lucía vit-elle ?", opts: ["Avec ses parents et son frère", "Avec ses grands-parents", "Avec sa sœur et son cousin"], a: 0, e: "« Vivo con mis padres y mi hermano pequeño. »" },
+      { q: "Que fait la famille le dimanche ?", opts: ["Elle mange ensemble chez les grands-parents", "Elle va au marché tous ensemble", "Elle joue au football dans le parc"], a: 0, e: "« Los domingos comemos juntos en casa de mis abuelos. »" },
+      { q: "Que fait le grand-père ?", opts: ["Il raconte des histoires amusantes", "Il cuisine très bien", "Il travaille comme professeur"], a: 0, e: "« Mi abuelo cuenta historias divertidas. »" }
+    ]
+  },
+  {
+    id: "madrid",
+    title: "Un día en Madrid",
+    level: "Intermédiaire",
+    summary: "Ana et Carlos passent une journée dans le centre de Madrid.",
+    lines: [
+      { la: "Madrid es la capital de España y tiene más de tres millones de habitantes.", fr: "Madrid est la capitale de l'Espagne et compte plus de trois millions d'habitants." },
+      { la: "Por la mañana, Ana y su amigo Carlos pasean por el centro de la ciudad.", fr: "Le matin, Ana et son ami Carlos se promènent dans le centre-ville." },
+      { la: "Primero visitan el Museo del Prado, donde admiran cuadros famosos.", fr: "D'abord, ils visitent le musée du Prado, où ils admirent des tableaux célèbres." },
+      { la: "Después del museo, toman un refresco en una terraza de la Plaza Mayor.", fr: "Après le musée, ils prennent un rafraîchissement à la terrasse d'un café de la Plaza Mayor." },
+      { la: "Carlos quiere comprar un regalo para su hermana, así que entran en una tienda del centro.", fr: "Carlos veut acheter un cadeau pour sa sœur, alors ils entrent dans un magasin du centre." },
+      { la: "Por la tarde, cuando empieza a llover, los dos deciden volver a casa en metro.", fr: "L'après-midi, quand il commence à pleuvoir, tous les deux décident de rentrer à la maison en métro." },
+      { la: "Al final del día, Ana vuelve a casa contenta y cansada, pero muy feliz.", fr: "En fin de journée, Ana rentre à la maison contente et fatiguée, mais très heureuse." }
+    ],
+    vocab: [
+      { forms: ["capital"], lemma: "la capital", meaning: "la capitale", extra: "nom féminin" },
+      { forms: ["ciudad"], lemma: "la ciudad", meaning: "la ville", extra: "nom féminin · pluriel : las ciudades" },
+      { forms: ["pasean"], lemma: "pasear", meaning: "se promener", extra: "verbe régulier en -ar" },
+      { forms: ["visitan"], lemma: "visitar", meaning: "visiter", extra: "verbe régulier en -ar" },
+      { forms: ["museo"], lemma: "el museo", meaning: "le musée", extra: "nom masculin" },
+      { forms: ["cuadros"], lemma: "el cuadro", meaning: "le tableau", extra: "nom masculin" },
+      { forms: ["tienda"], lemma: "la tienda", meaning: "le magasin", extra: "nom féminin" },
+      { forms: ["empieza"], lemma: "empezar", meaning: "commencer", extra: "verbe irrégulier : e → ie" },
+      { forms: ["llover"], lemma: "llover", meaning: "pleuvoir", extra: "verbe irrégulier : o → ue" },
+      { forms: ["vuelve"], lemma: "volver", meaning: "revenir, rentrer", extra: "verbe irrégulier : o → ue" }
+    ],
+    questions: [
+      { q: "Que font Ana et Carlos le matin ?", opts: ["Ils se promènent dans le centre-ville", "Ils prennent un train pour Tolède", "Ils travaillent dans un musée"], a: 0, e: "« Por la mañana, Ana y su amigo Carlos pasean por el centro de la ciudad. »" },
+      { q: "Où prennent-ils un rafraîchissement ?", opts: ["À la terrasse d'un café de la Plaza Mayor", "Au musée du Prado", "Dans un magasin du centre"], a: 0, e: "« Después del museo, toman un refresco en una terraza de la Plaza Mayor. »" },
+      { q: "Pourquoi entrent-ils dans un magasin ?", opts: ["Pour acheter un cadeau pour la sœur de Carlos", "Pour éviter la pluie qui commence", "Pour demander le chemin du métro"], a: 0, e: "« Carlos quiere comprar un regalo para su hermana, así que entran en una tienda del centro. »" }
+    ]
+  },
+  {
+    id: "viaje",
+    title: "Preparativos de viaje",
+    level: "Intermédiaire",
+    summary: "Luis et Elena organisent un voyage à Barcelone.",
+    lines: [
+      { la: "Luis y Elena preparan un viaje a Barcelona para el mes que viene.", fr: "Luis et Elena préparent un voyage à Barcelone pour le mois prochain." },
+      { la: "Como los billetes de avión son caros, buscan ofertas en internet.", fr: "Comme les billets d'avion sont chers, ils cherchent des offres sur Internet." },
+      { la: "Elena quiere visitar la Sagrada Familia y pasear por el barrio gótico.", fr: "Elena veut visiter la Sagrada Família et se promener dans le quartier gothique." },
+      { la: "Luis prefiere conocer las playas de la costa y probar la comida típica.", fr: "Luis préfère découvrir les plages de la côte et goûter la cuisine typique." },
+      { la: "Los dos necesitan reservar un hotel cerca del centro, pero no quieren gastar demasiado.", fr: "Tous les deux doivent réserver un hôtel près du centre, mais ils ne veulent pas dépenser trop." },
+      { la: "Por eso miran apartamentos baratos y comparan los precios con calma.", fr: "C'est pourquoi ils regardent des appartements bon marché et comparent les prix calmement." },
+      { la: "Al final encuentran una habitación pequeña y luminosa y ya hablan de los lugares que van a visitar.", fr: "Finalement, ils trouvent une chambre petite et lumineuse et parlent déjà des lieux qu'ils vont visiter." }
+    ],
+    vocab: [
+      { forms: ["viaje"], lemma: "el viaje", meaning: "le voyage", extra: "nom masculin" },
+      { forms: ["billetes"], lemma: "el billete", meaning: "le billet", extra: "nom masculin" },
+      { forms: ["avión"], lemma: "el avión", meaning: "l'avion", extra: "nom masculin · pluriel : los aviones" },
+      { forms: ["caros"], lemma: "caro", meaning: "cher", extra: "adjectif · f. : cara · m. pl. : caros" },
+      { forms: ["buscan"], lemma: "buscar", meaning: "chercher", extra: "verbe régulier en -ar" },
+      { forms: ["playas"], lemma: "la playa", meaning: "la plage", extra: "nom féminin" },
+      { forms: ["hotel"], lemma: "el hotel", meaning: "l'hôtel", extra: "nom masculin · pluriel : los hoteles" },
+      { forms: ["precios"], lemma: "el precio", meaning: "le prix", extra: "nom masculin" },
+      { forms: ["encuentran"], lemma: "encontrar", meaning: "trouver", extra: "verbe irrégulier : o → ue" },
+      { forms: ["visitar"], lemma: "visitar", meaning: "visiter", extra: "verbe régulier en -ar" }
+    ],
+    questions: [
+      { q: "Où Luis et Elena préparent-ils un voyage ?", opts: ["À Barcelone", "À Madrid", "À Valence"], a: 0, e: "« Luis y Elena preparan un viaje a Barcelona para el mes que viene. »" },
+      { q: "Pourquoi cherchent-ils des offres sur Internet ?", opts: ["Parce que les billets d'avion sont chers", "Parce qu'ils n'ont pas d'ordinateur", "Parce qu'ils veulent partir demain"], a: 0, e: "« Como los billetes de avión son caros, buscan ofertas en internet. »" },
+      { q: "Que souhaite faire Elena à Barcelone ?", opts: ["Visiter la Sagrada Familia et le quartier gothique", "Découvrir les plages et la cuisine locale", "Réserver un hôtel près de la gare"], a: 0, e: "« Elena quiere visitar la Sagrada Familia y pasear por el barrio gótico. »" }
+    ]
+  }
+  ];
+
+  const VIEWS = {
+    dashboard: "view-dashboard",
+    exercices: "tab-q",
+    declinaisons: "tab-d",
+    conjugaisons: "tab-c",
+    vocabulaire: "view-vocab",
+    lectiones: "view-lect"
+  };
+  const VIEW_TITLES = {
+    dashboard: "Tableau de bord",
+    exercices: "Exercices",
+    declinaisons: "Grammaire",
+    conjugaisons: "Conjugaison",
+    vocabulaire: "Vocabulaire",
+    lectiones: "Lectures"
+  };
+  let currentView = "dashboard";
+  let spoilerActive = false;
+
+  /* ========================================================================
+     0 bis. COQUILLE, TABLEAU DE BORD, SRS, LECTIONES & ROUTAGE
+     ======================================================================== */
+  const vocab = {
+    mode: "overview",
+    queue: [],
+    current: null,
+    flipped: false,
+    sessionDone: 0,
+    filter: "all",
+    search: ""
+  };
+  const lectState = { current: null };
+  const sheetEl = $("#sheet");
+
+  function updateShell() {
+    const lvl = getLevelInfo();
+    const stats = getDeckStats();
+    const xpEl = $("#pillXP");
+    if (!xpEl) return;
+    $("#pillStreak").textContent = `🔥 ${State.streak} j`;
+    xpEl.textContent = `✦ ${State.xp} XP`;
+    $("#pillDue").textContent = `🃏 ${stats.due} à revoir`;
+    const bd = $("#badgeDue"); if (bd) bd.textContent = String(stats.due);
+    const bl = $("#badgeLevel"); if (bl) bl.textContent = `Niv. ${lvl.level}`;
+    const sl = $("#sideLevel"); if (sl) sl.textContent = String(lvl.level);
+    const sm = $("#sideMeter"); if (sm) sm.style.width = `${lvl.pct}%`;
+    const sx = $("#sideXP"); if (sx) sx.textContent = `${lvl.into} / ${LEVEL_XP} XP · ${State.xp} au total`;
+    const done = READINGS.filter((r) => State.lectDone[r.id]).length;
+    const blect = $("#badgeLect"); if (blect) blect.textContent = `${done}/${READINGS.length}`;
+  }
+
+  function showView(name, opts = {}) {
+    if (!VIEWS[name]) name = "dashboard";
+    currentView = name;
+    Object.entries(VIEWS).forEach(([key, id]) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("hide", key !== name);
+    });
+    document.querySelectorAll("[data-view]").forEach((btn) => {
+      const on = btn.dataset.view === name;
+      btn.classList.toggle("on", on);
+      if (on) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    });
+    if (name === "dashboard") renderDashboard();
+    else if (name === "vocabulaire") renderVocab();
+    else if (name === "lectiones") renderLectiones();
+    if (!opts.fromHash) {
+      try { history.replaceState(null, "", `#${name}`); } catch (_) {}
+    }
+    if (!opts.keepScroll) window.scrollTo(0, 0);
+    document.title = `${VIEW_TITLES[name] || "Español"} · LinguaVault Español`;
+  }
+
+  /* ---------- Tableau de bord ---------- */
+  function renderDashboard() {
+    const mount = $("#view-dashboard");
+    if (!mount) return;
+    const lvl = getLevelInfo();
+    const stats = getDeckStats();
+    const qcmAcc = State.qcm.seen ? Math.round((State.qcm.correct / State.qcm.seen) * 100) : null;
+    const decAcc = State.drills.decSeen ? Math.round((State.drills.decCorrect / State.drills.decSeen) * 100) : null;
+    const verbAcc = State.drills.verbSeen ? Math.round((State.drills.verbCorrect / State.drills.verbSeen) * 100) : null;
+    const lectDone = READINGS.filter((r) => State.lectDone[r.id]).length;
+    const todayXp = Number(State.studyDays[dayKey()]) || 0;
+    const h = new Date().getHours();
+    const greeting = h < 12 ? "Bonjour" : h < 18 ? "Bel après-midi" : "Bonsoir";
+
+    const days = [];
+    let maxXp = 1;
+    let total14 = 0;
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() - i);
+      const key = dayKey(d);
+      const xp = Number(State.studyDays[key]) || 0;
+      maxXp = Math.max(maxXp, xp);
+      total14 += xp;
+      days.push({
+        xp,
+        isToday: i === 0,
+        label: d.toLocaleDateString("fr-FR", { weekday: "narrow" }),
+        full: d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })
+      });
+    }
+    const bars = days.map((d) => {
+      const height = d.xp > 0 ? Math.max(7, Math.round((d.xp / maxXp) * 100)) : 2;
+      return `<div class="chart-col ${d.isToday ? "is-today" : ""}" title="${esc(d.full)} · ${d.xp} XP"><div class="chart-bar" style="height:${height}%"></div><span class="chart-day">${d.isToday ? "auj." : esc(d.label)}</span></div>`;
+    }).join("");
+
+    const misses = Object.entries(State.misses || {})
+      .sort((a, b) => (b[1].count || 0) - (a[1].count || 0))
+      .slice(0, 8);
+    const missesHtml = misses.length
+      ? misses.map(([id, m]) => `<div class="weak-item">
+          <div class="weak-main"><b>${esc(m.label || id)}</b><small>${esc(m.sub || "")}</small></div>
+          <span class="weak-count">×${m.count || 1}</span>
+        </div>`).join("")
+      : `<div class="empty-state"><b>Rien à consolider pour l'instant.</b><br>Les erreurs du QCM, des ateliers et des cartes SRS apparaîtront ici.</div>`;
+
+    const recs = [];
+    if (stats.due > 0) recs.push({ action: "review-due", title: `Réviser ${stats.due} carte${stats.due > 1 ? "s" : ""} due${stats.due > 1 ? "s" : ""}`, sub: "Répétition espacée · priorité du jour", glyph: "🃏" });
+    else if (stats.fresh > 0) recs.push({ action: "review-new", title: "Découvrir 10 nouvelles cartes", sub: `${stats.fresh} mots et règles à apprendre`, glyph: "✦" });
+    recs.push({ action: "quick-qcm", title: "QCM rapide · 10 questions", sub: "Toutes catégories, correction immédiate", glyph: "✍" });
+    recs.push({ action: "goto-drill", target: "gram-drill", title: "Atelier grammaire", sub: "Articles, accord et pluriel", glyph: "▦" });
+    const nextReading = READINGS.find((r) => !State.lectDone[r.id]);
+    if (nextReading) recs.push({ action: "open-reading", id: nextReading.id, title: `Lire « ${nextReading.title} »`, sub: `${nextReading.level} · ${nextReading.lines.length} lignes`, glyph: "📖" });
+    const recHtml = recs.slice(0, 4).map((r) => `<button type="button" class="rec-item" data-action="${r.action}"${r.target ? ` data-target="${r.target}"` : ""}${r.id ? ` data-id="${esc(r.id)}"` : ""}>
+      <span class="rec-dot" aria-hidden="true"></span>
+      <span class="rec-copy"><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></span>
+      <span class="rec-arrow" aria-hidden="true">→</span>
+    </button>`).join("");
+
+    mount.innerHTML = `
+      <div class="page-head">
+        <div>
+          <h1 id="dashTitle">${greeting} — prêt à progresser ?</h1>
+          <p>${todayXp > 0 ? `Déjà ${todayXp} XP aujourd'hui. Continue sur ta lancée.` : "Un petit pas aujourd'hui, un grand chemin demain."}</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="primary" data-action="${stats.due ? "review-due" : "review-new"}">${stats.due ? "Réviser maintenant" : "Commencer une session"}</button>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card">
+          <div class="stat-label">Niveau</div>
+          <div class="stat-value">${lvl.level} <small>· ${lvl.into}/${LEVEL_XP} XP</small></div>
+          <div class="stat-sub">Encore ${lvl.remaining} XP pour le niveau ${lvl.level + 1}.</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Série</div>
+          <div class="stat-value">${State.streak} <small>jour${State.streak > 1 ? "s" : ""}</small></div>
+          <div class="stat-sub">Aujourd'hui : ${todayXp} XP · total ${State.xp} XP.</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">QCM</div>
+          <div class="stat-value">${qcmAcc === null ? "—" : `${qcmAcc} %`}</div>
+          <div class="stat-sub">${State.qcm.correct} / ${State.qcm.seen} bonnes réponses · ${State.qcm.sessions} série${State.qcm.sessions > 1 ? "s" : ""}.</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Cartes SRS</div>
+          <div class="stat-value">${stats.due} <small>à revoir</small></div>
+          <div class="stat-sub">${stats.mature} maîtrisées · ${stats.fresh} nouvelles · ${stats.total} au total.</div>
+        </article>
+      </div>
+
+      <div class="dash-grid">
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+          <section class="panel">
+            <div class="panel-head"><h2>Prochaines étapes</h2><span>recommandé</span></div>
+            <div class="panel-body"><div class="rec-list">${recHtml}</div></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h2>Activité · 14 jours</h2><span>${total14} XP</span></div>
+            <div class="panel-body">
+              <div class="chart">${bars}</div>
+              <div class="chart-legend"><span>Il y a 14 jours</span><span>Aujourd'hui</span></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h2>Points à consolider</h2>${misses.length ? `<button type="button" class="ghost" data-action="clear-misses" style="padding:5px 9px;font-size:.66rem">Effacer</button>` : "<span>faiblesses</span>"}</div>
+            <div class="panel-body"><div class="weak-list">${missesHtml}</div></div>
+          </section>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+          <section class="panel">
+            <div class="panel-head"><h2>Détails</h2><span>progression</span></div>
+            <div class="panel-body">
+              <div class="weak-list">
+                <div class="weak-item"><div class="weak-main"><b>Grammaire</b><small>${State.drills.decSeen ? `${decAcc} % de réussite` : "Pas encore essayé"}</small></div><span class="weak-count">${State.drills.decSeen}</span></div>
+                <div class="weak-item"><div class="weak-main"><b>Conjugaison</b><small>${State.drills.verbSeen ? `${verbAcc} % de réussite` : "Pas encore essayé"}</small></div><span class="weak-count">${State.drills.verbSeen}</span></div>
+                <div class="weak-item"><div class="weak-main"><b>Lectures</b><small>${lectDone} / ${READINGS.length} textes lus</small></div><span class="weak-count">${lectDone}</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h2>Mes données</h2><span>local</span></div>
+            <div class="panel-body" style="display:flex;flex-direction:column;gap:7px">
+              <button type="button" class="ghost" data-action="export" style="justify-content:flex-start">⇩ Exporter ma progression</button>
+              <button type="button" class="ghost" data-action="import" style="justify-content:flex-start">⇧ Importer une sauvegarde</button>
+              <button type="button" class="danger" data-action="reset" style="justify-content:flex-start">⌫ Tout réinitialiser</button>
+              <p style="margin:6px 0 0;color:var(--mu-2);font-size:.66rem;line-height:1.45">Tout est stocké dans ton navigateur. Aucun compte, aucun serveur, aucune connexion requise.</p>
+            </div>
+          </section>
+        </div>
+      </div>`;
+  }
+
+  /* ---------- SRS ---------- */
+  const KIND_LABELS = { nom: "Nom", verbe: "Verbe", adjectif: "Adjectif", grammaire: "Grammaire", lecture: "Lecture", expression: "Expression" };
+
+  function cardStatus(card) {
+    const s = State.srs[card.id];
+    if (!s) return { label: "Nouvelle", cls: "new", due: "—" };
+    if (Number(s.due) <= Date.now()) return { label: "À revoir", cls: "due", due: "maintenant" };
+    if ((s.interval || 0) >= 21) return { label: "Maîtrisée", cls: "mature", due: formatSpan(s.due - Date.now()) };
+    return { label: "En cours", cls: "learning", due: formatSpan(s.due - Date.now()) };
+  }
+
+  function renderDeckTable() {
+    const body = $("#deckRows");
+    if (!body) return;
+    const query = norm(vocab.search);
+    const all = allCards();
+    const rows = all.filter((c) => {
+      if (vocab.filter !== "all" && c.kind !== vocab.filter) return false;
+      if (!query) return true;
+      return norm(`${c.front} ${c.back} ${c.extra || ""}`).includes(query);
+    });
+    body.innerHTML = rows.map((c) => {
+      const st = cardStatus(c);
+      const speak = c.speak
+        ? `<button type="button" class="speak-btn" data-action="speak" data-text="${esc(c.speak)}" title="Écouter" aria-label="Écouter ${esc(c.front)}">🔊</button>`
+        : `<span style="color:var(--mu-2)">—</span>`;
+      const remove = c.id.startsWith("mined:")
+        ? `<button type="button" class="speak-btn" data-action="delete-card" data-id="${esc(c.id)}" title="Retirer cette carte" aria-label="Retirer ${esc(c.front)} du deck">🗑</button>`
+        : "";
+      return `<tr>
+        <td><div class="deck-latin">${esc(c.front)}</div><div style="color:var(--mu);font-size:.68rem">${esc(c.back)}</div></td>
+        <td style="color:var(--mu);font-size:.7rem">${esc(c.extra || "")}</td>
+        <td><span class="status ${st.cls}">${st.label}</span></td>
+        <td style="color:var(--mu-2);font-size:.68rem">${st.due}</td>
+        <td style="text-align:right;white-space:nowrap">${speak}${remove}</td>
+      </tr>`;
+    }).join("") || `<tr><td colspan="5"><div class="empty-state">Aucune carte ne correspond à cette recherche.</div></td></tr>`;
+    const count = $("#deckCount");
+    if (count) count.textContent = `${rows.length} / ${all.length} cartes`;
+  }
+
+  function renderVocab() {
+    const mount = $("#view-vocab");
+    if (!mount) return;
+    if (vocab.mode === "review") { mount.innerHTML = renderReview(); return; }
+
+    const stats = getDeckStats();
+    const filters = [
+      ["all", "Tout"], ["nom", "Noms"], ["verbe", "Verbes"],
+      ["adjectif", "Adjectifs"], ["grammaire", "Grammaire"], ["lecture", "Lecture"]
+    ];
+    mount.innerHTML = `
+      <div class="page-head">
+        <div>
+          <h1 id="vocabTitle">Vocabulaire</h1>
+          <p>${stats.total} cartes · répétition espacée SM-2. Les intervalles s'allongent quand tu réponds bien, les oublis reviennent vite.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="primary" data-action="review-due" ${stats.due ? "" : "disabled"}>Réviser ${stats.due} due${stats.due > 1 ? "s" : ""}</button>
+          <button type="button" class="ghost" data-action="review-new" ${stats.fresh ? "" : "disabled"}>Nouvelles cartes</button>
+        </div>
+      </div>
+
+      <div class="srs-shell">
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-label">À revoir</div><div class="stat-value">${stats.due}</div><div class="stat-sub">prêtes maintenant</div></article>
+          <article class="stat-card"><div class="stat-label">Nouvelles</div><div class="stat-value">${stats.fresh}</div><div class="stat-sub">jamais étudiées</div></article>
+          <article class="stat-card"><div class="stat-label">Maîtrisées</div><div class="stat-value">${stats.mature}</div><div class="stat-sub">intervalle ≥ 21 jours</div></article>
+          <article class="stat-card"><div class="stat-label">Étudiées</div><div class="stat-value">${stats.studied}</div><div class="stat-sub">sur ${stats.total} cartes</div></article>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Parcourir le deck</h2><span id="deckCount">${stats.total} / ${stats.total} cartes</span></div>
+          <div class="deck-tools">
+            <input id="deckSearch" class="search-input" type="search" placeholder="Rechercher un mot, un sens…" value="${esc(vocab.search)}" autocomplete="off">
+            ${filters.map(([id, label]) => `<button type="button" class="chip ${vocab.filter === id ? "on" : ""}" data-action="deck-filter" data-filter="${id}">${label}</button>`).join("")}
+          </div>
+          <div class="deck-wrap">
+            <table class="deck-table">
+              <thead><tr><th>Mot / sens</th><th>Détail</th><th>État</th><th>Prochaine</th><th></th></tr></thead>
+              <tbody id="deckRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>`;
+    renderDeckTable();
+  }
+
+  function renderReview() {
+    if (!vocab.current) {
+      return `<div class="srs-shell">
+        <div class="srs-card">
+          <div class="srs-kind">Session terminée</div>
+          <div class="srs-front">¡Muy bien! ✨</div>
+          <div class="srs-extra">${vocab.sessionDone} carte${vocab.sessionDone > 1 ? "s" : ""} révisée${vocab.sessionDone > 1 ? "s" : ""}. Les prochaines révisions sont déjà programmées.</div>
+          <div class="srs-controls">
+            <button type="button" class="primary" data-action="review-due">Réviser encore</button>
+            <button type="button" class="ghost" data-action="review-new">Nouvelles cartes</button>
+            <button type="button" class="ghost" data-action="srs-back">Retour au deck</button>
+          </div>
+        </div>
+      </div>`;
+    }
+    const card = allCards().find((c) => c.id === vocab.current);
+    if (!card) {
+      vocab.queue.shift();
+      vocab.current = vocab.queue[0] || null;
+      return renderReview();
+    }
+    const labels = predictLabels(card.id);
+    const kind = KIND_LABELS[card.kind] || "Carte";
+    const front = esc(card.front);
+    const back = esc(card.back);
+    const extra = esc(card.extra || "");
+    const speakHtml = card.speak
+      ? `<button type="button" class="speak-btn" data-action="speak" data-text="${esc(card.speak)}" title="Écouter (R)" aria-label="Écouter">🔊</button>`
+      : "";
+    const ratingRow = `<div class="rating-row">
+      <button type="button" class="rating again" data-action="rate" data-rating="again"><b>✗ À revoir</b><small>1 · ${labels.again}</small></button>
+      <button type="button" class="rating hard" data-action="rate" data-rating="hard"><b>≈ Difficile</b><small>2 · ${labels.hard}</small></button>
+      <button type="button" class="rating good" data-action="rate" data-rating="good"><b>✓ Bien</b><small>3 · ${labels.good}</small></button>
+      <button type="button" class="rating easy" data-action="rate" data-rating="easy"><b>★ Facile</b><small>4 · ${labels.easy}</small></button>
+    </div>
+    <div class="srs-hint">Espace pour retourner · 1–4 pour noter · R pour écouter</div>`;
+
+    return `<div class="srs-shell">
+      <div class="srs-top">
+        <button type="button" class="ghost" data-action="srs-back">← Retour au deck</button>
+        <span>Session : <b>${vocab.sessionDone + 1}</b> · Reste : <b>${Math.max(0, vocab.queue.length - 1)}</b></span>
+      </div>
+      <div class="srs-card">
+        <span class="srs-kind">${kind}</span>
+        <div class="srs-front">${front}</div>
+        ${speakHtml}
+        ${vocab.flipped
+          ? `<div class="srs-back"><div class="srs-answer">${back}</div>${extra ? `<div class="srs-extra">${extra}</div>` : ""}</div>`
+          : `<div class="srs-hint">Réfléchis, puis retourne la carte.</div>`}
+      </div>
+      ${vocab.flipped
+        ? ratingRow
+        : `<div class="srs-controls"><button type="button" class="primary" data-action="flip">Afficher la réponse</button></div>`}
+    </div>`;
+  }
+
+  function startReview(kind) {
+    let ids = [];
+    if (kind === "due") ids = getDueCards().map((c) => c.id);
+    else if (kind === "new") ids = getNewCards(10).map((c) => c.id);
+    if (!ids.length) {
+      toast(kind === "due" ? "Aucune carte due — tout est à jour ✨" : "Toutes les cartes sont déjà dans ton deck.", "ok");
+      return;
+    }
+    vocab.queue = sh(ids.slice());
+    vocab.sessionDone = 0;
+    vocab.mode = "review";
+    vocab.flipped = false;
+    vocab.current = vocab.queue[0] || null;
+    if (currentView !== "vocabulaire") showView("vocabulaire");
+    else renderVocab();
+    window.scrollTo(0, 0);
+  }
+
+  function handleRate(rating) {
+    if (!vocab.current || !vocab.flipped) return;
+    const cardId = vocab.current;
+    rateSrsCard(cardId, rating);
+    vocab.sessionDone += 1;
+    vocab.queue.shift();
+    if (rating === "again" && vocab.queue.length) vocab.queue.push(cardId);
+    vocab.current = vocab.queue[0] || null;
+    vocab.flipped = false;
+    renderVocab();
+    updateShell();
+  }
+
+  /* ---------- Lectures ---------- */
+  function tokenizeLine(text, vocabList, readingId) {
+    const formMap = new Map();
+    vocabList.forEach((v, idx) => (v.forms || []).forEach((f) => formMap.set(f.toLowerCase(), idx)));
+    const keys = [...formMap.keys()].sort((a, b) => b.length - a.length);
+    if (!keys.length) return esc(text);
+    const re = new RegExp(`\\b(${keys.map(escapeRegExp).join("|")})\\b`, "gi");
+    let out = esc(text).replace(re, (m) => `\u0000${formMap.get(m.toLowerCase())}\u0001${m}\u0002`);
+    out = out.replace(/\u0000(\d+)\u0001([\s\S]*?)\u0002/g, (_, idx, m) => `<button type="button" class="gloss" data-action="gloss" data-reading="${esc(readingId)}" data-vocab="${idx}">${m}</button>`);
+    return out;
+  }
+
+  function renderLectiones() {
+    const mount = $("#view-lect");
+    if (!mount) return;
+    const r = READINGS.find((x) => x.id === lectState.current);
+    if (!r) {
+      const cards = READINGS.map((rd) => {
+        const done = !!State.lectDone[rd.id];
+        const ans = State.lectAnswers[rd.id] || {};
+        const good = rd.questions.filter((q, i) => ans[i] === q.a).length;
+        return `<button type="button" class="reading-card" data-action="open-reading" data-id="${esc(rd.id)}">
+          <div class="reading-card-top"><span class="reading-level">${esc(rd.level)}</span>${done ? `<span class="status mature">Lue ✓</span>` : `<span class="status new">À lire</span>`}</div>
+          <h3>${esc(rd.title)}</h3>
+          <p>${esc(rd.summary)}</p>
+          <small>${rd.lines.length} lignes · ${rd.questions.length} questions${done ? ` · ${good}/${rd.questions.length} ✓` : ""}</small>
+        </button>`;
+      }).join("");
+      mount.innerHTML = `
+        <div class="page-head">
+          <div>
+            <h1 id="lectTitle">Lectures</h1>
+            <p>Quatre textes espagnols gradués pour lire en contexte. Clique sur un mot souligné pour voir son sens et l'ajouter à ton deck SRS.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="ghost" data-action="review-new">Réviser du vocabulaire</button>
+          </div>
+        </div>
+        <div class="reading-grid">${cards}</div>`;
+      return;
+    }
+
+    const done = !!State.lectDone[r.id];
+    const showFr = !!State.prefs.translation;
+    const answers = State.lectAnswers[r.id] || {};
+    const lines = r.lines.map((ln) => `<div class="reading-line">
+      <div class="la">${tokenizeLine(ln.la, r.vocab, r.id)}</div>
+      <div class="fr">${esc(ln.fr)}</div>
+    </div>`).join("");
+    const questions = r.questions.map((q, qi) => {
+      const picked = answers[qi];
+      const answered = picked !== undefined;
+      const opts = q.opts.map((opt, oi) => {
+        let cls = "";
+        if (answered) {
+          if (oi === q.a) cls = "ok";
+          else if (oi === picked) cls = "ko";
+        }
+        return `<button type="button" class="${cls}" data-action="answer" data-reading="${esc(r.id)}" data-qi="${qi}" data-oi="${oi}" ${answered ? "disabled" : ""}>${esc(opt)}</button>`;
+      }).join("");
+      return `<div class="reading-q">
+        <div>${qi + 1}. ${esc(q.q)}</div>
+        <div class="reading-q-opts">${opts}</div>
+        ${answered ? `<div class="reading-q-fb">${picked === q.a ? "✓ Exact !" : `✗ Réponse : ${esc(q.opts[q.a])}.`} ${esc(q.e || "")}</div>` : ""}
+      </div>`;
+    }).join("");
+
+    mount.innerHTML = `
+      <div class="reading-detail">
+        <div class="srs-top">
+          <button type="button" class="ghost" data-action="close-reading">← Toutes les lectures</button>
+          <span>${esc(r.level)} · ${r.lines.length} lignes · ${r.questions.length} questions</span>
+        </div>
+        <article class="reading-paper ${showFr ? "show-translation" : ""}">
+          <h2 id="lectTitle">${esc(r.title)}</h2>
+          <div class="reading-meta">${esc(r.summary)}</div>
+          <div class="reading-lines">${lines}</div>
+          <div class="reading-actions">
+            <button type="button" class="primary" data-action="read-all" data-id="${esc(r.id)}">🔊 Écouter le texte</button>
+            <button type="button" class="ghost" data-action="toggle-translation">${showFr ? "Masquer la traduction" : "Afficher la traduction"}</button>
+            <button type="button" class="${done ? "ghost" : "primary"}" data-action="mark-read" data-id="${esc(r.id)}" ${done ? "disabled" : ""}>${done ? "Lecture terminée ✓" : "Marquer comme lue · +15 XP"}</button>
+          </div>
+          <div class="reading-quiz">
+            <h3 style="margin:0">Compréhension</h3>
+            ${questions}
+          </div>
+        </article>
+      </div>`;
+    closeWordPop();
+  }
+
+  function showWordPop(el) {
+    const r = READINGS.find((x) => x.id === el.dataset.reading);
+    if (!r) return;
+    const v = r.vocab[Number(el.dataset.vocab)];
+    if (!v) return;
+    const pop = $("#wordPop");
+    if (!pop) return;
+    pop.innerHTML = `
+      <div class="wp-lemma">${esc(v.lemma)}</div>
+      <div class="wp-meaning">${esc(v.meaning)}</div>
+      <div class="wp-extra">${esc(v.extra || "")}</div>
+      <div class="wp-actions">
+        <button type="button" class="primary" data-action="mine" data-reading="${esc(r.id)}" data-vocab="${el.dataset.vocab}">+ Ajouter au deck</button>
+        <button type="button" class="ghost" data-action="speak" data-text="${esc(v.forms[0] || v.lemma)}">🔊 Écouter</button>
+      </div>`;
+    pop.classList.add("show");
+    const rect = el.getBoundingClientRect();
+    const width = Math.min(330, window.innerWidth - 24);
+    const left = Math.min(window.innerWidth - width - 12, Math.max(12, rect.left + rect.width / 2 - width / 2));
+    const height = pop.offsetHeight || 150;
+    let top = rect.bottom + 8;
+    if (top + height > window.innerHeight - 12) top = Math.max(12, rect.top - height - 8);
+    pop.style.left = `${left}px`;
+    pop.style.top = `${top}px`;
+    setTimeout(() => {
+      const off = (ev) => {
+        if (!pop.contains(ev.target)) {
+          closeWordPop();
+          document.removeEventListener("pointerdown", off, true);
+        }
+      };
+      document.addEventListener("pointerdown", off, true);
+    }, 0);
+  }
+
+  function closeWordPop() {
+    const pop = $("#wordPop");
+    if (pop) pop.classList.remove("show");
+  }
+
+  function mineVocab(readingId, vocabIndex) {
+    const r = READINGS.find((x) => x.id === readingId);
+    if (!r) return;
+    const v = r.vocab[Number(vocabIndex)];
+    if (!v) return;
+    const id = `mined:${slugify(v.lemma)}`;
+    if (allCards().some((c) => c.id === id)) { toast("Ce mot est déjà dans ton deck.", ""); return; }
+    State.customCards.push({
+      id,
+      front: v.lemma,
+      back: v.meaning,
+      extra: `${v.extra || "Lectiones"} · ${r.title}`,
+      kind: "lecture",
+      speak: v.forms[0] || v.lemma
+    });
+    saveState();
+    updateShell();
+    toast(`« ${v.lemma} » ajouté à ton deck ✓`, "ok");
+  }
+
+  function answerQuestion(readingId, qi, oi) {
+    const r = READINGS.find((x) => x.id === readingId);
+    if (!r) return;
+    const q = r.questions[qi];
+    if (!q) return;
+    State.lectAnswers[readingId] = State.lectAnswers[readingId] || {};
+    if (State.lectAnswers[readingId][qi] !== undefined) return;
+    State.lectAnswers[readingId][qi] = oi;
+    if (oi === q.a) {
+      recordStudyActivity(5);
+    } else {
+      recordMiss(`lect:${readingId}:${qi}`, q.q, q.opts[q.a], "lecture");
+      recordStudyActivity(1);
+    }
+    saveState();
+    renderLectiones();
+  }
+
+  function markReadingDone(id) {
+    if (State.lectDone[id]) return;
+    State.lectDone[id] = true;
+    saveState();
+    recordStudyActivity(15);
+    renderLectiones();
+    updateShell();
+    toast("Lecture terminée · +15 XP", "ok");
+  }
+
+  /* ---------- Dialogues, sauvegarde, raccourcis ---------- */
+  function openSheet(title, bodyHtml, actionsHtml = "") {
+    if (!sheetEl) return;
+    sheetEl.innerHTML = `<div class="sheet-head"><h2 id="sheetTitle">${esc(title)}</h2><button type="button" class="sheet-close" data-action="close-sheet" aria-label="Fermer">×</button></div>
+      <div class="sheet-body">${bodyHtml}</div>
+      ${actionsHtml ? `<div class="sheet-actions">${actionsHtml}</div>` : ""}`;
+    if (typeof sheetEl.showModal === "function") {
+      if (!sheetEl.open) sheetEl.showModal();
+    } else {
+      sheetEl.setAttribute("open", "");
+    }
+  }
+
+  function closeSheet() {
+    if (!sheetEl) return;
+    if (typeof sheetEl.close === "function") sheetEl.close();
+    else sheetEl.removeAttribute("open");
+  }
+
+  function openHelp() {
+    openSheet("Raccourcis clavier", `
+      <div class="key-row"><span>Choisir une réponse (QCM) ou noter une carte</span><div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></div></div>
+      <div class="key-row"><span>Valider / question suivante</span><kbd>Entrée</kbd></div>
+      <div class="key-row"><span>Retourner une carte SRS</span><kbd>Espace</kbd></div>
+      <div class="key-row"><span>Écouter le mot ou le texte</span><kbd>R</kbd></div>
+      <div class="key-row"><span>Fermer une fenêtre</span><kbd>Échap</kbd></div>
+      <div class="key-row"><span>Ouvrir cette aide</span><kbd>?</kbd></div>
+      <p style="margin:4px 0 0">Astuce : le mode spoiler masque les terminaisons des tableaux. Clique sur une terminaison masquée pour la révéler.</p>
+    `);
+  }
+
+  function exportState() {
+    const payload = { app: "linguavault-spanish", version: 1, exportedAt: new Date().toISOString(), state: State };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `linguavault-spanish-${dayKey()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("Sauvegarde exportée ✓", "ok");
+  }
+
+  function requestImport() {
+    const input = $("#importFile");
+    if (!input) return;
+    input.value = "";
+    input.click();
+  }
+
+  function openResetSheet() {
+    openSheet("Réinitialiser la progression ?",
+      `<p>Tout sera effacé sur cet appareil : XP, série, cartes SRS, points faibles et lectures terminées. Cette action est irréversible.</p>`,
+      `<button type="button" class="danger" data-action="confirm-reset">Oui, tout effacer</button>
+       <button type="button" class="ghost" data-action="close-sheet">Annuler</button>`);
+  }
+
+  function importBackup(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        const incoming = parsed && parsed.state ? parsed.state : parsed;
+        if (!incoming || typeof incoming !== "object") throw new Error("invalid");
+        State = normalizeState(incoming);
+        const savedTheme = localStorage.getItem("lv_spanish_theme");
+        if (savedTheme && THEMES.includes(savedTheme)) State.theme = savedTheme;
+        saveState();
+        applyTheme();
+        qCat = State.qcmPrefs.cat || "all";
+        qLen = Number.isFinite(Number(State.qcmPrefs.len)) ? Number(State.qcmPrefs.len) : 10;
+        if (typeof renderQcmChips === "function") renderQcmChips();
+        document.querySelectorAll("#len-chips .chip").forEach((b) => b.classList.toggle("on", Number(b.dataset.len) === qLen));
+        updateShell();
+        showView(currentView);
+        toast("Sauvegarde importée ✓", "ok");
+      } catch (_) {
+        toast("Fichier de sauvegarde invalide.", "ko");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ---------- Actions ---------- */
+  function handleAction(action, el) {
+    switch (action) {
+      case "quick-qcm": {
+        qCat = "all";
+        qLen = 10;
+        State.qcmPrefs.cat = "all";
+        State.qcmPrefs.len = 10;
+        saveState();
+        renderQcmChips();
+        document.querySelectorAll("#len-chips .chip").forEach((b) => b.classList.toggle("on", Number(b.dataset.len) === 10));
+        showView("exercices");
+        startQcm();
+        break;
+      }
+      case "goto-drill": {
+        showView("exercices");
+        const slot = el.dataset.target ? document.getElementById(`slot-${el.dataset.target}`) : null;
+        if (slot) setTimeout(() => slot.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+        break;
+      }
+      case "review-due": startReview("due"); break;
+      case "review-new": startReview("new"); break;
+      case "srs-back":
+        vocab.mode = "overview";
+        vocab.current = null;
+        vocab.queue = [];
+        vocab.flipped = false;
+        renderVocab();
+        break;
+      case "flip":
+        vocab.flipped = !vocab.flipped;
+        renderVocab();
+        break;
+      case "rate": handleRate(el.dataset.rating); break;
+      case "speak": Speech.speak(el.dataset.text || ""); break;
+      case "deck-filter":
+        vocab.filter = el.dataset.filter || "all";
+        renderVocab();
+        break;
+      case "delete-card": {
+        const id = el.dataset.id;
+        const card = State.customCards.find((c) => c.id === id);
+        State.customCards = State.customCards.filter((c) => c.id !== id);
+        delete State.srs[id];
+        saveState();
+        updateShell();
+        renderVocab();
+        toast(card ? `« ${card.front} » retiré du deck.` : "Carte retirée du deck.");
+        break;
+      }
+      case "clear-misses":
+        clearMisses();
+        renderDashboard();
+        toast("Points faibles effacés.");
+        break;
+      case "open-reading":
+        lectState.current = el.dataset.id;
+        if (currentView !== "lectiones") showView("lectiones");
+        else renderLectiones();
+        window.scrollTo(0, 0);
+        break;
+      case "close-reading":
+        lectState.current = null;
+        closeWordPop();
+        renderLectiones();
+        break;
+      case "toggle-translation":
+        State.prefs.translation = !State.prefs.translation;
+        saveState();
+        renderLectiones();
+        break;
+      case "read-all": {
+        const r = READINGS.find((x) => x.id === el.dataset.id);
+        if (r) Speech.speak(r.lines.map((l) => l.la).join(" "), 0.82);
+        break;
+      }
+      case "mark-read": markReadingDone(el.dataset.id); break;
+      case "answer": answerQuestion(el.dataset.reading, Number(el.dataset.qi), Number(el.dataset.oi)); break;
+      case "gloss": showWordPop(el); break;
+      case "mine":
+        mineVocab(el.dataset.reading, el.dataset.vocab);
+        closeWordPop();
+        break;
+      case "spoiler": setSpoiler(!spoilerActive); break;
+      case "export": exportState(); break;
+      case "import": requestImport(); break;
+      case "reset": openResetSheet(); break;
+      case "confirm-reset":
+        State = defaultState();
+        State.theme = localStorage.getItem("lv_spanish_theme") || "dark";
+        saveState();
+        location.reload();
+        break;
+      case "close-sheet": closeSheet(); break;
+      default: break;
+    }
+  }
+
+  /* ---------- Mode spoiler ---------- */
+  function setSpoiler(active) {
+    spoilerActive = active;
+    document.body.classList.toggle("spoiler-on", spoilerActive);
+    document.querySelectorAll(".end.revealed").forEach((node) => node.classList.remove("revealed"));
+    const topBtn = $("#spoiler-toggle");
+    if (topBtn) {
+      topBtn.classList.toggle("on", spoilerActive);
+      topBtn.textContent = spoilerActive ? "👁️" : "🙈";
+      const label = spoilerActive ? "Afficher les formes" : "Masquer les formes";
+      topBtn.title = label;
+      topBtn.setAttribute("aria-label", label);
+      topBtn.setAttribute("aria-pressed", String(spoilerActive));
+    }
+    document.querySelectorAll('[data-action="spoiler"]').forEach((btn) => {
+      btn.classList.toggle("on", spoilerActive);
+      btn.textContent = spoilerActive ? "👁️ Spoiler actif" : "🙈 Mode spoiler";
+    });
+  }
+
+  /* ---------- Raccourcis clavier ---------- */
+  function handleKeys(event) {
+    if (event.defaultPrevented) return;
+    if (event.key === "Escape") {
+      closeWordPop();
+      if (sheetEl && sheetEl.open) closeSheet();
+      return;
+    }
+    const target = event.target;
+    const tag = target && target.tagName ? target.tagName : "";
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (target && target.isContentEditable);
+    if (typing || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key === "?") { event.preventDefault(); openHelp(); return; }
+
+    if (currentView === "exercices") {
+      const play = $("#play");
+      if (play && !play.classList.contains("hide")) {
+        const next = $("#qcm-next");
+        if (next && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault(); next.click(); return;
+        }
+        if (event.key >= "1" && event.key <= "4") {
+          const opts = [...play.querySelectorAll("#qcm-opts .opt:not(:disabled)")];
+          const idx = Number(event.key) - 1;
+          if (opts[idx]) { event.preventDefault(); opts[idx].click(); return; }
+        }
+      }
+      return;
+    }
+
+    if (currentView === "vocabulaire" && vocab.current) {
+      const onButton = target && target.closest && target.closest("button");
+      if (!onButton && (event.key === " " || event.key === "Enter")) {
+        if (!vocab.flipped) {
+          event.preventDefault();
+          vocab.flipped = true;
+          renderVocab();
+        }
+        return;
+      }
+      if (event.key.toLowerCase() === "r") {
+        event.preventDefault();
+        const card = allCards().find((c) => c.id === vocab.current);
+        if (card) Speech.speak(card.speak || card.front);
+        return;
+      }
+      if (vocab.flipped && ["1", "2", "3", "4"].includes(event.key)) {
+        event.preventDefault();
+        handleRate(["again", "hard", "good", "easy"][Number(event.key) - 1]);
+      }
+    }
+  }
+
+  /* ---------- Branchements de la coquille ---------- */
+  function setupShell() {
+    const themeBtn = $("#themeBtn");
+    if (themeBtn) themeBtn.addEventListener("click", cycleTheme);
+    const shortcutsBtn = $("#shortcutsBtn");
+    if (shortcutsBtn) shortcutsBtn.addEventListener("click", openHelp);
+    const spoilerTop = $("#spoiler-toggle");
+    if (spoilerTop) spoilerTop.addEventListener("click", () => setSpoiler(!spoilerActive));
+
+    document.addEventListener("click", (event) => {
+      const viewBtn = event.target.closest && event.target.closest("[data-view]");
+      if (viewBtn) { showView(viewBtn.dataset.view); return; }
+      const actionEl = event.target.closest && event.target.closest("[data-action]");
+      if (actionEl) handleAction(actionEl.dataset.action, actionEl);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (spoilerActive && event.target && event.target.classList && event.target.classList.contains("end")) {
+        event.target.classList.toggle("revealed");
+      }
+    });
+
+    document.addEventListener("input", (event) => {
+      if (event.target && event.target.id === "deckSearch") {
+        vocab.search = event.target.value;
+        renderDeckTable();
+      }
+    });
+
+    document.addEventListener("keydown", handleKeys);
+
+    if (sheetEl) {
+      sheetEl.addEventListener("click", (event) => {
+        if (event.target === sheetEl) closeSheet();
+      });
+    }
+
+    const fileInput = $("#importFile");
+    if (fileInput) {
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files && fileInput.files[0];
+        importBackup(file);
+        fileInput.value = "";
+      });
+    }
+
+    window.addEventListener("hashchange", () => {
+      const name = location.hash.replace(/^#/, "");
+      if (VIEWS[name] && name !== currentView) showView(name, { fromHash: true });
+    });
+    window.addEventListener("resize", closeWordPop);
+    setSpoiler(false);
+  }
+
+  function boot() {
+    const hadSave = !!localStorage.getItem(STORAGE_KEY);
+    State = loadState();
+    const savedTheme = localStorage.getItem("lv_spanish_theme");
+    if (savedTheme && THEMES.includes(savedTheme)) State.theme = savedTheme;
+    else if (!hadSave && window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) State.theme = "light";
+    applyTheme();
+    Speech.init();
+    qCat = State.qcmPrefs.cat || "all";
+    qLen = Number.isFinite(Number(State.qcmPrefs.len)) ? Number(State.qcmPrefs.len) : 10;
+    mountAllSections();
+    setupShell();
+    updateShell();
+    updateEmptyNotes();
+    const hash = location.hash.replace(/^#/, "");
+    const initial = VIEWS[hash] ? hash : "dashboard";
+    showView(initial, { fromHash: true });
+    document.querySelectorAll("#len-chips .chip").forEach((b) => b.classList.toggle("on", Number(b.dataset.len) === qLen));
+  }
+
+  /* ========================================================================
+     1. BANQUE DE 100 QUESTIONS QCM
+     ======================================================================== */
+  const CAT_LABELS = {
+    V: "Vocabulaire",
+    D: "Genre & articles",
+    C: "Conjugaison",
+    G: "Grammaire",
+    T: "Traduction"
+  };
+
+  const RAW_Q = [
+  // V : vocabulaire (30)
+  ["V", "Que signifie « la silla » ?", "La chaise", "La table", "La porte", "La fenêtre", "Meuble pour s'asseoir."],
+  ["V", "Que signifie « el mercado » ?", "Le marché", "Le magasin", "La mairie", "L'église", ""],
+  ["V", "Que signifie « la ventana » ?", "La fenêtre", "La porte", "La cuisine", "La chambre", ""],
+  ["V", "Que signifie « el queso » ?", "Le fromage", "Le beurre", "Le gâteau", "Le poisson", ""],
+  ["V", "Que signifie « la lluvia » ?", "La pluie", "La neige", "Le vent", "Le soleil", "Phénomène météorologique lié au verbe llover."],
+  ["V", "Que signifie « el árbol » ?", "L'arbre", "La fleur", "La feuille", "La forêt", "Pluriel : los árboles ; l'accent écrit est conservé."],
+  ["V", "Que signifie « los zapatos » ?", "Les chaussures", "Les chaussettes", "Les sandales", "Les bottines", "Pour une paire, l'espagnol emploie toujours le pluriel : los zapatos."],
+  ["V", "Que signifie « el abrigo » ?", "Le manteau", "Le blouson", "La veste", "La chemise", ""],
+  ["V", "Que signifie « el trabajo » ?", "Le travail", "Le voyage", "Le repos", "Le salaire", ""],
+  ["V", "Que signifie « la empresa » ?", "L'entreprise", "La mairie", "L'hôpital", "Le collège", ""],
+  ["V", "Que signifie « la carne » ?", "La viande", "Le poisson", "Le poulet", "Le pain", "« La carne » désigne la viande en général, pas le poisson."],
+  ["V", "Que signifie « la cabeza » ?", "La tête", "La main", "La jambe", "La bouche", ""],
+  ["V", "Que signifie « el pájaro » ?", "L'oiseau", "Le cheval", "Le poisson", "Le lapin", ""],
+  ["V", "Que signifie « la vaca » ?", "La vache", "La chèvre", "La poule", "La souris", ""],
+  ["V", "Que signifie « el dormitorio » ?", "La chambre", "La terrasse", "Le grenier", "Le couloir", ""],
+  ["V", "Que signifie « la oficina » ?", "Le bureau", "L'atelier", "L'entrepôt", "Le grenier", ""],
+  ["V", "Que signifie « la nieve » ?", "La neige", "La pluie", "La glace", "Le vent", ""],
+  ["V", "Que signifie « la plaza » ?", "La place", "La rue", "La route", "L'avenue", "« La plaza » désigne aussi le centre du village ou de la ville."],
+  ["V", "Que signifie « el alumno » ?", "L'élève", "Le professeur", "Le directeur", "Le collègue", "Féminin : la alumna."],
+  ["V", "Que signifie « la manzana » ?", "La pomme", "La poire", "La fraise", "L'orange", ""],
+  ["V", "Que signifie « el agua » ?", "L'eau", "Le feu", "L'air", "La terre", "Nom féminin, mais on dit « el agua » au singulier pour raison phonétique."],
+  ["V", "Que signifie « la ciudad » ?", "La ville", "Le village", "La campagne", "Le quartier", "Pluriel : las ciudades."],
+  ["V", "Que signifie « el viento » ?", "Le vent", "La pluie", "La neige", "La tempête", ""],
+  ["V", "Que signifie « la camisa » ?", "La chemise", "La veste", "Le manteau", "La robe", ""],
+  ["V", "Que signifie « el caballo » ?", "Le cheval", "Le taureau", "Le mouton", "Le cochon", "La femelle du cheval se dit « la yegua »."],
+  ["V", "Que signifie « la cocina » ?", "La cuisine", "Le cellier", "Le salon", "La cave", ""],
+  ["V", "Que signifie « los abuelos » ?", "Les grands-parents", "Les arrière-grands-parents", "Les petits-enfants", "Les beaux-parents", "Singulier : el abuelo, la abuela."],
+  ["V", "Que signifie « la hija » ?", "La fille", "La sœur", "La mère", "La nièce", "« La hija » = la fille (descendance) ; « la niña » = la petite fille."],
+  ["V", "Que signifie « el libro » ?", "Le livre", "Le cahier", "Le stylo", "Le journal", ""],
+  ["V", "Que signifie « el perro » ?", "Le chien", "Le chat", "Le loup", "Le renard", ""],
+  // D : genre et articles (18)
+  ["D", "Quel article défini convient devant « casa » ?", "la", "el", "los", "las", "« Casa » est féminin : la casa, las casas."],
+  ["D", "Quel article défini convient devant « agua » au singulier ?", "el", "la", "los", "las", "« Agua » est féminin, mais on emploie « el » devant le a- tonique : el agua, las aguas."],
+  ["D", "Quel article indéfini convient devant « mano » ?", "una", "un", "unos", "unas", "« Mano » est féminin malgré son -o : una mano, las manos."],
+  ["D", "Quel article défini convient devant « problema » ?", "el", "la", "los", "las", "« Problema » est masculin malgré son -a : el problema, los problemas."],
+  ["D", "Quel article indéfini convient devant « libros » ?", "unos", "unas", "un", "una", "« Libros » est masculin pluriel : unos libros."],
+  ["D", "Quelle forme est correcte pour dire « la nuit » ?", "la noche", "el noche", "los noche", "las noche", "« Noche » est féminin : la noche, las noches."],
+  ["D", "Quel est le pluriel de « la ciudad » ?", "las ciudades", "las ciudads", "las ciudadés", "las ciudad", "Les noms en -d forment leur pluriel en -des : ciudad → ciudades."],
+  ["D", "Quel est le pluriel de « el lápiz » ?", "los lápices", "los lápizes", "los lápiss", "los lápiz", "Les noms en -z remplacent le z par c devant -es : lápiz → lápices."],
+  ["D", "Quel est le pluriel de « el francés » ?", "los franceses", "los francéses", "los francés", "los frances", "Les noms en -és perdent l'accent au pluriel : francés → franceses."],
+  ["D", "Quel est le pluriel de « el autobús » ?", "los autobuses", "los autobúses", "los autobús", "los autobusos", "Les noms en -s accentué ajoutent -es et perdent l'accent : autobús → autobuses."],
+  ["D", "Quel est le pluriel de « el árbol » ?", "los árboles", "los arboles", "los árbol", "los árbolos", "Les noms terminés par une consonne ajoutent -es ; l'accent de « árbol » est conservé."],
+  ["D", "Quelle est la forme correcte : « una casa ___ » ? (blanco)", "blanca", "blanco", "blancos", "blancas", "L'adjectif s'accorde en genre et en nombre : una casa blanca."],
+  ["D", "Quelle est la forme correcte : « unos libros ___ » ? (nuevo)", "nuevos", "nuevo", "nuevas", "nueva", "« Libros » est masculin pluriel : unos libros nuevos."],
+  ["D", "Quelle est la forme correcte au féminin de « un buen amigo » ?", "una buena amiga", "una buen amiga", "un buena amiga", "una bueno amiga", "Devant un nom féminin, « buen » redevient « buena » et « un » devient « una »."],
+  ["D", "Quel est le pluriel de l'adjectif « feliz » ?", "felices", "felizes", "felizs", "feliz", "Les adjectifs en -z forment leur pluriel en -ces : feliz → felices."],
+  ["D", "Quelle est la forme correcte : « una mujer ___ » ? (trabajador)", "trabajadora", "trabajador", "trabajadores", "trabajadoras", "Les adjectifs en -or prennent un -a au féminin : trabajadora."],
+  ["D", "Quelle est la forme correcte : « unas flores ___ » ? (azul)", "azules", "azul", "azulas", "azuls", "« Azul » est identique au masculin et au féminin et prend -es au pluriel : unas flores azules."],
+  ["D", "Quelle est la forme correcte : « una ciudad ___ » ? (grande)", "grande", "grandes", "grando", "granda", "Les adjectifs en -e ont la même forme au masculin et au féminin : una ciudad grande."],
+  // C : conjugaison (26)
+  ["C", "Complète : « Cada mañana yo ___ un café. » (beber)", "bebo", "bebes", "bebe", "beben", "Présent régulier en -er : yo bebo."],
+  ["C", "Complète : « Yo ___ dos hermanos. » (tener)", "tengo", "tienes", "tiene", "tenemos", "1re personne irrégulière : yo tengo."],
+  ["C", "Complète : « Nosotros ___ estudiantes. » (ser)", "somos", "sois", "son", "estamos", "Présent de ser : yo soy, tú eres, él es, nosotros somos."],
+  ["C", "Complète : « Marta ___ al mercado todos los sábados. » (ir)", "va", "vas", "van", "vamos", "Présent irrégulier : yo voy, tú vas, ella va."],
+  ["C", "Complète : « Yo ___ a Marta desde hace años. » (conocer)", "conozco", "conoces", "conoce", "conocemos", "1re personne en -zco : yo conozco."],
+  ["C", "Complète : « ¿Tú ___ venir mañana? » (poder)", "puedes", "puedo", "puede", "podéis", "Diphtongue o → ue au présent : tú puedes."],
+  ["C", "Complète : « Ellos ___ la verdad siempre. » (decir)", "dicen", "dices", "dice", "decimos", "Diphtongue e → i : ellos dicen."],
+  ["C", "Complète : « Yo ___ la cena a las ocho. » (hacer)", "hago", "haces", "hace", "hacemos", "1re personne irrégulière : yo hago."],
+  ["C", "Complète : « La semana pasada yo ___ enfermo durante tres días. » (estar)", "estuve", "estaba", "estoy", "estaré", "Indefinido : durée terminée et délimitée (tres días)."],
+  ["C", "Complète : « El verano pasado nosotros ___ a Sevilla en tren. » (ir)", "fuimos", "íbamos", "vamos", "iremos", "Indefinido : ir et ser partagent la même forme fuimos."],
+  ["C", "Complète : « Ayer Marta ___ una carta a su abuela. » (escribir)", "escribió", "escribía", "escribe", "escribirá", "Indefinido régulier en -ir : ella escribió."],
+  ["C", "Complète : « El año pasado yo ___ un accidente de bicicleta. » (tener)", "tuve", "tenía", "tengo", "tendré", "Indefinido irrégulier : yo tuve."],
+  ["C", "Complète : « El sábado pasado yo ___ la compra en el mercado. » (hacer)", "hice", "hacía", "hago", "haré", "Indefinido irrégulier : yo hice ; action ponctuelle terminée."],
+  ["C", "Complète : « Ayer el tren ___ a la estación con diez minutos de retraso. » (llegar)", "llegó", "llegaba", "llega", "llegará", "Indefinido régulier en -ar : el tren llegó."],
+  ["C", "Complète : « Ayer ellos no ___ terminar el trabajo a tiempo. » (poder)", "pudieron", "podían", "pueden", "podrán", "Indefinido irrégulier : radical pud- (pudieron)."],
+  ["C", "Complète : « Cuando era niño, yo ___ al fútbol todos los días. » (jugar)", "jugaba", "jugué", "juego", "jugaré", "Imparfait pour une habitude passée : jugaba."],
+  ["C", "Complète : « Mientras Marta ___ la cena, su hermano veía la televisión. » (preparar)", "preparaba", "preparó", "prepara", "preparará", "Imparfait : action en cours en arrière-plan."],
+  ["C", "Complète : « De joven, mi padre ___ mucho deporte. » (hacer)", "hacía", "hizo", "hace", "hará", "Imparfait irrégulier : radical hac- (hacía)."],
+  ["C", "Complète : « Antes nosotros ___ en un pueblo pequeño. » (vivir)", "vivíamos", "vivimos", "vivían", "viviremos", "Imparfait : description d'une situation passée ; nosotros vivíamos."],
+  ["C", "Complète : « Aquel día, mientras preparábamos la comida, el cielo ___ muy nublado. » (estar)", "estaba", "estuvo", "está", "estará", "Imparfait pour décrire le décor : el cielo estaba nublado."],
+  ["C", "Complète : « Dentro de diez años yo ___ médico. » (ser)", "seré", "soy", "fui", "era", "Futur irrégulier : ser → ser-."],
+  ["C", "Complète : « En 2050, muchas personas ___ en coches eléctricos. » (viajar)", "viajarán", "viajan", "viajaban", "viajaron", "Futur régulier en -ar : viajarán."],
+  ["C", "Complète : « Mañana a esta hora ya ___ el resultado del examen. » (saber)", "sabrás", "sabes", "supiste", "sabías", "Futur irrégulier : saber → sabr- ; « mañana a esta hora » projette dans l'avenir."],
+  ["C", "Complète : « Mañana no ___ llegar a tiempo si el tren sale tarde. » (poder)", "podremos", "podemos", "pudimos", "podíamos", "Futur irrégulier : poder → podr-."],
+  ["C", "Complète : « En 2030 Marta ___ treinta años. » (tener)", "tendrá", "tiene", "tuvo", "tenía", "Futur irrégulier : tener → tendr-."],
+  ["C", "Complète : « El mes que viene yo ___ todos los libros de la lista. » (leer)", "leeré", "leo", "leí", "leía", "Futur régulier : infinitif leer + é → leeré."],
+  // T : traduction (16)
+  ["T", "Traduis : « Buenos días, ¿cómo estás? »", "Bonjour, comment vas-tu ?", "Bonsoir, comment vas-tu ?", "Bonjour, où vas-tu ?", "Bonsoir, où vas-tu ?", "« Buenos días » = bonjour (le matin) ; « cómo » = comment."],
+  ["T", "Traduis : « No entiendo esta frase. »", "Je ne comprends pas cette phrase.", "Je ne comprends pas cette question.", "Je n'entends pas cette phrase.", "Je ne dis pas cette phrase.", "« Entender » = comprendre ; « oír » = entendre."],
+  ["T", "Traduis : « Mi hermana vive en Madrid. »", "Ma sœur vit à Madrid.", "Ma cousine vit à Madrid.", "Ma sœur va à Madrid.", "Ma mère vit à Madrid.", "« Hermana » = sœur ; « vive » = vit (vivir)."],
+  ["T", "Traduis : « Hace mucho calor hoy. »", "Il fait très chaud aujourd'hui.", "Il fait très froid aujourd'hui.", "Il pleut beaucoup aujourd'hui.", "Il y a beaucoup de vent aujourd'hui.", "La météo se dit avec « hacer » : hace calor = il fait chaud."],
+  ["T", "Traduis : « Estoy muy cansado. »", "Je suis très fatigué.", "Je suis très occupé.", "Je suis très content.", "Je suis très malade.", "« Cansado » = fatigué ; « estar » exprime ici un état passager."],
+  ["T", "Traduis : « ¿Dónde está la estación? »", "Où est la gare ?", "Où est l'école ?", "Où est la plage ?", "Où est la poste ?", "« Dónde » = où ; « la estación » = la gare."],
+  ["T", "Traduis : « Mis padres trabajan en un hospital. »", "Mes parents travaillent dans un hôpital.", "Mes frères travaillent dans un hôpital.", "Mes parents travaillent dans une école.", "Mes grands-parents travaillent dans un hôpital.", "Au pluriel, « mis padres » = mes parents ; « mis hermanos » = mes frères et sœurs."],
+  ["T", "Traduis : « El libro está sobre la mesa. »", "Le livre est sur la table.", "Le livre est sous la table.", "Le livre est sur la chaise.", "Le livre est près de la table.", "« Sobre » = sur ; « debajo de » = sous."],
+  ["T", "Traduis en espagnol : « Je voudrais un café, s'il vous plaît. »", "Quisiera un café, por favor.", "Quiero un café, por favor.", "Quisiera un té, por favor.", "Quisiera un café, gracias.", "« Je voudrais » = quisiera (ou querría), conditionnel de politesse de querer."],
+  ["T", "Traduis en espagnol : « Où habites-tu ? »", "¿Dónde vives?", "¿Dónde vive?", "¿Dónde vas?", "¿Cuándo vives?", "Tutoiement : « vives » (tú) ; « vive » correspond à usted ou él."],
+  ["T", "Traduis en espagnol : « J'ai deux frères. »", "Tengo dos hermanos.", "Tengo dos hermanas.", "Tienes dos hermanos.", "Tengo dos padres.", "« Tener » : yo tengo ; « hermanos » = frères (ou frères et sœurs)."],
+  ["T", "Traduis en espagnol : « Nous allons au marché. »", "Vamos al mercado.", "Vamos a la playa.", "Van al mercado.", "Vamos del mercado.", "« Ir al mercado » : a + el → al ; « vamos » = nous allons."],
+  ["T", "Traduis en espagnol : « Elle est professeure. »", "Ella es profesora.", "Ella está profesora.", "Él es profesor.", "Ella es profesoras.", "Profession avec ser ; accord au féminin : profesora."],
+  ["T", "Traduis en espagnol : « Il fait froid en hiver. »", "Hace frío en invierno.", "Es frío en invierno.", "Hace calor en invierno.", "Está frío en invierno.", "La météo se dit avec « hacer » : hace frío / hace calor."],
+  ["T", "Traduis en espagnol : « Je me lève à sept heures. »", "Me levanto a las siete.", "Me levanto a las ocho.", "Se levanta a las siete.", "Me acuesto a las siete.", "« Levantarse » : me levanto ; « acostarse » = se coucher."],
+  ["T", "Traduis en espagnol : « Les enfants jouent dans le parc. »", "Los niños juegan en el parque.", "Los niños juegan en la plaza.", "Las niñas juegan en el parque.", "Los niños juegan en el jardín.", "« Los niños » = les enfants ; « jugar » diphtongue u → ue : juegan."],
+  // G : grammaire (10)
+  ["G", "Complète : « Madrid ___ la capital de España. »", "es", "está", "hay", "son", "Identité permanente : on emploie ser, pas estar."],
+  ["G", "Complète : « Mi madre ___ en el hospital, pero ya está mejor. »", "está", "es", "hay", "son", "Localisation et état passager : estar."],
+  ["G", "Complète : « ___ tres libros sobre la mesa. »", "Hay", "Están", "Es", "Son", "Hay exprime l'existence d'une quantité : « il y a trois livres »."],
+  ["G", "Complète : « ¿Dónde ___ la llave? »", "está", "hay", "es", "son", "On localise un élément connu avec estar ; hay introduit l'existence."],
+  ["G", "Complète : « Este libro es ___ interesante. »", "muy", "mucho", "mucha", "muchos", "Devant un adjectif, on emploie « muy », invariable : muy interesante."],
+  ["G", "Complète : « Tengo ___ trabajo esta semana. »", "mucho", "muy", "mucha", "muchos", "« Mucho » s'accorde avec le nom masculin singulier « trabajo »."],
+  ["G", "Complète : « Este regalo es ___ ti. »", "para", "por", "hacia", "según", "Para marque le destinataire : « ce cadeau est pour toi »."],
+  ["G", "Complète : « Gracias ___ tu ayuda. »", "por", "para", "hacia", "según", "Por exprime la cause ou le motif : merci pour ton aide."],
+  ["G", "Quel pronom complète « ___ gusta mucho el cine » pour dire « j'aime beaucoup le cinéma » ?", "Me", "Te", "Le", "Nos", "Avec gustar, le pronom complément indirect précède le verbe : me gusta = j'aime (littéralement « ça me plaît »)."],
+  ["G", "Complète : « ¿___ es tu cumpleaños? — El cinco de mayo. »", "Cuándo", "Dónde", "Cómo", "Cuánto", "Cuándo demande le temps ; l'accent écrit est obligatoire dans les questions."],
+  ].map(row => ({ c: row[0], q: row[1], a: row.slice(2, 6), e: row[6] || "" }));
+
+  let qCat = "all";
+  let qLen = 10;
+  let qPool = [];
+  let qIdx = 0;
+  let qScore = 0;
+  let qBad = [];
+
+  function renderQcmChips() {
+    const chipsEl = $("#chips");
+    if (!chipsEl) return;
+    const keys = ["all", ...Object.keys(CAT_LABELS)];
+    chipsEl.innerHTML = keys.map(k => {
+      const count = RAW_Q.filter(item => k === "all" || item.c === k).length;
+      const label = k === "all" ? "Tout" : CAT_LABELS[k];
+      return `<button type="button" class="chip ${k === qCat ? "on" : ""}" data-cat="${k}">${label} (${count})</button>`;
+    }).join("");
+
+    chipsEl.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        qCat = btn.dataset.cat;
+        State.qcmPrefs.cat = qCat;
+        saveState();
+        renderQcmChips();
+      });
+    });
+  }
+
+  function setQcmLen(len, btn) {
+    qLen = len;
+    State.qcmPrefs.len = len;
+    saveState();
+    const parent = $("#len-chips");
+    if (parent) {
+      parent.querySelectorAll(".chip").forEach(b => b.classList.remove("on"));
+    }
+    if (btn) btn.classList.add("on");
+  }
+
+  function startQcm(customPool = null) {
+    if (customPool && customPool.length) {
+      qPool = sh(customPool);
+    } else {
+      const filtered = sh(RAW_Q.filter(q => qCat === "all" || q.c === qCat));
+      qPool = qLen > 0 ? filtered.slice(0, qLen) : filtered;
+    }
+    qIdx = 0;
+    qScore = 0;
+    qBad = [];
+    State.qcm.sessions++;
+    saveState();
+    updateShell();
+    const menu = $("#menu");
+    const play = $("#play");
+    if (menu) menu.classList.add("hide");
+    if (play) play.classList.remove("hide");
+    showQcmQuestion();
+  }
+
+  function showQcmQuestion() {
+    const play = $("#play");
+    if (!play) return;
+
+    if (qIdx >= qPool.length) {
+      const pct = Math.round((qScore / qPool.length) * 100);
+      play.innerHTML = `
+        <h3 style="font-size:20px;color:var(--ac);margin-top:0">Score final : ${qScore} / ${qPool.length} (${pct} %)</h3>
+        <p style="color:var(--mu)">${qScore === qPool.length ? "¡Perfecto! Aucune erreur sur cette série !" : "Consulte le détail ci-dessous pour consolider tes acquis."}</p>
+        ${qBad.length ? `<h3>À revoir (${qBad.length}) :</h3>` + qBad.map(q => `<div class="note"><b>${q.q}</b><br>→ Réponse : <b>${q.a[0]}</b>${q.e ? `<br><small>${q.e}</small>` : ""}</div>`).join("") : ""}
+        <div class="btn-row" style="margin-top:16px">
+          <button type="button" class="go" id="qcm-back-menu">← Choisir un thème</button>
+          ${qBad.length ? `<button type="button" class="go sec" id="qcm-replay-bad">Rejouer mes ${qBad.length} erreurs ↻</button>` : ""}
+        </div>
+      `;
+      $("#qcm-back-menu").addEventListener("click", () => {
+        play.classList.add("hide");
+        $("#menu").classList.remove("hide");
+      });
+      const replayBtn = $("#qcm-replay-bad");
+      if (replayBtn) {
+        replayBtn.addEventListener("click", () => startQcm(qBad));
+      }
+      return;
+    }
+
+    const q = qPool[qIdx];
+    const choices = sh(q.a.map((text, idx) => ({ text, ok: idx === 0 })));
+    play.innerHTML = `
+      <div class="meta">
+        <span>${CAT_LABELS[q.c]}</span>
+        <span>Question ${qIdx + 1} / ${qPool.length} · <b>${qScore} ✓</b></span>
+      </div>
+      <div class="bar"><i style="width:${(qIdx / qPool.length) * 100}%"></i></div>
+      <div class="qt">${q.q}</div>
+      <div id="qcm-opts">
+        ${choices.map(ch => `<button type="button" class="opt" data-ok="${ch.ok ? 1 : 0}">${ch.text}</button>`).join("")}
+      </div>
+      <div class="fb" id="fb"></div>
+    `;
+
+    play.querySelectorAll("#qcm-opts .opt").forEach(btn => {
+      btn.addEventListener("click", () => handleQcmPick(btn));
+    });
+  }
+
+  function handleQcmPick(btn) {
+    const q = qPool[qIdx];
+    const play = $("#play");
+    play.querySelectorAll("#qcm-opts .opt").forEach(opt => {
+      opt.disabled = true;
+      if (opt.dataset.ok === "1") opt.classList.add("ok");
+    });
+
+    const isOk = btn.dataset.ok === "1";
+    State.qcm.seen++;
+    if (isOk) {
+      qScore++;
+      State.qcm.correct++;
+      recordStudyActivity(6);
+    } else {
+      btn.classList.add("ko");
+      qBad.push(q);
+      recordMiss(`qcm:${slugify(q.q).slice(0, 56)}`, q.q, `Réponse : ${q.a[0]}`, "qcm");
+      recordStudyActivity(1);
+    }
+    saveState();
+    updateShell();
+
+    const fb = $("#fb");
+    fb.innerHTML = `${isOk ? "✅ <b>Exact !</b> " : `❌ <b>Réponse : ${q.a[0]}.</b> `}${q.e}
+      <p style="margin-top:12px"><button type="button" class="go" id="qcm-next">Suivant →</button></p>`;
+    $("#qcm-next").addEventListener("click", () => {
+      qIdx++;
+      showQcmQuestion();
+    });
+  }
+
+  /* ========================================================================
+     2. GRAMMAIRE : ARTICLES, GENRE, ACCORD & PLURIEL
+     ======================================================================== */
+  const GRAMMAR_TAGS = { article: "Articles", accord: "Accord", pluriel: "Pluriel" };
+
+  const GRAMMAR_ITEMS = [
+    // Articles définis et indéfinis
+    { id: "art:casa", tag: "article", prompt: "« ___ casa » — article défini (la maison)", answer: "la", bad: ["el", "los", "las"], why: "casa est féminin : la casa, las casas." },
+    { id: "art:libro", tag: "article", prompt: "« ___ libro » — article défini (le livre)", answer: "el", bad: ["la", "los", "un"], why: "libro est masculin : el libro." },
+    { id: "art:libros", tag: "article", prompt: "« ___ libros » — article défini (les livres)", answer: "los", bad: ["las", "el", "les"], why: "Pluriel masculin : los libros." },
+    { id: "art:casas", tag: "article", prompt: "« ___ casas » — article défini (les maisons)", answer: "las", bad: ["los", "la", "les"], why: "Pluriel féminin : las casas." },
+    { id: "art:agua", tag: "article", prompt: "« ___ agua fría » — article défini (l'eau froide)", answer: "el", bad: ["la", "los", "las"], why: "Les mots féminins commençant par a- tonique prennent el : el agua, mais las aguas frías." },
+    { id: "art:problema", tag: "article", prompt: "« ___ problema » — article défini (le problème)", answer: "el", bad: ["la", "los", "un"], why: "Les mots en -ma d'origine grecque sont masculins : el problema, el tema, el sistema." },
+    { id: "art:mano", tag: "article", prompt: "« ___ mano » — article défini (la main)", answer: "la", bad: ["el", "las", "lo"], why: "Exception : la mano est féminin malgré son -o." },
+    { id: "art:mapa", tag: "article", prompt: "« ___ mapa » — article défini (la carte)", answer: "el", bad: ["la", "los", "las"], why: "el mapa, el planeta, el día : masculins malgré leur -a." },
+    { id: "art:universidad", tag: "article", prompt: "« ___ universidad » — article indéfini (une université)", answer: "una", bad: ["un", "unos", "unas"], why: "universidad est féminin : una universidad." },
+    { id: "art:hoteles", tag: "article", prompt: "« ___ hoteles » — article indéfini (des hôtels)", answer: "unos", bad: ["unas", "un", "los"], why: "Pluriel masculin indéfini : unos hoteles." },
+    { id: "art:ciudades", tag: "article", prompt: "« ___ ciudades » — article indéfini (des villes)", answer: "unas", bad: ["unos", "una", "las"], why: "Pluriel féminin indéfini : unas ciudades." },
+    { id: "art:dia", tag: "article", prompt: "« ___ día » — article défini (le jour)", answer: "el", bad: ["la", "los", "una"], why: "el día est masculin, comme el mapa et el problema." },
+
+    // Accord de l'adjectif
+    { id: "acc:casas", tag: "accord", prompt: "« las casas ___ » — grand", answer: "grandes", bad: ["grande", "grands", "gran"], why: "L'adjectif s'accorde en genre et en nombre : las casas grandes." },
+    { id: "acc:chico", tag: "accord", prompt: "« el chico ___ » — petit", answer: "pequeño", bad: ["pequeña", "pequeños", "pequeñ"], why: "Masculin singulier : el chico pequeño." },
+    { id: "acc:chica", tag: "accord", prompt: "« una chica ___ » — petit", answer: "pequeña", bad: ["pequeño", "pequeñas", "pequeñ"], why: "Féminin singulier : una chica pequeña." },
+    { id: "acc:chicos", tag: "accord", prompt: "« los chicos ___ » — petit", answer: "pequeños", bad: ["pequeño", "pequeña", "pequeñas"], why: "Masculin pluriel : los chicos pequeños." },
+    { id: "acc:mesa", tag: "accord", prompt: "« la mesa ___ » — vert", answer: "verde", bad: ["verdes", "verd", "verda"], why: "Les adjectifs en -e ont la même forme au masculin et au féminin : la mesa verde." },
+    { id: "acc:mesas", tag: "accord", prompt: "« las mesas ___ » — vert", answer: "verdes", bad: ["verde", "verda", "verd"], why: "Au pluriel, on ajoute -s : verdes." },
+    { id: "acc:libro", tag: "accord", prompt: "« un libro ___ » — intéressant", answer: "interesante", bad: ["interesantes", "interesanto", "interesanta"], why: "Les adjectifs en -e ou en consonne ne varient pas au féminin : un libro interesante." },
+    { id: "acc:libros", tag: "accord", prompt: "« unos libros ___ » — intéressant", answer: "interesantes", bad: ["interesante", "interesanta", "interesanto"], why: "Pluriel en -es pour les adjectifs en consonne ou -e : interesantes." },
+    { id: "acc:ciudad", tag: "accord", prompt: "« la ciudad ___ » — espagnol", answer: "española", bad: ["español", "españolas", "españolo"], why: "Féminin : la ciudad española." },
+    { id: "acc:pueblo", tag: "accord", prompt: "« el pueblo ___ » — espagnol", answer: "español", bad: ["española", "españoles", "españolo"], why: "Masculin singulier : el pueblo español." },
+    { id: "acc:mujer", tag: "accord", prompt: "« una mujer ___ » — heureux", answer: "feliz", bad: ["felices", "feliza", "felizo"], why: "feliz est invariable en genre : una mujer feliz." },
+    { id: "acc:mujeres", tag: "accord", prompt: "« dos mujeres ___ » — heureux", answer: "felices", bad: ["feliz", "feliza", "felizo"], why: "Pluriel des adjectifs en -z : feliz → felices." },
+    { id: "acc:agua", tag: "accord", prompt: "« el agua ___ » — froid", answer: "fría", bad: ["frío", "frías", "frio"], why: "agua est féminin : el agua fría." },
+    { id: "acc:leccion", tag: "accord", prompt: "« una lección ___ » — facile", answer: "fácil", bad: ["fáciles", "facila", "facilo"], why: "fácil garde son accent et ne change pas au féminin." },
+    { id: "acc:examenes", tag: "accord", prompt: "« los exámenes ___ » — difficile", answer: "difíciles", bad: ["difícil", "dificila", "dificilo"], why: "difícil → difíciles : le pluriel en -es." },
+    { id: "acc:hermano", tag: "accord", prompt: "« mi hermano ___ » — aîné", answer: "mayor", bad: ["mayora", "mayores", "mayoro"], why: "mayor est invariable en genre : mi hermano mayor, mi hermana mayor." },
+    { id: "acc:casa", tag: "accord", prompt: "« la casa ___ » — blanc", answer: "blanca", bad: ["blanco", "blancas", "blanc"], why: "Féminin singulier : la casa blanca." },
+    { id: "acc:zapatos", tag: "accord", prompt: "« los zapatos ___ » — noir", answer: "negros", bad: ["negro", "negras", "negra"], why: "Masculin pluriel : los zapatos negros." },
+
+    // Pluriel des noms
+    { id: "plu:libro", tag: "pluriel", prompt: "Mets au pluriel : « el libro »", answer: "los libros", bad: ["las libros", "el libros", "los libro"], why: "Nom en voyelle : on ajoute -s et l'article devient los." },
+    { id: "plu:casa", tag: "pluriel", prompt: "Mets au pluriel : « la casa »", answer: "las casas", bad: ["los casas", "la casas", "las casa"], why: "Féminin pluriel : las casas." },
+    { id: "plu:arbol", tag: "pluriel", prompt: "Mets au pluriel : « el árbol »", answer: "los árboles", bad: ["los árbols", "los arboles", "el árboles"], why: "Nom en consonne : on ajoute -es. L'accent tonique reste sur la même syllabe : árboles." },
+    { id: "plu:ciudad", tag: "pluriel", prompt: "Mets au pluriel : « la ciudad »", answer: "las ciudades", bad: ["las ciudads", "las ciudad", "los ciudades"], why: "Consonne finale → -es : ciudades." },
+    { id: "plu:lapiz", tag: "pluriel", prompt: "Mets au pluriel : « el lápiz »", answer: "los lápices", bad: ["los lápizes", "los lápiz", "las lápices"], why: "-z devient -ces : lápiz → lápices." },
+    { id: "plu:cancion", tag: "pluriel", prompt: "Mets au pluriel : « la canción »", answer: "las canciones", bad: ["las cancións", "las canción", "los canciones"], why: "Les mots en -ión perdent l'accent au pluriel : canciones." },
+    { id: "plu:examen", tag: "pluriel", prompt: "Mets au pluriel : « el examen »", answer: "los exámenes", bad: ["los examens", "los examenes", "el exámenes"], why: "examen → exámenes : l'accent écrit apparaît au pluriel." },
+    { id: "plu:mes", tag: "pluriel", prompt: "Mets au pluriel : « el mes »", answer: "los meses", bad: ["los mess", "los mes", "las meses"], why: "Monosyllabe en -s : on ajoute -es (mes → meses)." },
+    { id: "plu:luz", tag: "pluriel", prompt: "Mets au pluriel : « la luz »", answer: "las luces", bad: ["las luzes", "las luz", "los luces"], why: "luz → luces, comme lápiz → lápices." },
+    { id: "plu:frances", tag: "pluriel", prompt: "Mets au pluriel : « el francés »", answer: "los franceses", bad: ["los francés", "los francéses", "las franceses"], why: "Les mots en -és perdent l'accent au pluriel : franceses." },
+    { id: "plu:jueves", tag: "pluriel", prompt: "Mets au pluriel : « el jueves »", answer: "los jueves", bad: ["los juevez", "los jueveses", "las jueves"], why: "Les mots en -s non accentués sont invariables : el jueves → los jueves." },
+    { id: "plu:mano", tag: "pluriel", prompt: "Mets au pluriel : « la mano »", answer: "las manos", bad: ["los manos", "la manos", "las mano"], why: "mano est féminin : las manos." }
+  ];
+
+  const gramDrill = { mode: "write", tag: "all", streak: 0, answered: false, challenge: null };
+
+  function makeGramChallenge() {
+    const pool = GRAMMAR_ITEMS.filter((item) => gramDrill.tag === "all" || item.tag === gramDrill.tag);
+    return pool[Math.floor(Math.random() * pool.length)] || GRAMMAR_ITEMS[0];
+  }
+
+  function renderGramFilters() {
+    const holder = $("#gram-filters");
+    if (!holder) return;
+    const filters = [["all", "Tout"], ...Object.entries(GRAMMAR_TAGS)];
+    holder.innerHTML = filters
+      .map(([id, label]) => `<button type="button" class="chip ${gramDrill.tag === id ? "on" : ""}" data-f="${id}">${label}</button>`)
+      .join("");
+    holder.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        gramDrill.tag = btn.dataset.f;
+        renderGramFilters();
+        nextGramChallenge();
+      });
+    });
+  }
+
+  function nextGramChallenge() {
+    gramDrill.answered = false;
+    gramDrill.challenge = makeGramChallenge();
+    const item = gramDrill.challenge;
+    const area = $("#gram-drill-area");
+    if (!area) return;
+    const tagLabel = GRAMMAR_TAGS[item.tag] || "Grammaire";
+
+    if (gramDrill.mode === "write") {
+      area.innerHTML = `
+        <div style="color:var(--mu);font-size:14px">${esc(tagLabel)} · complète la forme manquante :</div>
+        <div class="target-form">${esc(item.prompt)}</div>
+        <form id="gram-form" style="margin:10px 0">
+          <input type="text" id="gram-input" class="latin-input" placeholder="Tape la forme correcte…" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <div class="btn-row" style="justify-content:center;margin-top:10px">
+            <button type="submit" class="go">Vérifier ✓</button>
+            <button type="button" class="go sec" id="gram-hint-btn">Indice</button>
+          </div>
+        </form>
+        <div id="gram-fb" class="fb"></div>
+      `;
+
+      $("#gram-hint-btn").addEventListener("click", () => {
+        if (gramDrill.answered) return;
+        const answer = item.answer;
+        $("#gram-fb").innerHTML = `💡 ${answer.length} caractères, commence par « <b>${esc(answer.slice(0, 1))}</b> » · ${esc(tagLabel)}.`;
+        $("#gram-input").focus();
+      });
+
+      $("#gram-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (gramDrill.answered) {
+          nextGramChallenge();
+          return;
+        }
+        const input = $("#gram-input");
+        const value = norm(input.value);
+        if (!value) return;
+        gramDrill.answered = true;
+        input.readOnly = true;
+        const ok = value === norm(item.answer);
+        awardDrill("dec", ok, `gram:${item.id}`, `${tagLabel} · ${item.prompt.replace(/«|»/g, "").trim()}`, item.answer);
+        if (ok) {
+          gramDrill.streak++;
+          input.classList.add("ok");
+          $("#gram-fb").innerHTML = `✅ <b>¡Muy bien!</b> Réponse : <b>${esc(item.answer)}</b> · <span style="color:var(--ok)">+5 XP</span><br><small>${esc(item.why)}</small><br><button type="button" class="go" style="margin-top:10px" id="gram-next">Question suivante →</button>`;
+        } else {
+          gramDrill.streak = 0;
+          input.classList.add("ko");
+          $("#gram-fb").innerHTML = `❌ Réponse attendue : <b>${esc(item.answer)}</b><br><small>${esc(item.why)}</small><br><button type="button" class="go" style="margin-top:10px" id="gram-next">Continuer →</button>`;
+        }
+        $("#gram-streak").textContent = `Série : ${gramDrill.streak} 🔥`;
+        $("#gram-next").addEventListener("click", nextGramChallenge);
+      });
+    } else {
+      const options = sh([
+        { text: item.answer, ok: true },
+        ...item.bad.filter((bad) => norm(bad) !== norm(item.answer)).map((text) => ({ text, ok: false }))
+      ]);
+
+      area.innerHTML = `
+        <div style="color:var(--mu);font-size:14px">${esc(tagLabel)} · choisis la forme correcte :</div>
+        <div class="target-form">${esc(item.prompt)}</div>
+        <div class="grid-2" id="gram-parse-opts" style="margin-top:10px;text-align:left">
+          ${options.map((option) => `<button type="button" class="opt" data-ok="${option.ok ? 1 : 0}">${esc(option.text)}</button>`).join("")}
+        </div>
+        <div id="gram-fb" class="fb"></div>
+      `;
+
+      area.querySelectorAll("#gram-parse-opts .opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (gramDrill.answered) return;
+          gramDrill.answered = true;
+          area.querySelectorAll("#gram-parse-opts .opt").forEach((node) => {
+            node.disabled = true;
+            if (node.dataset.ok === "1") node.classList.add("ok");
+          });
+          const ok = btn.dataset.ok === "1";
+          awardDrill("dec", ok, `gram:${item.id}`, `${tagLabel} · ${item.prompt.replace(/«|»/g, "").trim()}`, item.answer);
+          if (ok) {
+            gramDrill.streak++;
+            $("#gram-fb").innerHTML = `✅ <b>¡Exacto!</b> <small>${esc(item.why)}</small><br><button type="button" class="go" style="margin-top:10px" id="gram-next">Question suivante →</button>`;
+          } else {
+            gramDrill.streak = 0;
+            btn.classList.add("ko");
+            $("#gram-fb").innerHTML = `❌ Réponse : <b>${esc(item.answer)}</b>.<br><small>${esc(item.why)}</small><br><button type="button" class="go" style="margin-top:10px" id="gram-next">Continuer →</button>`;
+          }
+          $("#gram-streak").textContent = `Série : ${gramDrill.streak} 🔥`;
+          $("#gram-next").addEventListener("click", nextGramChallenge);
+        });
+      });
+    }
+  }
+
+  /* ========================================================================
+     3. VERBES : PRÉSENT, PASSÉ SIMPLE, IMPARFAIT & FUTUR
+     ======================================================================== */
+  const PERSONS = ["yo", "tú", "él / ella / usted", "nosotros", "vosotros", "ellos / ellas"];
+  const TENSES = [
+    { id: "P", label: "Presente", fr: "présent" },
+    { id: "F", label: "Indefinido", fr: "passé simple" },
+    { id: "I", label: "Imperfecto", fr: "imparfait" },
+    { id: "X", label: "Futuro", fr: "futur" }
+  ];
+
+  const VERBS = [
+    {
+      id: "hablar", inf: "hablar", fr: "parler", group: "-ar", irregular: false,
+      forms: {
+        P: ["hablo", "hablas", "habla", "hablamos", "habláis", "hablan"],
+        F: ["hablé", "hablaste", "habló", "hablamos", "hablasteis", "hablaron"],
+        I: ["hablaba", "hablabas", "hablaba", "hablábamos", "hablabais", "hablaban"],
+        X: ["hablaré", "hablarás", "hablará", "hablaremos", "hablaréis", "hablarán"]
+      },
+      tip: "Verbe modèle en -ar : radical habl- + terminaisons -o, -as, -a, -amos, -áis, -an."
+    },
+    {
+      id: "comer", inf: "comer", fr: "manger", group: "-er", irregular: false,
+      forms: {
+        P: ["como", "comes", "come", "comemos", "coméis", "comen"],
+        F: ["comí", "comiste", "comió", "comimos", "comisteis", "comieron"],
+        I: ["comía", "comías", "comía", "comíamos", "comíais", "comían"],
+        X: ["comeré", "comerás", "comerá", "comeremos", "comeréis", "comerán"]
+      },
+      tip: "Verbe modèle en -er : radical com- + -o, -es, -e, -emos, -éis, -en."
+    },
+    {
+      id: "vivir", inf: "vivir", fr: "vivre", group: "-ir", irregular: false,
+      forms: {
+        P: ["vivo", "vives", "vive", "vivimos", "vivís", "viven"],
+        F: ["viví", "viviste", "vivió", "vivimos", "vivisteis", "vivieron"],
+        I: ["vivía", "vivías", "vivía", "vivíamos", "vivíais", "vivían"],
+        X: ["viviré", "vivirás", "vivirá", "viviremos", "viviréis", "vivirán"]
+      },
+      tip: "Verbe modèle en -ir : radical viv- + -o, -es, -e, -imos, -ís, -en."
+    },
+    {
+      id: "ser", inf: "ser", fr: "être (essence)", group: "irrégulier", irregular: true,
+      forms: {
+        P: ["soy", "eres", "es", "somos", "sois", "son"],
+        F: ["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"],
+        I: ["era", "eras", "era", "éramos", "erais", "eran"],
+        X: ["seré", "serás", "será", "seremos", "seréis", "serán"]
+      },
+      tip: "ser décrit l'identité, l'origine, la profession et l'heure. Radical irrégulier au présent : soy, eres, es…"
+    },
+    {
+      id: "estar", inf: "estar", fr: "être (état, lieu)", group: "irrégulier", irregular: true,
+      forms: {
+        P: ["estoy", "estás", "está", "estamos", "estáis", "están"],
+        F: ["estuve", "estuviste", "estuvo", "estuvimos", "estuvisteis", "estuvieron"],
+        I: ["estaba", "estabas", "estaba", "estábamos", "estabais", "estaban"],
+        X: ["estaré", "estarás", "estará", "estaremos", "estaréis", "estarán"]
+      },
+      tip: "estar situe et décrit un état passager. Attention aux accents : estoy, estás, está, estáis, están."
+    },
+    {
+      id: "ir", inf: "ir", fr: "aller", group: "irrégulier", irregular: true,
+      forms: {
+        P: ["voy", "vas", "va", "vamos", "vais", "van"],
+        F: ["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"],
+        I: ["iba", "ibas", "iba", "íbamos", "ibais", "iban"],
+        X: ["iré", "irás", "irá", "iremos", "iréis", "irán"]
+      },
+      tip: "ir partage son passé simple avec ser : fui, fuiste, fue… Le contexte décide du sens."
+    },
+    {
+      id: "tener", inf: "tener", fr: "avoir", group: "irrégulier", irregular: true,
+      forms: {
+        P: ["tengo", "tienes", "tiene", "tenemos", "tenéis", "tienen"],
+        F: ["tuve", "tuviste", "tuvo", "tuvimos", "tuvisteis", "tuvieron"],
+        I: ["tenía", "tenías", "tenía", "teníamos", "teníais", "tenían"],
+        X: ["tendré", "tendrás", "tendrá", "tendremos", "tendréis", "tendrán"]
+      },
+      tip: "tener : tengo au présent, tuve au passé simple, tendré au futur."
+    },
+    {
+      id: "hacer", inf: "hacer", fr: "faire", group: "irrégulier", irregular: true,
+      forms: {
+        P: ["hago", "haces", "hace", "hacemos", "hacéis", "hacen"],
+        F: ["hice", "hiciste", "hizo", "hicimos", "hicisteis", "hicieron"],
+        I: ["hacía", "hacías", "hacía", "hacíamos", "hacíais", "hacían"],
+        X: ["haré", "harás", "hará", "haremos", "haréis", "harán"]
+      },
+      tip: "hacer : hago au présent, hice / hizo au passé simple, haré au futur."
+    },
+    {
+      id: "poder", inf: "poder", fr: "pouvoir", group: "irrégulier", irregular: true,
+      forms: {
+        P: ["puedo", "puedes", "puede", "podemos", "podéis", "pueden"],
+        F: ["pude", "pudiste", "pudo", "pudimos", "pudisteis", "pudieron"],
+        I: ["podía", "podías", "podía", "podíamos", "podíais", "podían"],
+        X: ["podré", "podrás", "podrá", "podremos", "podréis", "podrán"]
+      },
+      tip: "poder : le -o- devient -ue- sous l'accent (puedo, puedes, puede, pueden)."
+    },
+    {
+      id: "querer", inf: "querer", fr: "vouloir / aimer", group: "irrégulier", irregular: true,
+      forms: {
+        P: ["quiero", "quieres", "quiere", "queremos", "queréis", "quieren"],
+        F: ["quise", "quisiste", "quiso", "quisimos", "quisisteis", "quisieron"],
+        I: ["quería", "querías", "quería", "queríamos", "queríais", "querían"],
+        X: ["querré", "querrás", "querrá", "querremos", "querréis", "querrán"]
+      },
+      tip: "querer : quiere au présent, quise au passé simple, double r au futur (querré)."
+    },
+    {
+      id: "venir", inf: "venir", fr: "venir", group: "irrégulier", irregular: true,
+      forms: {
+        P: ["vengo", "vienes", "viene", "venimos", "venís", "vienen"],
+        F: ["vine", "viniste", "vino", "vinimos", "vinisteis", "vinieron"],
+        I: ["venía", "venías", "venía", "veníamos", "veníais", "venían"],
+        X: ["vendré", "vendrás", "vendrá", "vendremos", "vendréis", "vendrán"]
+      },
+      tip: "venir : vengo au présent, vine au passé simple, vendré au futur."
+    }
+  ];
+
+  const conjState = { verb: VERBS[0].id };
+
+  function currentConjVerb() {
+    return VERBS.find((v) => v.id === conjState.verb) || VERBS[0];
+  }
+
+  function renderConjChips() {
+    const holder = $("#conj-verb-chips");
+    if (!holder) return;
+    holder.innerHTML = VERBS.map((v) => `<button type="button" class="chip ${v.id === conjState.verb ? "on" : ""}" data-verb="${v.id}">${v.inf}</button>`).join("");
+    holder.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        conjState.verb = btn.dataset.verb;
+        renderConjChips();
+        renderConjTable();
+      });
+    });
+  }
+
+  function renderConjTable() {
+    const holder = $("#conj-table-holder");
+    if (!holder) return;
+    const verb = currentConjVerb();
+    holder.innerHTML = `
+      <div style="margin-bottom:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <span class="prim">${verb.inf} — ${verb.fr} · ${verb.group}${verb.irregular ? " · irrégulier" : ""}</span>
+        <span class="badge">${verb.irregular ? "⚠️ irrégulier" : "régulier"}</span>
+      </div>
+      <div class="sc">
+        <table>
+          <tr>
+            <th>Personne</th>
+            ${TENSES.map((t) => `<th>${t.label}<br><small style="color:var(--mu-2);font-weight:500">${t.fr}</small></th>`).join("")}
+          </tr>
+          ${PERSONS.map((person, idx) => `<tr>
+            <td><b>${person}</b></td>
+            ${TENSES.map((t) => `<td><span class="end">${verb.forms[t.id][idx]}</span></td>`).join("")}
+          </tr>`).join("")}
+        </table>
+      </div>
+      <div class="note"><strong>À retenir :</strong> ${verb.tip}</div>
+    `;
+  }
+
+  const verbDrill = { mode: "write", group: "all", tense: "all", streak: 0, answered: false, challenge: null };
+
+  function verbPool() {
+    if (verbDrill.group === "reg") return VERBS.filter((v) => !v.irregular);
+    if (verbDrill.group === "irr") return VERBS.filter((v) => v.irregular);
+    return VERBS;
+  }
+
+  function makeVerbChallenge() {
+    const verbs = verbPool();
+    const verb = verbs[Math.floor(Math.random() * verbs.length)] || VERBS[0];
+    const tense = verbDrill.tense === "all"
+      ? TENSES[Math.floor(Math.random() * TENSES.length)]
+      : (TENSES.find((t) => t.id === verbDrill.tense) || TENSES[0]);
+    const pIdx = Math.floor(Math.random() * PERSONS.length);
+    return { verb, tense, pIdx, form: verb.forms[tense.id][pIdx] };
+  }
+
+  function renderVerbDrillFilters() {
+    const verbHolder = $("#vd-verbs");
+    const tenseHolder = $("#vd-tenses");
+    if (verbHolder) {
+      const groups = [["all", "Tous"], ["reg", "Réguliers"], ["irr", "Irréguliers"]];
+      verbHolder.innerHTML = groups
+        .map(([id, label]) => `<button type="button" class="chip ${verbDrill.group === id ? "on" : ""}" data-g="${id}">${label}</button>`)
+        .join("");
+      verbHolder.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          verbDrill.group = btn.dataset.g;
+          renderVerbDrillFilters();
+          nextVerbChallenge();
+        });
+      });
+    }
+    if (tenseHolder) {
+      const tenses = [["all", "Tous les temps"], ...TENSES.map((t) => [t.id, t.label])];
+      tenseHolder.innerHTML = tenses
+        .map(([id, label]) => `<button type="button" class="chip ${verbDrill.tense === id ? "on" : ""}" data-t="${id}">${label}</button>`)
+        .join("");
+      tenseHolder.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          verbDrill.tense = btn.dataset.t;
+          renderVerbDrillFilters();
+          nextVerbChallenge();
+        });
+      });
+    }
+  }
+
+  function nextVerbChallenge() {
+    verbDrill.answered = false;
+    verbDrill.challenge = makeVerbChallenge();
+    const c = verbDrill.challenge;
+    const area = $("#verb-drill-area");
+    if (!area) return;
+
+    if (verbDrill.mode === "write") {
+      area.innerHTML = `
+        <div style="color:var(--mu);font-size:14px">Conjugue le verbe :</div>
+        <div class="target-form">${c.verb.inf} <span style="font-size:16px;color:var(--mu)">— ${c.verb.fr}</span></div>
+        <div class="prompt-sub">${c.tense.label} · <b>${PERSONS[c.pIdx]}</b></div>
+        <form id="verb-form" style="margin:10px 0">
+          <input type="text" id="verb-input" class="latin-input" placeholder="Tape la forme conjuguée…" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <div class="btn-row" style="justify-content:center;margin-top:10px">
+            <button type="submit" class="go">Vérifier ✓</button>
+            <button type="button" class="go sec" id="verb-hint-btn">Indice</button>
+          </div>
+        </form>
+        <div id="verb-fb" class="fb"></div>
+      `;
+
+      $("#verb-hint-btn").addEventListener("click", () => {
+        if (verbDrill.answered) return;
+        $("#verb-fb").innerHTML = `💡 ${c.form.length} caractères, commence par « <b>${esc(c.form.slice(0, 1))}</b> » · ${esc(c.tense.label)}.`;
+        $("#verb-input").focus();
+      });
+
+      $("#verb-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (verbDrill.answered) {
+          nextVerbChallenge();
+          return;
+        }
+        const input = $("#verb-input");
+        const value = norm(input.value);
+        if (!value) return;
+        verbDrill.answered = true;
+        input.readOnly = true;
+        const ok = value === norm(c.form);
+        awardDrill("verb", ok, `verb:${c.verb.id}:${c.tense.id}:${c.pIdx}`, `${c.verb.inf} · ${c.tense.label} · ${PERSONS[c.pIdx]}`, c.form);
+        if (ok) {
+          verbDrill.streak++;
+          input.classList.add("ok");
+          $("#verb-fb").innerHTML = `✅ <b>¡Perfecto!</b> ${c.form} · <span style="color:var(--ok)">+5 XP</span><br><small>${esc(c.verb.tip)}</small><br><button type="button" class="go" style="margin-top:10px" id="verb-next">Forme suivante →</button>`;
+        } else {
+          verbDrill.streak = 0;
+          input.classList.add("ko");
+          $("#verb-fb").innerHTML = `❌ Réponse attendue : <b>${c.form}</b><br><small>${esc(c.verb.tip)}</small><br><button type="button" class="go" style="margin-top:10px" id="verb-next">Continuer →</button>`;
+        }
+        $("#verb-streak").textContent = `Série : ${verbDrill.streak} 🔥`;
+        $("#verb-next").addEventListener("click", nextVerbChallenge);
+      });
+    } else {
+      const correctLabel = `${c.tense.label} · ${PERSONS[c.pIdx]}`;
+      const distractors = new Set();
+      let guard = 0;
+      while (distractors.size < 3 && guard++ < 60) {
+        const tense = TENSES[Math.floor(Math.random() * TENSES.length)];
+        const person = PERSONS[Math.floor(Math.random() * PERSONS.length)];
+        const label = `${tense.label} · ${person}`;
+        if (label !== correctLabel) distractors.add(label);
+      }
+      const options = sh([
+        { text: correctLabel, ok: true },
+        ...[...distractors].map((text) => ({ text, ok: false }))
+      ]);
+
+      area.innerHTML = `
+        <div style="color:var(--mu);font-size:14px">Verbe : <b>${c.verb.inf}</b> (${c.verb.fr})</div>
+        <div class="target-form">${c.form}</div>
+        <div style="color:var(--mu);font-size:14px">Identifie le temps et la personne :</div>
+        <div class="grid-2" id="verb-parse-opts" style="margin-top:10px;text-align:left">
+          ${options.map((option) => `<button type="button" class="opt" data-ok="${option.ok ? 1 : 0}">${option.text}</button>`).join("")}
+        </div>
+        <div id="verb-fb" class="fb"></div>
+      `;
+
+      area.querySelectorAll("#verb-parse-opts .opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (verbDrill.answered) return;
+          verbDrill.answered = true;
+          area.querySelectorAll("#verb-parse-opts .opt").forEach((node) => {
+            node.disabled = true;
+            if (node.dataset.ok === "1") node.classList.add("ok");
+          });
+          const ok = btn.dataset.ok === "1";
+          awardDrill("verb", ok, `verb:${c.verb.id}:${c.tense.id}:${c.pIdx}`, `${c.verb.inf} · ${c.tense.label} · ${PERSONS[c.pIdx]}`, c.form);
+          if (ok) {
+            verbDrill.streak++;
+            $("#verb-fb").innerHTML = `✅ <b>Exact !</b> <small>${esc(c.verb.tip)}</small><br><button type="button" class="go" style="margin-top:10px" id="verb-next">Forme suivante →</button>`;
+          } else {
+            verbDrill.streak = 0;
+            btn.classList.add("ko");
+            $("#verb-fb").innerHTML = `❌ Réponse : <b>${correctLabel}</b>.<br><small>${esc(c.verb.tip)}</small><br><button type="button" class="go" style="margin-top:10px" id="verb-next">Continuer →</button>`;
+          }
+          $("#verb-streak").textContent = `Série : ${verbDrill.streak} 🔥`;
+          $("#verb-next").addEventListener("click", nextVerbChallenge);
+        });
+      });
+    }
+  }
+
+  /* ========================================================================
+     5. DÉFINITION DES SECTIONS & SYSTÈME DE FENÊTRES DÉTACHABLES
+     ======================================================================== */
+  const SECTIONS = {
+    "qcm": {
+      tab: "q",
+      title: "QCM · 100 Questions",
+      html: `
+        <div id="menu">
+          <h3 style="margin-top:0">Choisis un thème</h3>
+          <div class="btn-row" id="chips"></div>
+          <h3>Longueur de la série</h3>
+          <div class="btn-row" id="len-chips">
+            <button type="button" class="chip on" data-len="10">Rapide (10)</button>
+            <button type="button" class="chip" data-len="25">Moyenne (25)</button>
+            <button type="button" class="chip" data-len="0">Tout (100)</button>
+          </div>
+          <p style="margin-top:14px"><button type="button" class="go" id="start-qcm-btn">Commencer le QCM →</button></p>
+        </div>
+        <div id="play" class="hide"></div>
+      `,
+      init: () => {
+        renderQcmChips();
+        $("#len-chips").querySelectorAll(".chip").forEach(btn => {
+          btn.addEventListener("click", () => setQcmLen(Number(btn.dataset.len), btn));
+        });
+        $("#start-qcm-btn").addEventListener("click", () => startQcm());
+      }
+    },
+    "gram-drill": {
+      tab: "q",
+      title: "Atelier Grammaire (articles, accord & pluriel)",
+      html: `
+        <div class="meta" style="margin-bottom:8px">
+          <div class="btn-row" style="margin:0" id="gram-mode-btns">
+            <button type="button" class="chip on" data-m="write">✍️ Écrire</button>
+            <button type="button" class="chip" data-m="choose">🎯 Choisir</button>
+          </div>
+          <span class="badge" id="gram-streak">Série : 0 🔥</span>
+        </div>
+        <div class="btn-row" id="gram-filters"></div>
+        <div id="gram-drill-area" class="drill-box"></div>
+      `,
+      init: () => {
+        $("#gram-mode-btns").querySelectorAll(".chip").forEach(btn => {
+          btn.addEventListener("click", () => {
+            gramDrill.mode = btn.dataset.m;
+            $("#gram-mode-btns").querySelectorAll(".chip").forEach(b => b.classList.toggle("on", b === btn));
+            nextGramChallenge();
+          });
+        });
+        renderGramFilters();
+        nextGramChallenge();
+      }
+    },
+    "verb-drill": {
+      tab: "q",
+      title: "Atelier Conjugaison (écrire & analyser)",
+      html: `
+        <div class="meta" style="margin-bottom:8px">
+          <div class="btn-row" style="margin:0" id="verb-mode-btns">
+            <button type="button" class="chip on" data-m="write">✍️ Conjuguer</button>
+            <button type="button" class="chip" data-m="choose">🔍 Analyser la forme</button>
+          </div>
+          <span class="badge" id="verb-streak">Série : 0 🔥</span>
+        </div>
+        <details style="margin-bottom:8px;color:var(--mu);font-size:13.5px">
+          <summary style="cursor:pointer;color:var(--tx);font-weight:600">Filtrer verbes &amp; temps</summary>
+          <div style="margin-top:6px">
+            <div class="btn-row" id="vd-verbs"></div>
+            <div class="btn-row" id="vd-tenses" style="margin-top:6px"></div>
+          </div>
+        </details>
+        <div id="verb-drill-area" class="drill-box"></div>
+      `,
+      init: () => {
+        $("#verb-mode-btns").querySelectorAll(".chip").forEach(btn => {
+          btn.addEventListener("click", () => {
+            verbDrill.mode = btn.dataset.m;
+            $("#verb-mode-btns").querySelectorAll(".chip").forEach(b => b.classList.toggle("on", b === btn));
+            nextVerbChallenge();
+          });
+        });
+        renderVerbDrillFilters();
+        nextVerbChallenge();
+      }
+    },
+    "memo-articles": {
+      tab: "d",
+      title: "Articles définis & indéfinis",
+      html: `
+        <div class="sc">
+          <table>
+            <tr><th>Article</th><th>Masculin</th><th>Féminin</th><th>Masc. pluriel</th><th>Fém. pluriel</th></tr>
+            <tr><td><b>Défini</b></td><td>el</td><td>la</td><td>los</td><td>las</td></tr>
+            <tr><td><b>Indéfini</b></td><td>un</td><td>una</td><td>unos</td><td>unas</td></tr>
+          </table>
+        </div>
+        <div class="note"><strong>Cas particuliers :</strong> devant un nom féminin commençant par <b>a-</b> tonique on emploie <i>el</i> : <i>el agua, el hacha</i> (mais <i>las aguas</i>). Certains noms en <b>-a</b> sont masculins : <i>el problema, el mapa, el día</i> ; certains noms en <b>-o</b> sont féminins : <i>la mano, la foto</i>.</div>
+      `
+    },
+    "memo-genre": {
+      tab: "d",
+      title: "Deviner le genre d'un nom",
+      html: `
+        <div class="sc">
+          <table>
+            <tr><th>Plutôt masculin</th><th>Plutôt féminin</th></tr>
+            <tr><td><b>-o</b> : el libro, el vaso</td><td><b>-a</b> : la casa, la mesa</td></tr>
+            <tr><td><b>-or</b> : el amor, el color</td><td><b>-dad</b> : la ciudad, la verdad</td></tr>
+            <tr><td><b>-aje</b> : el viaje, el garaje</td><td><b>-ción / -sión</b> : la canción, la decisión</td></tr>
+            <tr><td><b>-ma</b> grec : el tema, el idioma</td><td><b>-tad</b> : la amistad, la libertad</td></tr>
+            <tr><td>les jours et les mois</td><td><b>-umbre</b> : la costumbre, la lumbre</td></tr>
+          </table>
+        </div>
+        <div class="note"><strong>Exceptions à connaître :</strong> <i>el día, el mapa, el planeta, el problema, el sistema</i> (masculins) · <i>la mano, la foto, la moto</i> (féminins).</div>
+      `
+    },
+    "memo-pluriel": {
+      tab: "d",
+      title: "Former le pluriel",
+      html: `
+        <div class="sc">
+          <table>
+            <tr><th>Le nom finit par…</th><th>Règle</th><th>Exemple</th></tr>
+            <tr><td>une voyelle</td><td>+ <b>-s</b></td><td>libro → libro<b>s</b></td></tr>
+            <tr><td>une consonne</td><td>+ <b>-es</b></td><td>árbol → árbol<b>es</b></td></tr>
+            <tr><td><b>-z</b></td><td><b>-z</b> → <b>-ces</b></td><td>lápiz → lápi<b>ces</b></td></tr>
+            <tr><td><b>-s</b> ou <b>-x</b> non accentué</td><td>invariable</td><td>jueves → jueves</td></tr>
+            <tr><td><b>-ión</b>, <b>-és</b></td><td>perd l'accent écrit</td><td>canción → cancion<b>es</b></td></tr>
+          </table>
+        </div>
+        <div class="note"><strong>L'accent se déplace parfois :</strong> <i>examen → exámenes</i>, <i>joven → jóvenes</i>. L'accord de l'adjectif suit le nom : <i>unos libros interesantes</i>.</div>
+      `
+    },
+    "memo-serestar": {
+      tab: "d",
+      title: "Ser ou estar ?",
+      html: `
+        <div class="sc">
+          <table>
+            <tr><th>Ser — l'essence</th><th>Estar — l'état</th></tr>
+            <tr><td>Identité : <i>Soy Marta.</i></td><td>État passager : <i>Estoy cansado.</i></td></tr>
+            <tr><td>Origine : <i>Es de Sevilla.</i></td><td>Lieu : <i>Madrid está en España.</i></td></tr>
+            <tr><td>Profession : <i>Es profesor.</i></td><td>Humeur : <i>Está contenta.</i></td></tr>
+            <tr><td>Heure : <i>Son las tres.</i></td><td>Action en cours : <i>Está lloviendo.</i></td></tr>
+            <tr><td>Caractère : <i>Es simpático.</i></td><td>Résultat : <i>La puerta está abierta.</i></td></tr>
+          </table>
+        </div>
+        <div class="note"><strong>Piège classique :</strong> <i>Es aburrido</i> (« il est ennuyeux ») ≠ <i>Está aburrido</i> (« il s'ennuie »). <i>Es listo</i> (« il est malin ») ≠ <i>Está listo</i> (« il est prêt »).</div>
+      `
+    },
+    "memo-pronoms": {
+      tab: "d",
+      title: "Pronoms personnels",
+      html: `
+        <div class="sc">
+          <table>
+            <tr><th>Sujet</th><th>Objet direct</th><th>Objet indirect</th><th>Tonique</th></tr>
+            <tr><td>yo</td><td>me</td><td>me</td><td>mí</td></tr>
+            <tr><td>tú</td><td>te</td><td>te</td><td>ti</td></tr>
+            <tr><td>él / ella</td><td>lo / la</td><td>le</td><td>él / ella</td></tr>
+            <tr><td>nosotros</td><td>nos</td><td>nos</td><td>nosotros</td></tr>
+            <tr><td>vosotros</td><td>os</td><td>os</td><td>vosotros</td></tr>
+            <tr><td>ellos / ellas</td><td>los / las</td><td>les</td><td>ellos / ellas</td></tr>
+          </table>
+        </div>
+        <div class="note"><strong>Place :</strong> le pronom précède le verbe conjugué (<i>Lo veo</i>), mais suit l'infinitif et l'impératif affirmatif (<i>Quiero verlo</i>, <i>Dímelo</i>). <i>Tú</i> et <i>él</i> portent l'accent ; <i>tu</i> (ton) et <i>el</i> (le) n'en ont pas.</div>
+      `
+    },
+    "conj-rec": {
+      tab: "c",
+      title: "Reconnaître les trois groupes",
+      html: `
+        <div class="sc">
+          <table>
+            <tr><th>Temps</th><th>-ar : hablar</th><th>-er : comer</th><th>-ir : vivir</th></tr>
+            <tr><td><b>Presente</b></td><td>-o, -as, -a, -amos, -áis, -an</td><td>-o, -es, -e, -emos, -éis, -en</td><td>-o, -es, -e, -imos, -ís, -en</td></tr>
+            <tr><td><b>Indefinido</b></td><td>-é, -aste, -ó, -amos, -asteis, -aron</td><td>-í, -iste, -ió, -imos, -isteis, -ieron</td><td>-í, -iste, -ió, -imos, -isteis, -ieron</td></tr>
+            <tr><td><b>Imperfecto</b></td><td>-aba, -abas, -aba, -ábamos, -abais, -aban</td><td>-ía, -ías, -ía, -íamos, -íais, -ían</td><td>-ía, -ías, -ía, -íamos, -íais, -ían</td></tr>
+            <tr><td><b>Futuro</b></td><td colspan="3">Infinitif + -é, -ás, -á, -emos, -éis, -án (hablaré, comerás, vivirá…)</td></tr>
+          </table>
+        </div>
+        <div class="note"><strong>Repères :</strong> l'imparfait des verbes en <b>-er</b> et <b>-ir</b> est identique. Le futur n'utilise jamais le radical du présent : il part de l'infinitif entier.</div>
+      `
+    },
+    "conj-tables": {
+      tab: "c",
+      title: "Tableaux de conjugaison",
+      html: `
+        <div class="btn-row" id="conj-verb-chips" style="margin-bottom:12px"></div>
+        <div id="conj-table-holder"></div>
+      `,
+      init: () => {
+        renderConjChips();
+        renderConjTable();
+      }
+    }
+  };
+
+  let topZ = 120;
+  let dragCtx = null;
+
+  function updateEmptyNotes() {
+    ["q", "d", "c"].forEach(tabId => {
+      const pane = $(`#tab-${tabId}`);
+      const note = $(`#empty-${tabId}`);
+      if (!pane || !note) return;
+      const visibleSlots = pane.querySelectorAll(".tear-slot:not(.is-detached)").length;
+      note.classList.toggle("hide", visibleSlots > 0);
+    });
+  }
+
+  function clampFloatingPosition(card, left, top) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const w = card.offsetWidth || Math.min(500, vw * 0.92);
+    const minVisible = Math.min(140, w * 0.5);
+    const clampedLeft = Math.max(-w + minVisible, Math.min(vw - minVisible, left));
+    const clampedTop = Math.max(54, Math.min(vh - 54, top));
+    card.style.left = `${clampedLeft}px`;
+    card.style.top = `${clampedTop}px`;
+  }
+
+  function detachCard(secId) {
+    const card = $(`#card-${secId}`);
+    const slot = $(`#slot-${secId}`);
+    const floatLayer = $("#float-layer");
+    if (!card || !slot || !floatLayer || card.classList.contains("floating")) return;
+
+    const rect = card.getBoundingClientRect();
+    const targetW = Math.min(rect.width || 500, window.innerWidth * 0.92, 520);
+
+    slot.classList.add("is-detached");
+    updateEmptyNotes();
+
+    card.classList.add("floating");
+    card.style.width = `${targetW}px`;
+    card.style.zIndex = ++topZ;
+    floatLayer.appendChild(card);
+
+    const initialLeft = Math.max(8, Math.min(window.innerWidth - targetW - 8, rect.left));
+    const initialTop = Math.max(62, Math.min(window.innerHeight - 120, rect.top));
+    clampFloatingPosition(card, initialLeft, initialTop);
+  }
+
+  function dockCard(secId) {
+    const card = $(`#card-${secId}`);
+    const slot = $(`#slot-${secId}`);
+    if (!card || !slot) return;
+
+    card.classList.remove("floating", "minimized");
+    card.style.width = "";
+    card.style.height = "";
+    card.style.left = "";
+    card.style.top = "";
+    card.style.zIndex = "";
+
+    slot.innerHTML = "";
+    slot.appendChild(card);
+    slot.classList.remove("is-detached");
+    updateEmptyNotes();
+  }
+
+  function mountAllSections() {
+    Object.entries(SECTIONS).forEach(([secId, def]) => {
+      const slot = $(`#slot-${secId}`);
+      if (!slot) return;
+
+      const card = document.createElement("article");
+      card.className = "tear-card";
+      card.id = `card-${secId}`;
+      card.innerHTML = `
+        <div class="tear-head">
+          <div class="tear-title">
+            <span class="drag-grip" title="Glisser pour détacher en fenêtre flottante">⋮⋮</span>
+            <span>${def.title}</span>
+          </div>
+          <div class="tear-controls">
+            ${def.extraBtn || ""}
+            <button type="button" class="mini-btn docked-only popout-btn" title="Détacher en fenêtre flottante">⧉</button>
+            <button type="button" class="mini-btn float-only min-btn" title="Réduire / Agrandir">—</button>
+            <button type="button" class="mini-btn float-only dock-btn" title="Replacer dans la page">📌 Replacer</button>
+          </div>
+        </div>
+        <div class="tear-body">${def.html}</div>
+      `;
+
+      slot.appendChild(card);
+      if (def.init) def.init();
+
+      const head = $(".tear-head", card);
+      const controls = $(".tear-controls", card);
+      const popBtn = $(".popout-btn", card);
+      const minBtn = $(".min-btn", card);
+      const dockBtn = $(".dock-btn", card);
+
+      controls.addEventListener("pointerdown", e => e.stopPropagation());
+      controls.addEventListener("mousedown", e => e.stopPropagation());
+      controls.addEventListener("touchstart", e => e.stopPropagation(), { passive: true });
+
+      popBtn.addEventListener("click", () => detachCard(secId));
+      minBtn.addEventListener("click", () => card.classList.toggle("minimized"));
+      dockBtn.addEventListener("click", () => dockCard(secId));
+
+      card.addEventListener("pointerdown", () => {
+        if (card.classList.contains("floating")) {
+          card.style.zIndex = ++topZ;
+        }
+      });
+
+      const startDrag = (clientX, clientY, pointerId, targetEl) => {
+        const isFloating = card.classList.contains("floating");
+        if (isFloating) card.style.zIndex = ++topZ;
+        const rect = card.getBoundingClientRect();
+        dragCtx = {
+          secId,
+          card,
+          startX: clientX,
+          startY: clientY,
+          offsetX: clientX - rect.left,
+          offsetY: clientY - rect.top,
+          detached: isFloating
+        };
+        if (targetEl && targetEl.setPointerCapture && pointerId !== undefined) {
+          try { targetEl.setPointerCapture(pointerId); } catch (_) {}
+        }
+      };
+
+      head.addEventListener("pointerdown", e => {
+        if (e.button !== undefined && e.button !== 0) return;
+        startDrag(e.clientX, e.clientY, e.pointerId, head);
+      });
+    });
+
+    const moveDrag = (clientX, clientY) => {
+      if (!dragCtx) return;
+      const dx = clientX - dragCtx.startX;
+      const dy = clientY - dragCtx.startY;
+
+      if (!dragCtx.detached) {
+        if (Math.hypot(dx, dy) < 25) return;
+        detachCard(dragCtx.secId);
+        dragCtx.detached = true;
+        const newRect = dragCtx.card.getBoundingClientRect();
+        dragCtx.offsetX = Math.min(dragCtx.offsetX, newRect.width - 40);
+      }
+
+      clampFloatingPosition(
+        dragCtx.card,
+        clientX - dragCtx.offsetX,
+        clientY - dragCtx.offsetY
+      );
+    };
+
+    const endDrag = () => {
+      dragCtx = null;
+    };
+
+    document.addEventListener("pointermove", e => moveDrag(e.clientX, e.clientY));
+    document.addEventListener("pointerup", endDrag);
+    document.addEventListener("pointercancel", endDrag);
+
+    window.addEventListener("resize", () => {
+      document.querySelectorAll(".tear-card.floating").forEach(card => {
+        const rect = card.getBoundingClientRect();
+        clampFloatingPosition(card, rect.left, rect.top);
+      });
+    });
+  }
+
+  /* Point d'entrée : voir boot() dans la section 0 bis. */
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
